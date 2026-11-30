@@ -62,9 +62,6 @@
             <div class="flex items-center gap-6">
                 <a href="#features" class="text-sm text-[#57534E] hover:text-[#1C1917] transition">Fitur</a>
                 <a href="#demo-accounts" class="text-sm text-[#57534E] hover:text-[#1C1917] transition">Akses Peran</a>
-                <a href="/app" class="px-4 py-2 rounded-lg bg-[#C2410C] hover:bg-[#9A3412] text-white text-sm font-semibold transition transform hover:-translate-y-0.5">
-                    Buka Aplikasi →
-                </a>
             </div>
         </div>
     </nav>
