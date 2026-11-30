@@ -67,7 +67,7 @@
     </nav>
 
     <!-- Hero Section dengan Background Map di Sebelah Kanan -->
-    <header class="relative overflow-hidden py-10 sm:py-16 border-b border-[#E2DFD7]">
+    <header class="relative overflow-hidden py-10 sm:py-16 bg-[#F9F8F6]">
         <!-- Background Map (Sebelah Kanan, Jelas & Interaktif) -->
         <div class="hidden md:block absolute top-0 right-0 bottom-0 w-[55%] z-0 overflow-hidden">
             <div id="hero-bg-map" class="w-full h-full"></div>
@@ -124,70 +124,77 @@
         </div>
     </header>
 
-    <!-- Features Section -->
-    <section id="features" class="py-20 border-b border-[#E2DFD7]">
-        <div class="max-w-6xl mx-auto px-6">
-            <div class="reveal mb-12">
-                <p class="text-xs font-semibold uppercase tracking-widest text-[#C2410C]">Arsitektur &amp; Modul</p>
-                <h2 class="font-serif-editorial text-3xl sm:text-4xl font-semibold text-[#1C1917] mt-2">Tiga Pilar Utama Sistem</h2>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="reveal p-7 rounded-xl bg-[#F0EEE9] border border-[#E2DFD7] hover:border-[#C2410C]/60 hover:-translate-y-1 transition duration-300">
-                    <span class="text-xs font-semibold text-[#C2410C]">01 / ESTIMASI &amp; JADWAL</span>
-                    <h3 class="text-lg font-semibold text-[#1C1917] mt-2 mb-3">Deteksi Keterlambatan Otomatis</h3>
-                    <p class="text-sm text-[#44403C] leading-relaxed">
-                        Sistem otomatis membandingkan jadwal rencana tiba dengan perkiraan tiba terbaru, lalu memberi tanda tingkat keterlambatan (Ringan, Sedang, atau Tinggi).
-                    </p>
-                </div>
-                <div class="reveal p-7 rounded-xl bg-[#F0EEE9] border border-[#E2DFD7] hover:border-[#C2410C]/60 hover:-translate-y-1 transition duration-300">
-                    <span class="text-xs font-semibold text-[#C2410C]">02 / PETA &amp; CUACA</span>
-                    <h3 class="text-lg font-semibold text-[#1C1917] mt-2 mb-3">Peta Rute &amp; Info Cuaca Pelabuhan</h3>
-                    <p class="text-sm text-[#44403C] leading-relaxed">
-                        Menampilkan titik pelabuhan asal, lokasi transit, hingga tujuan pada peta interaktif beserta kondisi cuaca pelabuhan dan berita pasar global.
-                    </p>
-                </div>
-                <div class="reveal p-7 rounded-xl bg-[#F0EEE9] border border-[#E2DFD7] hover:border-[#C2410C]/60 hover:-translate-y-1 transition duration-300">
-                    <span class="text-xs font-semibold text-[#C2410C]">03 / HAK AKSES</span>
-                    <h3 class="text-lg font-semibold text-[#1C1917] mt-2 mb-3">Pembagian Peran yang Aman</h3>
-                    <p class="text-sm text-[#44403C] leading-relaxed">
-                        Setiap akun memiliki batas akses masing-masing: Admin mengelola seluruh sistem, Operator memperbarui perjalanan, dan Pelanggan hanya melihat kargo miliknya.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
+    <!-- Background Maritim (Peta Dunia, Kapal Kargo, Laut) untuk Bagian Fitur & Akses Peran -->
+    <div class="relative overflow-hidden bg-cover bg-center bg-fixed" style="background-image: url('/images/maritime-bg.jpg');">
+        <div class="absolute inset-0 bg-[#F9F8F6]/65 pointer-events-none"></div>
+        <div class="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-[#F9F8F6] via-[#F9F8F6]/80 to-transparent pointer-events-none z-[1]"></div>
+        <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#F0EEE9]/85 to-transparent pointer-events-none z-[1]"></div>
 
-    <!-- Role Access Cards Section -->
-    <section id="demo-accounts" class="py-20">
-        <div class="max-w-6xl mx-auto px-6">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="reveal p-6 rounded-xl bg-[#F0EEE9] border border-[#E2DFD7] hover:border-[#C2410C]/60 hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
-                    <div>
-                        <span class="text-xs font-semibold uppercase tracking-wider text-[#C2410C]">Administrator</span>
-                        <p class="font-mono text-sm font-semibold text-[#1C1917] mt-2">admin@cargotrace.com</p>
-                        <p class="text-xs text-[#57534E] mt-2">Akses penuh seluruh master data, pengguna, audit log, override status, dan kargo.</p>
-                    </div>
-                    <a href="/app?email=admin@cargotrace.com" class="mt-5 inline-block text-xs font-semibold text-[#C2410C] hover:underline">Masuk sebagai Admin →</a>
+        <!-- Features Section -->
+        <section id="features" class="relative z-10 py-20 border-b border-[#E2DFD7]">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="reveal mb-12 text-center">
+                    <p class="text-xs font-semibold uppercase tracking-widest text-[#C2410C]">Arsitektur &amp; Modul</p>
+                    <h2 class="font-serif-editorial text-3xl sm:text-4xl font-semibold text-[#1C1917] mt-2">Tiga Pilar Utama Sistem</h2>
                 </div>
-                <div class="reveal p-6 rounded-xl bg-[#F0EEE9] border border-[#E2DFD7] hover:border-[#C2410C]/60 hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
-                    <div>
-                        <span class="text-xs font-semibold uppercase tracking-wider text-[#C2410C]">Logistics Operator</span>
-                        <p class="font-mono text-sm font-semibold text-[#1C1917] mt-2">operator@cargotrace.com</p>
-                        <p class="text-xs text-[#57534E] mt-2">Mengelola transisi status pengiriman, mencatat milestone tracking, dan menyelesaikan kendala.</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="reveal p-7 rounded-xl bg-[#F0EEE9]/95 backdrop-blur-sm border border-[#E2DFD7] hover:border-[#C2410C]/60 hover:-translate-y-1 transition duration-300">
+                        <span class="text-xs font-semibold text-[#C2410C]">01 / ESTIMASI &amp; JADWAL</span>
+                        <h3 class="text-lg font-semibold text-[#1C1917] mt-2 mb-3">Deteksi Keterlambatan Otomatis</h3>
+                        <p class="text-sm text-[#44403C] leading-relaxed">
+                            Sistem otomatis membandingkan jadwal rencana tiba dengan perkiraan tiba terbaru, lalu memberi tanda tingkat keterlambatan (Ringan, Sedang, atau Tinggi).
+                        </p>
                     </div>
-                    <a href="/app?email=operator@cargotrace.com" class="mt-5 inline-block text-xs font-semibold text-[#C2410C] hover:underline">Masuk sebagai Operator →</a>
-                </div>
-                <div class="reveal p-6 rounded-xl bg-[#F0EEE9] border border-[#E2DFD7] hover:border-[#C2410C]/60 hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
-                    <div>
-                        <span class="text-xs font-semibold uppercase tracking-wider text-[#C2410C]">Customer</span>
-                        <p class="font-mono text-sm font-semibold text-[#1C1917] mt-2">customer@cargotrace.com</p>
-                        <p class="text-xs text-[#57534E] mt-2">Terisolasi secara ketat: hanya dapat memantau pengiriman milik akun sendiri.</p>
+                    <div class="reveal p-7 rounded-xl bg-[#F0EEE9]/95 backdrop-blur-sm border border-[#E2DFD7] hover:border-[#C2410C]/60 hover:-translate-y-1 transition duration-300">
+                        <span class="text-xs font-semibold text-[#C2410C]">02 / PETA &amp; CUACA</span>
+                        <h3 class="text-lg font-semibold text-[#1C1917] mt-2 mb-3">Peta Rute &amp; Info Cuaca Pelabuhan</h3>
+                        <p class="text-sm text-[#44403C] leading-relaxed">
+                            Menampilkan titik pelabuhan asal, lokasi transit, hingga tujuan pada peta interaktif beserta kondisi cuaca pelabuhan dan berita pasar global.
+                        </p>
                     </div>
-                    <a href="/app?email=customer@cargotrace.com" class="mt-5 inline-block text-xs font-semibold text-[#C2410C] hover:underline">Masuk sebagai Pelanggan →</a>
+                    <div class="reveal p-7 rounded-xl bg-[#F0EEE9]/95 backdrop-blur-sm border border-[#E2DFD7] hover:border-[#C2410C]/60 hover:-translate-y-1 transition duration-300">
+                        <span class="text-xs font-semibold text-[#C2410C]">03 / HAK AKSES</span>
+                        <h3 class="text-lg font-semibold text-[#1C1917] mt-2 mb-3">Pembagian Peran yang Aman</h3>
+                        <p class="text-sm text-[#44403C] leading-relaxed">
+                            Setiap akun memiliki batas akses masing-masing: Admin mengelola seluruh sistem, Operator memperbarui perjalanan, dan Pelanggan hanya melihat kargo miliknya.
+                        </p>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+
+        <!-- Role Access Cards Section -->
+        <section id="demo-accounts" class="relative z-10 py-20">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="reveal p-6 rounded-xl bg-[#F0EEE9]/95 backdrop-blur-sm border border-[#E2DFD7] hover:border-[#C2410C]/60 hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-[#C2410C]">Administrator</span>
+                            <p class="font-mono text-sm font-semibold text-[#1C1917] mt-2">admin@cargotrace.com</p>
+                            <p class="text-xs text-[#57534E] mt-2">Akses penuh seluruh master data, pengguna, audit log, override status, dan kargo.</p>
+                        </div>
+                        <a href="/app?email=admin@cargotrace.com" class="mt-5 inline-block text-xs font-semibold text-[#C2410C] hover:underline">Masuk sebagai Admin →</a>
+                    </div>
+                    <div class="reveal p-6 rounded-xl bg-[#F0EEE9]/95 backdrop-blur-sm border border-[#E2DFD7] hover:border-[#C2410C]/60 hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-[#C2410C]">Logistics Operator</span>
+                            <p class="font-mono text-sm font-semibold text-[#1C1917] mt-2">operator@cargotrace.com</p>
+                            <p class="text-xs text-[#57534E] mt-2">Mengelola transisi status pengiriman, mencatat milestone tracking, dan menyelesaikan kendala.</p>
+                        </div>
+                        <a href="/app?email=operator@cargotrace.com" class="mt-5 inline-block text-xs font-semibold text-[#C2410C] hover:underline">Masuk sebagai Operator →</a>
+                    </div>
+                    <div class="reveal p-6 rounded-xl bg-[#F0EEE9]/95 backdrop-blur-sm border border-[#E2DFD7] hover:border-[#C2410C]/60 hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-[#C2410C]">Customer</span>
+                            <p class="font-mono text-sm font-semibold text-[#1C1917] mt-2">customer@cargotrace.com</p>
+                            <p class="text-xs text-[#57534E] mt-2">Terisolasi secara ketat: hanya dapat memantau pengiriman milik akun sendiri.</p>
+                        </div>
+                        <a href="/app?email=customer@cargotrace.com" class="mt-5 inline-block text-xs font-semibold text-[#C2410C] hover:underline">Masuk sebagai Pelanggan →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
 
     <footer class="border-t border-[#E2DFD7] py-8 bg-[#F0EEE9]">
         <div class="max-w-screen-2xl mx-auto px-6 lg:px-12 flex flex-col sm:flex-row items-center justify-between text-xs text-[#57534E] gap-2">
