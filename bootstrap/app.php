@@ -19,5 +19,7 @@ return Application::configure(basePath: dirname(__DIR__))
         // Clean stateless REST API authentication using Sanctum Bearer tokens (no 419 CSRF collision)
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        //
+        $exceptions->shouldRenderJsonWhen(function ($request, $e) {
+            return $request->is('api/*') || $request->expectsJson();
+        });
     })->create();
