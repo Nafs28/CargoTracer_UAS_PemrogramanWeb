@@ -3,7 +3,7 @@
         <div>
             <p class="text-xs font-semibold uppercase tracking-widest text-[#C2410C]">Visualisasi Geografis &amp; Telemetri</p>
             <h2 class="font-serif-editorial text-3xl sm:text-4xl font-semibold text-[#1C1917] mt-1">Peta GIS &amp; GPS Real-Time</h2>
-            <p class="text-sm text-[#44403C] mt-1">Pantau rute kargo global dan sinyal koordinat langsung dari perangkat GPS fisik (HP / IoT Tracker).</p>
+            <p class="text-sm text-[#44403C] mt-1">Pantau rute kargo global dan sinyal koordinat langsung dari perangkat GPS fisik.</p>
         </div>
         <div class="flex items-center gap-2 self-start sm:self-end">
             <span id="gps-live-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#DCFCE7] border border-[#BBF7D0] text-[#166534] text-xs font-semibold">
