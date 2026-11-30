@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CarrierController;
 use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\GeocodingController;
+use App\Http\Controllers\Api\GpsController;
 use App\Http\Controllers\Api\LocationController;
 use App\Http\Controllers\Api\MarketNewsController;
 use App\Http\Controllers\Api\NotificationController;
@@ -23,6 +24,9 @@ use Illuminate\Support\Facades\Route;
 // Public Authentication Endpoints
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
+
+// Physical IoT / Hardware GPS Device Ingestion (Authenticated via X-Device-Key)
+Route::post('/gps/ingest', [GpsController::class, 'ingest']);
 
 // Protected Endpoints (Requires Laravel Sanctum Token)
 Route::middleware('auth:sanctum')->group(function () {
@@ -56,6 +60,11 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/shipments/{shipment}/tracking', [TrackingEventController::class, 'index']);
     Route::post('/shipments/{shipment}/tracking', [TrackingEventController::class, 'store'])
         ->middleware('role:admin,operator');
+
+    // Real-Time Physical Device GPS Telemetry
+    Route::get('/gps/live', [GpsController::class, 'live']);
+    Route::post('/gps/ping', [GpsController::class, 'ping']);
+    Route::get('/gps/devices/{deviceId}/history', [GpsController::class, 'history']);
 
     // Exceptions Lifecycle Module
     Route::get('/shipments/{shipment}/exceptions', [ShipmentExceptionController::class, 'index']);

@@ -1,6 +1,11 @@
 /**
- * CargoTrace — Interactive GIS Map (Leaflet.js + OpenStreetMap)
+ * CargoTrace — Interactive GIS Map & Real-Time Physical GPS Telemetry
  */
+
+let gpsWatchId = null;
+let gpsPollInterval = null;
+let gpsPollingActive = true;
+let lastPingSentAt = 0;
 
 window.loadGlobalMap = async function () {
     const container = document.getElementById('global-leaflet-map');
@@ -9,17 +14,35 @@ window.loadGlobalMap = async function () {
     if (window.appState.globalMap) {
         window.appState.globalMap.remove();
     }
+    if (gpsPollInterval) {
+        clearInterval(gpsPollInterval);
+        gpsPollInterval = null;
+    }
+
+    const endpointEl = document.getElementById('iot-endpoint-url');
+    if (endpointEl) {
+        endpointEl.textContent = `${window.location.origin}/api/gps/ingest`;
+    }
 
     const map = L.map('global-leaflet-map').setView([5.0, 100.0], 3);
     window.appState.globalMap = map;
+    window.appState.gpsLayer = L.layerGroup().addTo(map);
 
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '&copy; OpenStreetMap contributors',
     }).addTo(map);
 
     try {
-        const res = await window.api('/api/shipments?per_page=20');
+        const res = await window.api('/api/shipments?per_page=50');
         const shipments = res.data || [];
+
+        const shipmentSelect = document.getElementById('gps-shipment-select');
+        if (shipmentSelect) {
+            const currentVal = shipmentSelect.value;
+            shipmentSelect.innerHTML = '<option value="">Tanpa Kargo Tertentu</option>' +
+                shipments.map((s) => `<option value="${s.id}">${s.shipment_number} (${s.current_status})</option>`).join('');
+            if (currentVal) shipmentSelect.value = currentVal;
+        }
 
         for (const s of shipments) {
             if (!s.origin?.latitude || !s.destination?.latitude) continue;
@@ -43,9 +66,221 @@ window.loadGlobalMap = async function () {
         }
 
         setTimeout(() => map.invalidateSize(), 200);
+        await window.refreshLiveGps();
+
+        gpsPollingActive = true;
+        updateLiveBadge();
+        gpsPollInterval = setInterval(() => {
+            const mapSection = document.getElementById('map-view');
+            if (mapSection && !mapSection.classList.contains('hidden') && gpsPollingActive) {
+                window.refreshLiveGps();
+            }
+        }, 5000);
     } catch (err) {
         window.toast(err.message, 'error');
     }
+};
+
+function updateLiveBadge() {
+    const badge = document.getElementById('gps-live-badge');
+    const btn = document.getElementById('btn-toggle-gps-poll');
+    if (!badge || !btn) return;
+
+    if (gpsPollingActive) {
+        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#DCFCE7] border border-[#BBF7D0] text-[#166534] text-xs font-semibold';
+        badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-[#16A34A] animate-pulse"></span> Live Sync (5d)';
+        btn.textContent = 'Jeda Live';
+    } else {
+        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#E7E4DC] border border-[#D6D3CB] text-[#57534E] text-xs font-semibold';
+        badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-[#78716C]"></span> Live Dijeda';
+        btn.textContent = 'Lanjutkan Live';
+    }
+}
+
+window.toggleGpsPolling = function () {
+    gpsPollingActive = !gpsPollingActive;
+    updateLiveBadge();
+    if (gpsPollingActive) {
+        window.refreshLiveGps();
+    }
+};
+
+window.refreshLiveGps = async function () {
+    const layer = window.appState.gpsLayer;
+    const tbody = document.getElementById('gps-devices-tbody');
+    const countEl = document.getElementById('gps-devices-count');
+    if (!layer || !tbody) return;
+
+    try {
+        const res = await window.api('/api/gps/live');
+        const devices = res.data || [];
+
+        layer.clearLayers();
+        if (countEl) countEl.textContent = `${devices.length} perangkat`;
+
+        if (!devices.length) {
+            tbody.innerHTML = '<tr><td colspan="6" class="py-6 text-center text-[#78716C]">Belum ada sinyal GPS perangkat fisik. Aktifkan GPS perangkat di atas atau kirim data via API IoT.</td></tr>';
+            return;
+        }
+
+        devices.forEach((d) => {
+            if (Array.isArray(d.trail) && d.trail.length >= 2) {
+                L.polyline(d.trail, { color: '#C2410C', weight: 3, opacity: 0.75 }).addTo(layer);
+            }
+
+            const marker = L.circleMarker([d.latitude, d.longitude], {
+                radius: 9,
+                color: '#FFFFFF',
+                weight: 2.5,
+                fillColor: '#C2410C',
+                fillOpacity: 1,
+            });
+
+            const speedTxt = d.speed_kmh !== null ? `${d.speed_kmh} km/j` : '-';
+            const accTxt = d.accuracy_m !== null ? `±${Math.round(d.accuracy_m)} m` : '-';
+            const batTxt = d.battery_level !== null ? `${d.battery_level}%` : '-';
+
+            marker.bindPopup(`
+                <div class="text-xs space-y-1">
+                    <div class="font-bold text-[#C2410C]">${d.device_name}</div>
+                    <div class="font-mono text-[11px]">ID: ${d.device_id}</div>
+                    ${d.shipment_number ? `<div><b>Kargo:</b> ${d.shipment_number}</div>` : ''}
+                    <div><b>Koordinat:</b> ${d.latitude.toFixed(5)}, ${d.longitude.toFixed(5)}</div>
+                    <div><b>Kecepatan:</b> ${speedTxt} | <b>Akurasi:</b> ${accTxt}</div>
+                    <div><b>Baterai:</b> ${batTxt}</div>
+                    <div class="text-[10px] text-gray-500">${new Date(d.recorded_at).toLocaleString('id-ID')}</div>
+                </div>
+            `);
+            marker.addTo(layer);
+        });
+
+        tbody.innerHTML = devices.map((d) => `
+            <tr class="hover:bg-[#E7E4DC]/50 transition">
+                <td class="py-3 px-4">
+                    <div class="font-semibold text-[#1C1917]">${d.device_name}</div>
+                    <div class="text-[11px] font-mono text-[#78716C]">${d.device_id}</div>
+                </td>
+                <td class="py-3 px-4 font-mono text-[#C2410C] font-semibold">
+                    ${d.shipment_number || '<span class="text-[#78716C] font-normal">-</span>'}
+                </td>
+                <td class="py-3 px-4 font-mono text-[#1C1917]">${d.latitude.toFixed(5)}, ${d.longitude.toFixed(5)}</td>
+                <td class="py-3 px-4 text-[#57534E]">
+                    ${d.speed_kmh !== null ? `${d.speed_kmh} km/j` : '0 km/j'}
+                    <span class="text-[11px] text-[#78716C]">(${d.accuracy_m !== null ? `±${Math.round(d.accuracy_m)}m` : '-'})</span>
+                </td>
+                <td class="py-3 px-4 text-[#57534E] font-mono">${new Date(d.recorded_at).toLocaleTimeString('id-ID')}</td>
+                <td class="py-3 px-4 text-right">
+                    <button onclick="window.focusGpsDevice(${d.latitude}, ${d.longitude})" class="px-3 py-1 rounded-lg bg-[#F9F8F6] border border-[#E2DFD7] hover:bg-[#C2410C] hover:text-white text-xs font-semibold transition">
+                        Fokus Peta
+                    </button>
+                </td>
+            </tr>
+        `).join('');
+    } catch (err) {
+        console.error('GPS live refresh error:', err);
+    }
+};
+
+window.focusGpsDevice = function (lat, lng) {
+    if (window.appState.globalMap) {
+        window.appState.globalMap.flyTo([lat, lng], 14, { duration: 0.8 });
+    }
+};
+
+window.togglePhysicalDeviceGps = function () {
+    const btn = document.getElementById('btn-device-gps-toggle');
+    const statusEl = document.getElementById('gps-sender-status');
+
+    if (gpsWatchId !== null) {
+        navigator.geolocation.clearWatch(gpsWatchId);
+        gpsWatchId = null;
+        btn.textContent = 'Mulai Kirim GPS Perangkat Ini';
+        btn.className = 'w-full py-2 px-4 rounded-lg bg-[#C2410C] hover:bg-[#9A3412] text-white text-xs font-semibold transition';
+        if (statusEl) {
+            statusEl.textContent = 'Pemancar GPS perangkat dihentikan.';
+        }
+        window.toast('Pelacakan GPS perangkat dihentikan.', 'info');
+        return;
+    }
+
+    if (!navigator.geolocation) {
+        window.toast('Browser/perangkat ini tidak mendukung Geolocation GPS.', 'error');
+        return;
+    }
+
+    const deviceId = document.getElementById('gps-device-id')?.value.trim() || 'GPS-HP-01';
+    const deviceName = document.getElementById('gps-device-name')?.value.trim() || deviceId;
+    const shipmentId = document.getElementById('gps-shipment-select')?.value || null;
+
+    btn.textContent = 'Hentikan Pelacakan GPS';
+    btn.className = 'w-full py-2 px-4 rounded-lg bg-[#991B1B] hover:bg-[#7F1D1D] text-white text-xs font-semibold transition';
+    if (statusEl) {
+        statusEl.classList.remove('hidden');
+        statusEl.textContent = 'Meminta izin akses GPS perangkat fisik...';
+    }
+
+    let firstFix = true;
+
+    gpsWatchId = navigator.geolocation.watchPosition(
+        async (pos) => {
+            const nowMs = Date.now();
+            if (!firstFix && nowMs - lastPingSentAt < 3000) return;
+            lastPingSentAt = nowMs;
+
+            const lat = pos.coords.latitude;
+            const lng = pos.coords.longitude;
+            const speedKmh = pos.coords.speed !== null && !Number.isNaN(pos.coords.speed)
+                ? Number((pos.coords.speed * 3.6).toFixed(2))
+                : 0;
+            const heading = pos.coords.heading !== null && !Number.isNaN(pos.coords.heading)
+                ? Number(pos.coords.heading.toFixed(2))
+                : null;
+            const accuracyM = pos.coords.accuracy !== null ? Number(pos.coords.accuracy.toFixed(2)) : null;
+
+            try {
+                await window.api('/api/gps/ping', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        device_id: deviceId,
+                        device_name: deviceName,
+                        shipment_id: shipmentId ? parseInt(shipmentId, 10) : null,
+                        latitude: lat,
+                        longitude: lng,
+                        speed_kmh: speedKmh,
+                        heading,
+                        accuracy_m: accuracyM,
+                    }),
+                });
+
+                if (statusEl) {
+                    statusEl.textContent = `Sinyal GPS aktif [${deviceId}] → ${lat.toFixed(5)}, ${lng.toFixed(5)} (Akurasi ±${Math.round(accuracyM || 0)}m) • Terakhir kirim: ${new Date().toLocaleTimeString('id-ID')}`;
+                }
+
+                if (firstFix && window.appState.globalMap) {
+                    window.appState.globalMap.flyTo([lat, lng], 14, { duration: 0.8 });
+                    firstFix = false;
+                    window.toast('GPS perangkat fisik terhubung & aktif!', 'success');
+                }
+
+                window.refreshLiveGps();
+            } catch (err) {
+                if (statusEl) statusEl.textContent = `Gagal mengirim GPS: ${err.message}`;
+            }
+        },
+        (err) => {
+            const msg = err.code === 1
+                ? 'Izin lokasi GPS ditolak oleh pengguna.'
+                : `Gagal membaca GPS perangkat (${err.message}).`;
+            window.toast(msg, 'error');
+            if (statusEl) statusEl.textContent = msg;
+            window.togglePhysicalDeviceGps();
+        },
+        {
+            enableHighAccuracy: true,
+            maximumAge: 3000,
+            timeout: 10000,
+        }
+    );
 };
 
 window.renderDetailMap = async function (shipmentId) {
