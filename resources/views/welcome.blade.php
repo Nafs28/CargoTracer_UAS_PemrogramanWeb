@@ -59,9 +59,9 @@
                 <span class="font-serif-editorial text-2xl font-semibold text-[#1C1917]">Cargo<span class="text-[#C2410C]">Trace</span></span>
                 <span class="hidden sm:inline-block text-xs text-[#78716C] border-l border-[#E2DFD7] pl-3">Proyek UAS Pemrograman Website</span>
             </div>
-            <div class="flex items-center gap-6">
-                <a href="#features" class="text-sm text-[#57534E] hover:text-[#1C1917] transition">Fitur</a>
-                <a href="#demo-accounts" class="text-sm text-[#57534E] hover:text-[#1C1917] transition">Akses Peran</a>
+            <div class="flex items-center gap-3">
+                <a href="#features" class="px-3.5 py-1.5 rounded-lg bg-[#C2410C] hover:bg-[#9A3412] text-sm font-semibold text-white transition">Fitur</a>
+                <a href="#demo-accounts" class="px-3.5 py-1.5 rounded-lg bg-[#C2410C] hover:bg-[#9A3412] text-sm font-semibold text-white transition">Akses Peran</a>
             </div>
         </div>
     </nav>
