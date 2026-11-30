@@ -21,14 +21,9 @@
 
     <!-- Panel Pengirim GPS Perangkat Fisik (HP / Laptop / IoT) -->
     <div class="p-5 rounded-xl bg-[#F0EEE9] border border-[#E2DFD7] space-y-4">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-            <div>
-                <h3 class="text-sm font-semibold text-[#1C1917]">Pemancar GPS Perangkat Fisik (Browser / Smartphone)</h3>
-                <p class="text-xs text-[#57534E]">Aktifkan GPS perangkat ini untuk mengirim titik koordinat nyata secara real-time ke peta CargoTrace.</p>
-            </div>
-            <button type="button" onclick="document.getElementById('iot-guide-panel').classList.toggle('hidden')" class="text-xs font-semibold text-[#C2410C] hover:underline self-start md:self-center">
-                Panduan Koneksi Perangkat IoT / ESP32 →
-            </button>
+        <div>
+            <h3 class="text-sm font-semibold text-[#1C1917]">Pemancar GPS Perangkat Fisik</h3>
+            <p class="text-xs text-[#57534E]">Aktifkan GPS perangkat ini untuk mengirim titik koordinat nyata secara real-time ke peta CargoTrace.</p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -54,21 +49,6 @@
         </div>
 
         <div id="gps-sender-status" class="text-xs font-mono text-[#57534E] hidden"></div>
-
-        <!-- Panduan API Perangkat IoT / Hardware -->
-        <div id="iot-guide-panel" class="hidden p-4 rounded-lg bg-[#F9F8F6] border border-[#E2DFD7] text-xs space-y-2">
-            <p class="font-semibold text-[#1C1917]">Endpoint Ingest Perangkat Keras (ESP32 / GPS Tracker / Script):</p>
-            <p class="text-[#57534E]">Kirim HTTP <code class="px-1.5 py-0.5 rounded bg-[#E7E4DC]">POST</code> ke <code class="px-1.5 py-0.5 rounded bg-[#E7E4DC]" id="iot-endpoint-url">/api/gps/ingest</code> dengan header <code class="px-1.5 py-0.5 rounded bg-[#E7E4DC]">X-Device-Key: cargotrace-gps-secret</code> dan body JSON:</p>
-            <pre class="p-3 rounded-lg bg-[#1C1917] text-[#F9F8F6] overflow-x-auto text-[11px] font-mono">{
-  "device_id": "ESP32-VESSEL-01",
-  "device_name": "Container Tracker A1",
-  "shipment_number": "CT-20261101-948F2A",
-  "latitude": -6.1018,
-  "longitude": 106.8833,
-  "speed_kmh": 32.5,
-  "battery_level": 88
-}</pre>
-        </div>
     </div>
 
     <!-- Peta Leaflet dengan Border -->
