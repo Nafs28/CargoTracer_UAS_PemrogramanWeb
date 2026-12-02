@@ -5,7 +5,15 @@
             <h2 class="font-serif-editorial text-3xl sm:text-4xl font-semibold text-[#1C1917] mt-1">Peta GIS &amp; GPS Real-Time</h2>
             <p class="text-sm text-[#44403C] mt-1">Pantau rute kargo global dan sinyal koordinat langsung dari perangkat GPS fisik.</p>
         </div>
-        <div class="flex items-center gap-2 self-start sm:self-end">
+        <div class="flex flex-wrap items-center gap-2 self-start sm:self-end">
+            <div class="inline-flex p-0.5 rounded-lg bg-[#E7E4DC] border border-[#D6D3CB]">
+                <button type="button" id="btn-map-mode-2d" onclick="window.switchMapMode('2d')" class="px-3 py-1 rounded-md bg-[#C2410C] text-white text-xs font-semibold transition">
+                    Peta 2D
+                </button>
+                <button type="button" id="btn-map-mode-3d" onclick="window.switchMapMode('3d')" class="px-3 py-1 rounded-md text-[#57534E] hover:text-[#1C1917] text-xs font-semibold transition">
+                    Globe 3D
+                </button>
+            </div>
             <span id="gps-live-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#DCFCE7] border border-[#BBF7D0] text-[#166534] text-xs font-semibold">
                 <span class="w-2 h-2 rounded-full bg-[#16A34A] animate-pulse"></span>
                 Live Sync (5d)
@@ -51,9 +59,10 @@
         <div id="gps-sender-status" class="text-xs font-mono text-[#57534E] hidden"></div>
     </div>
 
-    <!-- Peta Leaflet dengan Border -->
+    <!-- Peta Leaflet 2D & Globe 3D dengan Border -->
     <div class="p-4 rounded-xl bg-[#F0EEE9] border-2 border-[#D6D3CB]">
         <div id="global-leaflet-map" style="height: 540px; width: 100%;" class="rounded-lg overflow-hidden border-2 border-[#C2410C]/35"></div>
+        <div id="global-globe-map" style="height: 540px; width: 100%;" class="rounded-lg overflow-hidden border-2 border-[#C2410C]/35 hidden bg-[#0B1120]"></div>
     </div>
 
     <!-- Tabel Perangkat GPS Fisik Aktif -->

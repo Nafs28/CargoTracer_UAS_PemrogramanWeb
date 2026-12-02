@@ -6,6 +6,11 @@ let gpsWatchId = null;
 let gpsPollInterval = null;
 let gpsPollingActive = true;
 let lastPingSentAt = 0;
+let currentMapMode = '2d';
+let cachedShipments = [];
+let cachedGpsDevices = [];
+let globeMap = null;
+let globeLoaded = false;
 
 function createHdBaseLayers() {
     const streetHd = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
@@ -64,6 +69,7 @@ window.loadGlobalMap = async function () {
     try {
         const res = await window.api('/api/shipments?per_page=50');
         const shipments = res.data || [];
+        cachedShipments = shipments;
 
         const shipmentSelect = document.getElementById('gps-shipment-select');
         if (shipmentSelect) {
@@ -143,6 +149,8 @@ window.refreshLiveGps = async function () {
     try {
         const res = await window.api('/api/gps/live');
         const devices = res.data || [];
+        cachedGpsDevices = devices;
+        syncGlobeData();
 
         layer.clearLayers();
         if (countEl) countEl.textContent = `${devices.length} perangkat`;
@@ -211,10 +219,217 @@ window.refreshLiveGps = async function () {
 };
 
 window.focusGpsDevice = function (lat, lng) {
+    if (currentMapMode === '3d' && globeMap) {
+        globeMap.flyTo({ center: [lng, lat], zoom: 11, duration: 1000 });
+        return;
+    }
     if (window.appState.globalMap) {
         window.appState.globalMap.flyTo([lat, lng], 14, { duration: 0.8 });
     }
 };
+
+window.switchMapMode = function (mode) {
+    currentMapMode = mode;
+    const map2dEl = document.getElementById('global-leaflet-map');
+    const map3dEl = document.getElementById('global-globe-map');
+    const btn2d = document.getElementById('btn-map-mode-2d');
+    const btn3d = document.getElementById('btn-map-mode-3d');
+    if (!map2dEl || !map3dEl) return;
+
+    const is3d = mode === '3d';
+    map2dEl.classList.toggle('hidden', is3d);
+    map3dEl.classList.toggle('hidden', !is3d);
+
+    if (btn2d && btn3d) {
+        btn2d.className = !is3d
+            ? 'px-3 py-1 rounded-md bg-[#C2410C] text-white text-xs font-semibold transition'
+            : 'px-3 py-1 rounded-md text-[#57534E] hover:text-[#1C1917] text-xs font-semibold transition';
+        btn3d.className = is3d
+            ? 'px-3 py-1 rounded-md bg-[#C2410C] text-white text-xs font-semibold transition'
+            : 'px-3 py-1 rounded-md text-[#57534E] hover:text-[#1C1917] text-xs font-semibold transition';
+    }
+
+    if (is3d) {
+        initGlobeMap();
+    } else if (window.appState.globalMap) {
+        setTimeout(() => window.appState.globalMap.invalidateSize(), 150);
+    }
+};
+
+function initGlobeMap() {
+    if (typeof maplibregl === 'undefined') {
+        window.toast('Library Globe 3D sedang dimuat, coba sesaat lagi.', 'info');
+        return;
+    }
+
+    if (globeMap) {
+        setTimeout(() => globeMap.resize(), 100);
+        syncGlobeData();
+        return;
+    }
+
+    globeMap = new maplibregl.Map({
+        container: 'global-globe-map',
+        center: [105, 5],
+        zoom: 1.8,
+        style: {
+            version: 8,
+            projection: { type: 'globe' },
+            sources: {
+                'esri-world': {
+                    type: 'raster',
+                    tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}'],
+                    tileSize: 256,
+                    attribution: 'Tiles &copy; Esri',
+                },
+            },
+            layers: [
+                {
+                    id: 'esri-world-layer',
+                    type: 'raster',
+                    source: 'esri-world',
+                },
+            ],
+        },
+    });
+
+    globeMap.addControl(new maplibregl.NavigationControl(), 'top-left');
+
+    globeMap.on('load', () => {
+        globeLoaded = true;
+
+        globeMap.addSource('shipment-routes', { type: 'geojson', data: emptyFc() });
+        globeMap.addSource('shipment-ports', { type: 'geojson', data: emptyFc() });
+        globeMap.addSource('gps-trails', { type: 'geojson', data: emptyFc() });
+        globeMap.addSource('gps-devices', { type: 'geojson', data: emptyFc() });
+
+        globeMap.addLayer({
+            id: 'shipment-routes-layer',
+            type: 'line',
+            source: 'shipment-routes',
+            paint: {
+                'line-color': ['get', 'color'],
+                'line-width': 2.2,
+                'line-dasharray': [3, 2],
+            },
+        });
+
+        globeMap.addLayer({
+            id: 'shipment-ports-layer',
+            type: 'circle',
+            source: 'shipment-ports',
+            paint: {
+                'circle-radius': 6,
+                'circle-color': ['get', 'color'],
+                'circle-stroke-width': 1.5,
+                'circle-stroke-color': '#FFFFFF',
+            },
+        });
+
+        globeMap.addLayer({
+            id: 'gps-trails-layer',
+            type: 'line',
+            source: 'gps-trails',
+            paint: {
+                'line-color': '#C2410C',
+                'line-width': 3,
+            },
+        });
+
+        globeMap.addLayer({
+            id: 'gps-devices-layer',
+            type: 'circle',
+            source: 'gps-devices',
+            paint: {
+                'circle-radius': 8,
+                'circle-color': '#C2410C',
+                'circle-stroke-width': 2.5,
+                'circle-stroke-color': '#FFFFFF',
+            },
+        });
+
+        globeMap.on('click', 'gps-devices-layer', (e) => {
+            const f = e.features?.[0];
+            if (!f) return;
+            const p = f.properties;
+            new maplibregl.Popup()
+                .setLngLat(f.geometry.coordinates)
+                .setHTML(`
+                    <div style="font-size:12px;">
+                        <div style="font-weight:700;color:#C2410C;">${p.device_name}</div>
+                        <div style="font-family:monospace;font-size:11px;">ID: ${p.device_id}</div>
+                        ${p.shipment_number ? `<div><b>Kargo:</b> ${p.shipment_number}</div>` : ''}
+                        <div><b>Koordinat:</b> ${Number(p.latitude).toFixed(5)}, ${Number(p.longitude).toFixed(5)}</div>
+                        <div><b>Kecepatan:</b> ${p.speed_kmh ?? 0} km/j</div>
+                    </div>
+                `)
+                .addTo(globeMap);
+        });
+
+        globeMap.on('mouseenter', 'gps-devices-layer', () => {
+            globeMap.getCanvas().style.cursor = 'pointer';
+        });
+        globeMap.on('mouseleave', 'gps-devices-layer', () => {
+            globeMap.getCanvas().style.cursor = '';
+        });
+
+        syncGlobeData();
+    });
+}
+
+function emptyFc() {
+    return { type: 'FeatureCollection', features: [] };
+}
+
+function syncGlobeData() {
+    if (!globeMap || !globeLoaded) return;
+
+    const routeFeatures = [];
+    const portFeatures = [];
+    cachedShipments.forEach((s) => {
+        if (!s.origin?.latitude || !s.destination?.latitude) return;
+        const oLngLat = [parseFloat(s.origin.longitude), parseFloat(s.origin.latitude)];
+        const dLngLat = [parseFloat(s.destination.longitude), parseFloat(s.destination.latitude)];
+
+        routeFeatures.push({
+            type: 'Feature',
+            properties: { color: s.is_delayed ? '#f43f5e' : '#38bdf8' },
+            geometry: { type: 'LineString', coordinates: [oLngLat, dLngLat] },
+        });
+        portFeatures.push(
+            { type: 'Feature', properties: { color: '#3b82f6' }, geometry: { type: 'Point', coordinates: oLngLat } },
+            { type: 'Feature', properties: { color: '#10b981' }, geometry: { type: 'Point', coordinates: dLngLat } }
+        );
+    });
+
+    const trailFeatures = [];
+    const deviceFeatures = [];
+    cachedGpsDevices.forEach((d) => {
+        if (Array.isArray(d.trail) && d.trail.length >= 2) {
+            trailFeatures.push({
+                type: 'Feature',
+                geometry: { type: 'LineString', coordinates: d.trail.map(([lat, lng]) => [lng, lat]) },
+            });
+        }
+        deviceFeatures.push({
+            type: 'Feature',
+            properties: {
+                device_id: d.device_id,
+                device_name: d.device_name,
+                shipment_number: d.shipment_number || '',
+                latitude: d.latitude,
+                longitude: d.longitude,
+                speed_kmh: d.speed_kmh,
+            },
+            geometry: { type: 'Point', coordinates: [d.longitude, d.latitude] },
+        });
+    });
+
+    globeMap.getSource('shipment-routes')?.setData({ type: 'FeatureCollection', features: routeFeatures });
+    globeMap.getSource('shipment-ports')?.setData({ type: 'FeatureCollection', features: portFeatures });
+    globeMap.getSource('gps-trails')?.setData({ type: 'FeatureCollection', features: trailFeatures });
+    globeMap.getSource('gps-devices')?.setData({ type: 'FeatureCollection', features: deviceFeatures });
+}
 
 window.togglePhysicalDeviceGps = function () {
     const btn = document.getElementById('btn-device-gps-toggle');
