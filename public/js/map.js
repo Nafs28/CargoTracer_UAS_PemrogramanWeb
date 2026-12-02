@@ -18,11 +18,6 @@ function createHdBaseLayers() {
         maxZoom: 19,
         detectRetina: true,
     });
-    const oceanHd = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}', {
-        attribution: 'Tiles &copy; Esri',
-        maxZoom: 16,
-        detectRetina: true,
-    });
     const satelliteHd = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
         attribution: 'Tiles &copy; Esri',
         maxZoom: 19,
@@ -33,7 +28,7 @@ function createHdBaseLayers() {
         maxZoom: 19,
         detectRetina: true,
     });
-    return { streetHd, oceanHd, satelliteHd, osmStandard };
+    return { streetHd, satelliteHd, osmStandard };
 }
 
 window.loadGlobalMap = async function () {
@@ -61,7 +56,6 @@ window.loadGlobalMap = async function () {
     layers.streetHd.addTo(map);
     L.control.layers({
         'Peta HD (Esri Street)': layers.streetHd,
-        'Peta Laut (Esri Ocean)': layers.oceanHd,
         'Satelit HD (Esri)': layers.satelliteHd,
         'OpenStreetMap': layers.osmStandard,
     }, null, { position: 'topright' }).addTo(map);
