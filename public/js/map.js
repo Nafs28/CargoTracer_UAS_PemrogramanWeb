@@ -7,6 +7,30 @@ let gpsPollInterval = null;
 let gpsPollingActive = true;
 let lastPingSentAt = 0;
 
+function createHdBaseLayers() {
+    const streetHd = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Tiles &copy; Esri',
+        maxZoom: 19,
+        detectRetina: true,
+    });
+    const oceanHd = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Tiles &copy; Esri',
+        maxZoom: 16,
+        detectRetina: true,
+    });
+    const satelliteHd = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Tiles &copy; Esri',
+        maxZoom: 19,
+        detectRetina: true,
+    });
+    const osmStandard = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors',
+        maxZoom: 19,
+        detectRetina: true,
+    });
+    return { streetHd, oceanHd, satelliteHd, osmStandard };
+}
+
 window.loadGlobalMap = async function () {
     const container = document.getElementById('global-leaflet-map');
     if (!container) return;
@@ -28,9 +52,14 @@ window.loadGlobalMap = async function () {
     window.appState.globalMap = map;
     window.appState.gpsLayer = L.layerGroup().addTo(map);
 
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '&copy; OpenStreetMap contributors',
-    }).addTo(map);
+    const layers = createHdBaseLayers();
+    layers.streetHd.addTo(map);
+    L.control.layers({
+        'Peta HD (Esri Street)': layers.streetHd,
+        'Peta Laut (Esri Ocean)': layers.oceanHd,
+        'Satelit HD (Esri)': layers.satelliteHd,
+        'OpenStreetMap': layers.osmStandard,
+    }, null, { position: 'topright' }).addTo(map);
 
     try {
         const res = await window.api('/api/shipments?per_page=50');
@@ -294,9 +323,7 @@ window.renderDetailMap = async function (shipmentId) {
     const map = L.map('detail-leaflet-map').setView([0, 100], 3);
     window.appState.detailMap = map;
 
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '&copy; OpenStreetMap contributors',
-    }).addTo(map);
+    createHdBaseLayers().streetHd.addTo(map);
 
     try {
         const res = await window.api(`/api/shipments/${shipmentId}/map`);

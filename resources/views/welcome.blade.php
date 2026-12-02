@@ -227,7 +227,10 @@
                 scrollWheelZoom: false,
             }).setView([10, 85], 3);
 
-            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(heroMap);
+            L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+                maxZoom: 19,
+                detectRetina: true,
+            }).addTo(heroMap);
 
             const routeDefs = [
                 {
