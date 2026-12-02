@@ -69,7 +69,7 @@
 
     <!-- Tombol Keluar (Logout) -->
     <div class="p-4 border-t border-[#E2DFD7]">
-        <button onclick="window.handleLogout()" class="w-full py-2 text-xs font-semibold text-[#C2410C] hover:bg-[#E7E4DC] rounded-lg transition border border-[#E2DFD7]">
+        <button onclick="window.handleLogout()" class="w-full py-2 text-xs font-semibold bg-[#C2410C] hover:bg-[#9A3412] text-white rounded-lg transition">
             Keluar Sesi
         </button>
     </div>
