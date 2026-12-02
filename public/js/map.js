@@ -227,6 +227,7 @@ window.switchMapMode = function (mode) {
     const is3d = mode === '3d';
     map2dEl.classList.toggle('hidden', is3d);
     map3dEl.classList.toggle('hidden', !is3d);
+    document.getElementById('globe-starfield')?.classList.toggle('hidden', !is3d);
     document.getElementById('globe-style-switcher')?.classList.toggle('hidden', !is3d);
 
     if (btn2d && btn3d) {
@@ -239,11 +240,41 @@ window.switchMapMode = function (mode) {
     }
 
     if (is3d) {
+        renderGlobeStarfield();
         initGlobeMap();
     } else if (window.appState.globalMap) {
         setTimeout(() => window.appState.globalMap.invalidateSize(), 150);
     }
 };
+
+function renderGlobeStarfield() {
+    const canvas = document.getElementById('globe-starfield');
+    if (!canvas) return;
+    const rect = canvas.parentElement?.getBoundingClientRect();
+    const width = Math.max(rect?.width || 900, 300);
+    const height = Math.max(rect?.height || 540, 300);
+    if (canvas.width === width && canvas.height === height && canvas.dataset.drawn === '1') return;
+
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    ctx.clearRect(0, 0, width, height);
+    const colors = ['#FFFFFF', '#E2E8F0', '#BAE6FD', '#FEF3C7'];
+    for (let i = 0; i < 240; i++) {
+        const x = Math.random() * width;
+        const y = Math.random() * height;
+        const r = Math.random() * 1.4 + 0.35;
+        ctx.globalAlpha = Math.random() * 0.75 + 0.25;
+        ctx.fillStyle = colors[i % colors.length];
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    canvas.dataset.drawn = '1';
+}
 
 function initGlobeMap() {
     if (typeof maplibregl === 'undefined') {
