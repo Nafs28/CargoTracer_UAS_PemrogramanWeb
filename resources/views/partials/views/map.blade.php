@@ -6,14 +6,6 @@
             <p class="text-sm text-[#44403C] mt-1">Pantau rute kargo global dan sinyal koordinat langsung dari perangkat GPS fisik.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2 self-start sm:self-end">
-            <div class="inline-flex p-0.5 rounded-lg bg-[#E7E4DC] border border-[#D6D3CB]">
-                <button type="button" id="btn-map-mode-2d" onclick="window.switchMapMode('2d')" class="px-3 py-1 rounded-md bg-[#C2410C] text-white text-xs font-semibold transition">
-                    Peta 2D
-                </button>
-                <button type="button" id="btn-map-mode-3d" onclick="window.switchMapMode('3d')" class="px-3 py-1 rounded-md text-[#57534E] hover:text-[#1C1917] text-xs font-semibold transition">
-                    Globe 3D
-                </button>
-            </div>
             <span id="gps-live-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#DCFCE7] border border-[#BBF7D0] text-[#166534] text-xs font-semibold">
                 <span class="w-2 h-2 rounded-full bg-[#16A34A] animate-pulse"></span>
                 Live Sync (5d)
@@ -61,8 +53,39 @@
 
     <!-- Peta Leaflet 2D & Globe 3D dengan Border -->
     <div class="p-4 rounded-xl bg-[#F0EEE9] border-2 border-[#D6D3CB]">
-        <div id="global-leaflet-map" style="height: 540px; width: 100%;" class="rounded-lg overflow-hidden border-2 border-[#C2410C]/35"></div>
-        <div id="global-globe-map" style="height: 540px; width: 100%;" class="rounded-lg overflow-hidden border-2 border-[#C2410C]/35 hidden bg-[#0B1120]"></div>
+        <div class="relative rounded-lg overflow-hidden border-2 border-[#C2410C]/35">
+            <!-- Tombol Pengalih Peta 2D / Globe 3D di Dalam Peta -->
+            <div class="absolute bottom-4 left-4 z-[1000] inline-flex p-0.5 rounded-lg bg-[#F9F8F6]/95 backdrop-blur-sm border border-[#D6D3CB] shadow-sm">
+                <button type="button" id="btn-map-mode-2d" onclick="window.switchMapMode('2d')" class="px-3 py-1 rounded-md bg-[#C2410C] text-white text-xs font-semibold transition">
+                    Peta 2D
+                </button>
+                <button type="button" id="btn-map-mode-3d" onclick="window.switchMapMode('3d')" class="px-3 py-1 rounded-md text-[#57534E] hover:text-[#1C1917] text-xs font-semibold transition">
+                    Globe 3D
+                </button>
+            </div>
+            <!-- Pengalih Layer Khusus Globe 3D (Ikon Layer Seperti Peta 2D) -->
+            <div id="globe-style-switcher" class="hidden absolute top-2.5 right-2.5 z-[1000]" onmouseenter="document.getElementById('globe-style-menu').classList.remove('hidden'); document.getElementById('globe-style-btn').classList.add('hidden');" onmouseleave="document.getElementById('globe-style-menu').classList.add('hidden'); document.getElementById('globe-style-btn').classList.remove('hidden');">
+                <button type="button" id="globe-style-btn" onclick="document.getElementById('globe-style-menu').classList.remove('hidden'); this.classList.add('hidden');" title="Pilih Tampilan Peta" class="w-11 h-11 rounded-[6px] bg-[#1E293B]/90 backdrop-blur-sm border border-[#334155] flex items-center justify-center shadow-sm hover:bg-[#334155] transition">
+                    <svg class="w-6 h-6 text-[#E2E8F0]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <polygon points="12 3 21 8 12 13 3 8 12 3" fill="#334155"/>
+                        <polyline points="3 12 12 17 21 12"/>
+                        <polyline points="3 16 12 21 21 16"/>
+                    </svg>
+                </button>
+                <div id="globe-style-menu" class="hidden bg-[#1E293B]/95 backdrop-blur-sm rounded-[6px] border border-[#334155] px-3 py-2 shadow-lg text-xs text-[#F1F5F9] space-y-1.5 min-w-[125px]">
+                    <label class="flex items-center gap-2 cursor-pointer hover:text-[#FB923C]">
+                        <input type="radio" name="globe-style" value="street" checked onchange="window.switchGlobeStyle('street')" class="accent-[#C2410C]">
+                        <span>Tampilan 1</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer hover:text-[#FB923C]">
+                        <input type="radio" name="globe-style" value="satellite" onchange="window.switchGlobeStyle('satellite')" class="accent-[#C2410C]">
+                        <span>Tampilan 2</span>
+                    </label>
+                </div>
+            </div>
+            <div id="global-leaflet-map" style="height: 540px; width: 100%;"></div>
+            <div id="global-globe-map" style="height: 540px; width: 100%;" class="hidden bg-[#0B1120]"></div>
+        </div>
     </div>
 
     <!-- Tabel Perangkat GPS Fisik Aktif -->

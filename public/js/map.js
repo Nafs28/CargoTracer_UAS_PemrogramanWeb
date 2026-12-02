@@ -23,12 +23,7 @@ function createHdBaseLayers() {
         maxZoom: 19,
         detectRetina: true,
     });
-    const osmStandard = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '&copy; OpenStreetMap contributors',
-        maxZoom: 19,
-        detectRetina: true,
-    });
-    return { streetHd, satelliteHd, osmStandard };
+    return { streetHd, satelliteHd };
 }
 
 window.loadGlobalMap = async function () {
@@ -55,9 +50,8 @@ window.loadGlobalMap = async function () {
     const layers = createHdBaseLayers();
     layers.streetHd.addTo(map);
     L.control.layers({
-        'Peta HD (Esri Street)': layers.streetHd,
-        'Satelit HD (Esri)': layers.satelliteHd,
-        'OpenStreetMap': layers.osmStandard,
+        'Tampilan 1': layers.streetHd,
+        'Tampilan 2': layers.satelliteHd,
     }, null, { position: 'topright' }).addTo(map);
 
     try {
@@ -233,6 +227,7 @@ window.switchMapMode = function (mode) {
     const is3d = mode === '3d';
     map2dEl.classList.toggle('hidden', is3d);
     map3dEl.classList.toggle('hidden', !is3d);
+    document.getElementById('globe-style-switcher')?.classList.toggle('hidden', !is3d);
 
     if (btn2d && btn3d) {
         btn2d.className = !is3d
@@ -270,18 +265,31 @@ function initGlobeMap() {
             version: 8,
             projection: { type: 'globe' },
             sources: {
-                'esri-world': {
+                'esri-street': {
                     type: 'raster',
                     tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}'],
+                    tileSize: 256,
+                    attribution: 'Tiles &copy; Esri',
+                },
+                'esri-satellite': {
+                    type: 'raster',
+                    tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
                     tileSize: 256,
                     attribution: 'Tiles &copy; Esri',
                 },
             },
             layers: [
                 {
-                    id: 'esri-world-layer',
+                    id: 'esri-street-layer',
                     type: 'raster',
-                    source: 'esri-world',
+                    source: 'esri-street',
+                    layout: { visibility: 'visible' },
+                },
+                {
+                    id: 'esri-satellite-layer',
+                    type: 'raster',
+                    source: 'esri-satellite',
+                    layout: { visibility: 'none' },
                 },
             ],
         },
@@ -370,6 +378,22 @@ function initGlobeMap() {
         syncGlobeData();
     });
 }
+
+window.switchGlobeStyle = function (style) {
+    const layers = {
+        street: 'esri-street-layer',
+        satellite: 'esri-satellite-layer',
+    };
+
+    const radio = document.querySelector(`input[name="globe-style"][value="${style}"]`);
+    if (radio) radio.checked = true;
+
+    Object.entries(layers).forEach(([key, layerId]) => {
+        if (globeMap && globeLoaded) {
+            globeMap.setLayoutProperty(layerId, 'visibility', key === style ? 'visible' : 'none');
+        }
+    });
+};
 
 function emptyFc() {
     return { type: 'FeatureCollection', features: [] };
