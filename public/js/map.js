@@ -292,6 +292,7 @@ function initGlobeMap() {
         container: 'global-globe-map',
         center: [105, 5],
         zoom: 1.8,
+        attributionControl: false,
         style: {
             version: 8,
             projection: { type: 'globe' },
