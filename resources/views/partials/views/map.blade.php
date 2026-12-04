@@ -88,11 +88,11 @@
                 </button>
                 <div id="globe-style-menu" class="hidden bg-[#1E293B]/95 backdrop-blur-sm rounded-[6px] border border-[#334155] px-3 py-2 shadow-lg text-xs text-[#F1F5F9] space-y-1.5 min-w-[125px]">
                     <label class="flex items-center gap-2 cursor-pointer hover:text-[#FB923C]">
-                        <input type="radio" name="globe-style" value="street" checked onchange="window.switchGlobeStyle('street')" class="accent-[#C2410C]">
+                        <input type="radio" name="globe-style" value="satellite" checked onchange="window.switchGlobeStyle('satellite')" class="accent-[#C2410C]">
                         <span>Tampilan 1</span>
                     </label>
                     <label class="flex items-center gap-2 cursor-pointer hover:text-[#FB923C]">
-                        <input type="radio" name="globe-style" value="satellite" onchange="window.switchGlobeStyle('satellite')" class="accent-[#C2410C]">
+                        <input type="radio" name="globe-style" value="street" onchange="window.switchGlobeStyle('street')" class="accent-[#C2410C]">
                         <span>Tampilan 2</span>
                     </label>
                 </div>

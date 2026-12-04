@@ -402,15 +402,15 @@ function initGlobeMap() {
             },
             layers: [
                 {
-                    id: 'esri-street-layer',
-                    type: 'raster',
-                    source: 'esri-street',
-                    layout: { visibility: 'visible' },
-                },
-                {
                     id: 'esri-satellite-layer',
                     type: 'raster',
                     source: 'esri-satellite',
+                    layout: { visibility: 'visible' },
+                },
+                {
+                    id: 'esri-street-layer',
+                    type: 'raster',
+                    source: 'esri-street',
                     layout: { visibility: 'none' },
                 },
                 {
