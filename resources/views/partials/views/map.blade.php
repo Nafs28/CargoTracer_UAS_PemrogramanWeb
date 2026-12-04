@@ -54,14 +54,28 @@
     <!-- Peta Leaflet 2D & Globe 3D dengan Border -->
     <div class="p-4 rounded-xl bg-[#F0EEE9] border-2 border-[#D6D3CB]">
         <div class="relative rounded-lg overflow-hidden border-2 border-[#C2410C]/35">
-            <!-- Tombol Pengalih Peta 2D / Globe 3D di Dalam Peta -->
-            <div class="absolute bottom-4 left-4 z-[1000] inline-flex p-0.5 rounded-lg bg-[#F9F8F6]/95 backdrop-blur-sm border border-[#D6D3CB] shadow-sm">
-                <button type="button" id="btn-map-mode-2d" onclick="window.switchMapMode('2d')" class="px-3 py-1 rounded-md bg-[#C2410C] text-white text-xs font-semibold transition">
-                    Peta 2D
+            <!-- Kontrol Interaktif di Dalam Peta (Kiri Bawah) -->
+            <div class="absolute bottom-4 left-4 z-[1000] flex flex-wrap items-center gap-2">
+                <div class="inline-flex p-0.5 rounded-lg bg-[#F9F8F6]/95 backdrop-blur-sm border border-[#D6D3CB] shadow-sm">
+                    <button type="button" id="btn-map-mode-2d" onclick="window.switchMapMode('2d')" class="px-3 py-1 rounded-md bg-[#C2410C] text-white text-xs font-semibold transition">
+                        Peta 2D
+                    </button>
+                    <button type="button" id="btn-map-mode-3d" onclick="window.switchMapMode('3d')" class="px-3 py-1 rounded-md text-[#57534E] hover:text-[#1C1917] text-xs font-semibold transition">
+                        Globe 3D
+                    </button>
+                </div>
+                <button type="button" onclick="window.resetMapView()" class="px-2.5 py-1.5 rounded-lg bg-[#F9F8F6]/95 backdrop-blur-sm border border-[#D6D3CB] hover:bg-[#E7E4DC] text-xs font-semibold text-[#1C1917] shadow-sm transition">
+                    Reset Posisi
                 </button>
-                <button type="button" id="btn-map-mode-3d" onclick="window.switchMapMode('3d')" class="px-3 py-1 rounded-md text-[#57534E] hover:text-[#1C1917] text-xs font-semibold transition">
-                    Globe 3D
+                <button type="button" id="btn-globe-autorotate" onclick="window.toggleGlobeAutoRotate()" class="hidden px-2.5 py-1.5 rounded-lg bg-[#1E293B]/90 backdrop-blur-sm border border-[#334155] hover:bg-[#334155] text-xs font-semibold text-[#F1F5F9] shadow-sm transition">
+                    Putar Bumi: Mati
                 </button>
+            </div>
+            <!-- Legenda Peta (Kanan Bawah) -->
+            <div id="map-legend-box" class="hidden sm:flex items-center gap-3 absolute bottom-4 right-4 z-[1000] px-3 py-1.5 rounded-lg bg-[#F9F8F6]/90 backdrop-blur-sm border border-[#D6D3CB] text-[11px] font-medium text-[#1C1917] shadow-sm pointer-events-none">
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#38BDF8]"></span>Tepat Waktu</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#F43F5E]"></span>Terlambat</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#C2410C]"></span>GPS Aktif</span>
             </div>
             <!-- Pengalih Layer Khusus Globe 3D (Ikon Layer Seperti Peta 2D) -->
             <div id="globe-style-switcher" class="hidden absolute top-2.5 right-2.5 z-[1000]" onmouseenter="document.getElementById('globe-style-menu').classList.remove('hidden'); document.getElementById('globe-style-btn').classList.add('hidden');" onmouseleave="document.getElementById('globe-style-menu').classList.add('hidden'); document.getElementById('globe-style-btn').classList.remove('hidden');">

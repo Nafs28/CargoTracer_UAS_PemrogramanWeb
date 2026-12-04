@@ -11,6 +11,46 @@ let cachedShipments = [];
 let cachedGpsDevices = [];
 let globeMap = null;
 let globeLoaded = false;
+let globeAutoRotate = false;
+let globeRotateRaf = null;
+
+function buildCurvedRoute(oLat, oLng, dLat, dLng, steps = 36) {
+    const points = [];
+    const midLat = (oLat + dLat) / 2;
+    const midLng = (oLng + dLng) / 2;
+    const dLatDiff = dLat - oLat;
+    const dLngDiff = dLng - oLng;
+    const dist = Math.hypot(dLatDiff, dLngDiff) || 1;
+    const arcOffset = Math.min(dist * 0.14, 12);
+    const ctrlLat = midLat + (-dLngDiff / dist) * arcOffset;
+    const ctrlLng = midLng + (dLatDiff / dist) * arcOffset;
+
+    for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        const inv = 1 - t;
+        const lat = inv * inv * oLat + 2 * inv * t * ctrlLat + t * t * dLat;
+        const lng = inv * inv * oLng + 2 * inv * t * ctrlLng + t * t * dLng;
+        points.push([lat, lng]);
+    }
+    return points;
+}
+
+function buildShipmentPopupHtml(s, pointInfo = '') {
+    const delayLabel = s.is_delayed
+        ? `<span style="color:#DC2626;font-weight:600;">Terlambat ${Math.round(parseFloat(s.delay_hours) || 0)} Jam</span>`
+        : `<span style="color:#166534;font-weight:600;">Tepat Waktu</span>`;
+    return `
+        <div style="font-size:12px;min-width:190px;line-height:1.45;">
+            <div style="font-family:monospace;font-weight:700;color:#C2410C;">${s.shipment_number}</div>
+            ${pointInfo ? `<div style="margin-top:2px;">${pointInfo}</div>` : ''}
+            <div style="color:#44403C;margin-top:2px;">${s.origin?.code || '?'} &rarr; ${s.destination?.code || '?'} • ${s.current_status}</div>
+            <div style="margin-top:2px;">${delayLabel}</div>
+            <button type="button" onclick="window.openShipmentDetail(${s.id})" style="margin-top:8px;width:100%;padding:5px 8px;border-radius:6px;background:#C2410C;color:#fff;font-size:11px;font-weight:600;border:none;cursor:pointer;">
+                Buka Detail Kargo &rarr;
+            </button>
+        </div>
+    `;
+}
 
 function createHdBaseLayers() {
     const streetHd = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
@@ -70,22 +110,46 @@ window.loadGlobalMap = async function () {
         for (const s of shipments) {
             if (!s.origin?.latitude || !s.destination?.latitude) continue;
 
-            const originLatLng = [parseFloat(s.origin.latitude), parseFloat(s.origin.longitude)];
-            const destLatLng = [parseFloat(s.destination.latitude), parseFloat(s.destination.longitude)];
+            const oLat = parseFloat(s.origin.latitude);
+            const oLng = parseFloat(s.origin.longitude);
+            const dLat = parseFloat(s.destination.latitude);
+            const dLng = parseFloat(s.destination.longitude);
+            const curvedLatLngs = buildCurvedRoute(oLat, oLng, dLat, dLng, 36);
+            const routeColor = s.is_delayed ? '#f43f5e' : '#0284c7';
 
-            L.circleMarker(originLatLng, { radius: 6, color: '#3b82f6', fillOpacity: 0.9 })
-                .bindPopup(`<b>Asal:</b> ${s.origin.name}<br>Kargo: ${s.shipment_number}`)
-                .addTo(map);
-
-            L.circleMarker(destLatLng, { radius: 6, color: '#10b981', fillOpacity: 0.9 })
-                .bindPopup(`<b>Tujuan:</b> ${s.destination.name}<br>Kargo: ${s.shipment_number}`)
-                .addTo(map);
-
-            L.polyline([originLatLng, destLatLng], {
-                color: s.is_delayed ? '#f43f5e' : '#38bdf8',
+            L.circleMarker([oLat, oLng], {
+                radius: 6.5,
+                color: '#FFFFFF',
                 weight: 2,
+                fillColor: '#2563EB',
+                fillOpacity: 0.95,
+            })
+                .bindTooltip(`<b>Asal:</b> ${s.origin.name} (${s.origin.code})`, { direction: 'top' })
+                .bindPopup(buildShipmentPopupHtml(s, `<b>Asal:</b> ${s.origin.name}`))
+                .addTo(map);
+
+            L.circleMarker([dLat, dLng], {
+                radius: 6.5,
+                color: '#FFFFFF',
+                weight: 2,
+                fillColor: '#10B981',
+                fillOpacity: 0.95,
+            })
+                .bindTooltip(`<b>Tujuan:</b> ${s.destination.name} (${s.destination.code})`, { direction: 'top' })
+                .bindPopup(buildShipmentPopupHtml(s, `<b>Tujuan:</b> ${s.destination.name}`))
+                .addTo(map);
+
+            const line = L.polyline(curvedLatLngs, {
+                color: routeColor,
+                weight: 2.5,
+                opacity: 0.85,
                 dashArray: s.current_status === 'DELIVERED' ? null : '6, 6',
             }).addTo(map);
+
+            line.bindTooltip(`${s.shipment_number}: ${s.origin.code} → ${s.destination.code}`, { sticky: true });
+            line.bindPopup(buildShipmentPopupHtml(s));
+            line.on('mouseover', () => line.setStyle({ weight: 4.5, opacity: 1 }));
+            line.on('mouseout', () => line.setStyle({ weight: 2.5, opacity: 0.85 }));
         }
 
         setTimeout(() => map.invalidateSize(), 200);
@@ -229,6 +293,14 @@ window.switchMapMode = function (mode) {
     map3dEl.classList.toggle('hidden', !is3d);
     document.getElementById('globe-starfield')?.classList.toggle('hidden', !is3d);
     document.getElementById('globe-style-switcher')?.classList.toggle('hidden', !is3d);
+    document.getElementById('btn-globe-autorotate')?.classList.toggle('hidden', !is3d);
+
+    const legendEl = document.getElementById('map-legend-box');
+    if (legendEl) {
+        legendEl.className = is3d
+            ? 'hidden sm:flex items-center gap-3 absolute bottom-4 right-4 z-[1000] px-3 py-1.5 rounded-lg bg-[#1E293B]/90 backdrop-blur-sm border border-[#334155] text-[11px] font-medium text-[#F1F5F9] shadow-sm pointer-events-none'
+            : 'hidden sm:flex items-center gap-3 absolute bottom-4 right-4 z-[1000] px-3 py-1.5 rounded-lg bg-[#F9F8F6]/90 backdrop-blur-sm border border-[#D6D3CB] text-[11px] font-medium text-[#1C1917] shadow-sm pointer-events-none';
+    }
 
     if (btn2d && btn3d) {
         btn2d.className = !is3d
@@ -371,15 +443,53 @@ function initGlobeMap() {
         });
 
         globeMap.addLayer({
+            id: 'gps-devices-halo',
+            type: 'circle',
+            source: 'gps-devices',
+            paint: {
+                'circle-radius': 15,
+                'circle-color': '#C2410C',
+                'circle-opacity': 0.28,
+            },
+        });
+
+        globeMap.addLayer({
             id: 'gps-devices-layer',
             type: 'circle',
             source: 'gps-devices',
             paint: {
-                'circle-radius': 8,
+                'circle-radius': 8.5,
                 'circle-color': '#C2410C',
                 'circle-stroke-width': 2.5,
                 'circle-stroke-color': '#FFFFFF',
             },
+        });
+
+        const showShipmentPopupOnGlobe = (e) => {
+            const f = e.features?.[0];
+            if (!f) return;
+            const s = cachedShipments.find((item) => item.id === Number(f.properties.shipment_id));
+            if (!s) return;
+            const lngLat = e.lngLat || f.geometry.coordinates;
+            new maplibregl.Popup()
+                .setLngLat(lngLat)
+                .setHTML(buildShipmentPopupHtml(s, f.properties.label || ''))
+                .addTo(globeMap);
+        };
+
+        globeMap.on('click', 'shipment-ports-layer', showShipmentPopupOnGlobe);
+        globeMap.on('click', 'shipment-routes-layer', showShipmentPopupOnGlobe);
+        ['shipment-ports-layer', 'shipment-routes-layer'].forEach((layerId) => {
+            globeMap.on('mouseenter', layerId, () => {
+                globeMap.getCanvas().style.cursor = 'pointer';
+            });
+            globeMap.on('mouseleave', layerId, () => {
+                globeMap.getCanvas().style.cursor = '';
+            });
+        });
+
+        globeMap.on('dragstart', () => {
+            if (globeAutoRotate) window.toggleGlobeAutoRotate(false);
         });
 
         globeMap.on('click', 'gps-devices-layer', (e) => {
@@ -411,6 +521,42 @@ function initGlobeMap() {
     });
 }
 
+window.resetMapView = function () {
+    if (currentMapMode === '3d' && globeMap) {
+        globeMap.flyTo({ center: [105, 5], zoom: 1.8, pitch: 0, bearing: 0, duration: 900 });
+        return;
+    }
+    if (window.appState.globalMap) {
+        window.appState.globalMap.flyTo([5.0, 100.0], 3, { duration: 0.8 });
+    }
+};
+
+window.toggleGlobeAutoRotate = function (forceState) {
+    globeAutoRotate = typeof forceState === 'boolean' ? forceState : !globeAutoRotate;
+    const btn = document.getElementById('btn-globe-autorotate');
+    if (btn) {
+        btn.textContent = globeAutoRotate ? 'Putar Bumi: Aktif' : 'Putar Bumi: Mati';
+        btn.className = globeAutoRotate
+            ? 'px-2.5 py-1.5 rounded-lg bg-[#C2410C] border border-[#C2410C] text-xs font-semibold text-white shadow-sm transition'
+            : 'px-2.5 py-1.5 rounded-lg bg-[#1E293B]/90 backdrop-blur-sm border border-[#334155] hover:bg-[#334155] text-xs font-semibold text-[#F1F5F9] shadow-sm transition';
+    }
+
+    if (globeRotateRaf) {
+        cancelAnimationFrame(globeRotateRaf);
+        globeRotateRaf = null;
+    }
+
+    if (globeAutoRotate && globeMap) {
+        const spin = () => {
+            if (!globeAutoRotate || !globeMap || currentMapMode !== '3d') return;
+            const c = globeMap.getCenter();
+            globeMap.setCenter([c.lng + 0.12, c.lat]);
+            globeRotateRaf = requestAnimationFrame(spin);
+        };
+        globeRotateRaf = requestAnimationFrame(spin);
+    }
+};
+
 window.switchGlobeStyle = function (style) {
     const layers = {
         street: 'esri-street-layer',
@@ -438,17 +584,32 @@ function syncGlobeData() {
     const portFeatures = [];
     cachedShipments.forEach((s) => {
         if (!s.origin?.latitude || !s.destination?.latitude) return;
-        const oLngLat = [parseFloat(s.origin.longitude), parseFloat(s.origin.latitude)];
-        const dLngLat = [parseFloat(s.destination.longitude), parseFloat(s.destination.latitude)];
+        const oLat = parseFloat(s.origin.latitude);
+        const oLng = parseFloat(s.origin.longitude);
+        const dLat = parseFloat(s.destination.latitude);
+        const dLng = parseFloat(s.destination.longitude);
+        const curvedLngLats = buildCurvedRoute(oLat, oLng, dLat, dLng, 36).map(([lat, lng]) => [lng, lat]);
 
         routeFeatures.push({
             type: 'Feature',
-            properties: { color: s.is_delayed ? '#f43f5e' : '#38bdf8' },
-            geometry: { type: 'LineString', coordinates: [oLngLat, dLngLat] },
+            properties: {
+                shipment_id: s.id,
+                color: s.is_delayed ? '#f43f5e' : '#38bdf8',
+                label: `<b>Rute:</b> ${s.origin.name} &rarr; ${s.destination.name}`,
+            },
+            geometry: { type: 'LineString', coordinates: curvedLngLats },
         });
         portFeatures.push(
-            { type: 'Feature', properties: { color: '#3b82f6' }, geometry: { type: 'Point', coordinates: oLngLat } },
-            { type: 'Feature', properties: { color: '#10b981' }, geometry: { type: 'Point', coordinates: dLngLat } }
+            {
+                type: 'Feature',
+                properties: { shipment_id: s.id, color: '#3b82f6', label: `<b>Asal:</b> ${s.origin.name}` },
+                geometry: { type: 'Point', coordinates: [oLng, oLat] },
+            },
+            {
+                type: 'Feature',
+                properties: { shipment_id: s.id, color: '#10b981', label: `<b>Tujuan:</b> ${s.destination.name}` },
+                geometry: { type: 'Point', coordinates: [dLng, dLat] },
+            }
         );
     });
 
