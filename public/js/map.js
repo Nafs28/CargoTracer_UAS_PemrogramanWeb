@@ -435,36 +435,17 @@ function initGlobeMap() {
         globeMap.addSource('gps-devices', { type: 'geojson', data: emptyFc() });
 
         globeMap.addLayer({
-            id: 'shipment-routes-glow',
-            type: 'line',
-            source: 'shipment-routes',
-            paint: {
-                'line-color': ['get', 'color'],
-                'line-width': 9,
-                'line-blur': 6,
-                'line-opacity': 0.45,
-            },
-        });
-
-        globeMap.addLayer({
             id: 'shipment-routes-layer',
             type: 'line',
             source: 'shipment-routes',
-            paint: {
-                'line-color': ['get', 'coreColor'],
-                'line-width': 2.6,
-                'line-opacity': 0.95,
+            layout: {
+                'line-cap': 'round',
+                'line-join': 'round',
             },
-        });
-
-        globeMap.addLayer({
-            id: 'shipment-ports-halo',
-            type: 'circle',
-            source: 'shipment-ports',
             paint: {
-                'circle-radius': 12,
-                'circle-color': ['get', 'color'],
-                'circle-opacity': 0.25,
+                'line-color': ['get', 'color'],
+                'line-width': 2.5,
+                'line-opacity': 0.95,
             },
         });
 
@@ -477,17 +458,6 @@ function initGlobeMap() {
                 'circle-color': ['get', 'color'],
                 'circle-stroke-width': 2,
                 'circle-stroke-color': '#FFFFFF',
-            },
-        });
-
-        globeMap.addLayer({
-            id: 'shipment-pulses-halo',
-            type: 'circle',
-            source: 'shipment-pulses',
-            paint: {
-                'circle-radius': 10,
-                'circle-color': ['get', 'color'],
-                'circle-opacity': 0.35,
             },
         });
 
@@ -660,22 +630,20 @@ function syncGlobeData() {
         const oLng = parseFloat(s.origin.longitude);
         const dLat = parseFloat(s.destination.latitude);
         const dLng = parseFloat(s.destination.longitude);
-        const curvedLngLats = buildCurvedRoute(oLat, oLng, dLat, dLng, 36).map(([lat, lng]) => [lng, lat]);
-        const glowColor = s.is_delayed ? '#FB7185' : '#38BDF8';
-        const coreColor = s.is_delayed ? '#FDA4AF' : '#E0F2FE';
+        const curvedLngLats = buildCurvedRoute(oLat, oLng, dLat, dLng, 64).map(([lat, lng]) => [lng, lat]);
+        const routeColor = s.is_delayed ? '#F43F5E' : '#38BDF8';
 
         routeFeatures.push({
             type: 'Feature',
             properties: {
                 shipment_id: s.id,
-                color: glowColor,
-                coreColor,
+                color: routeColor,
                 label: `<b>Rute:</b> ${s.origin.name} &rarr; ${s.destination.name}`,
             },
             geometry: { type: 'LineString', coordinates: curvedLngLats },
         });
         if (s.current_status !== 'DELIVERED' && s.current_status !== 'CANCELLED') {
-            globeRoutePaths.push({ coords: curvedLngLats, color: glowColor, phase: (idx * 0.23) % 1 });
+            globeRoutePaths.push({ coords: curvedLngLats, color: routeColor, phase: (idx * 0.23) % 1 });
         }
         portFeatures.push(
             {
