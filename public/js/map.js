@@ -373,6 +373,7 @@ function initGlobeMap() {
         container: 'global-globe-map',
         center: [105, 5],
         zoom: 1.8,
+        pixelRatio: Math.max(window.devicePixelRatio || 1, 2),
         attributionControl: false,
         style: {
             version: 8,
@@ -381,14 +382,22 @@ function initGlobeMap() {
                 'esri-street': {
                     type: 'raster',
                     tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}'],
-                    tileSize: 256,
+                    tileSize: 128,
+                    maxzoom: 19,
                     attribution: 'Tiles &copy; Esri',
                 },
                 'esri-satellite': {
                     type: 'raster',
                     tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
-                    tileSize: 256,
+                    tileSize: 128,
+                    maxzoom: 19,
                     attribution: 'Tiles &copy; Esri',
+                },
+                'esri-labels': {
+                    type: 'raster',
+                    tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}'],
+                    tileSize: 128,
+                    maxzoom: 19,
                 },
             },
             layers: [
@@ -403,6 +412,12 @@ function initGlobeMap() {
                     type: 'raster',
                     source: 'esri-satellite',
                     layout: { visibility: 'none' },
+                },
+                {
+                    id: 'esri-labels-layer',
+                    type: 'raster',
+                    source: 'esri-labels',
+                    layout: { visibility: 'visible' },
                 },
             ],
         },
