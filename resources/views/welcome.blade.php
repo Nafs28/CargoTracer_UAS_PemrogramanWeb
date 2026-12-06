@@ -69,9 +69,14 @@
             box-shadow: 11px 11px 22px #CFC9BE, -11px -11px 22px #FFFFFF !important;
         }
         .hero-route-btn {
-            background-color: #EFECE6 !important;
+            background-color: #EFECE6;
             border: 1px solid rgba(255, 255, 255, 0.65) !important;
             box-shadow: 4px 4px 8px #D4CFC5, -4px -4px 8px #FFFFFF !important;
+        }
+        .hero-route-btn.bg-\[\#C2410C\] {
+            background-color: #C2410C !important;
+            color: #FFFFFF !important;
+            border-color: #C2410C !important;
         }
         .hero-route-btn:active {
             box-shadow: inset 2px 2px 5px #D4CFC5, inset -2px -2px 5px #FFFFFF !important;
