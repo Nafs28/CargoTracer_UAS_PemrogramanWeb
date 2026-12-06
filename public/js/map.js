@@ -116,42 +116,76 @@ window.loadGlobalMap = async function () {
             const oLng = parseFloat(s.origin.longitude);
             const dLat = parseFloat(s.destination.latitude);
             const dLng = parseFloat(s.destination.longitude);
-            const curvedLatLngs = buildCurvedRoute(oLat, oLng, dLat, dLng, 36);
-            const routeColor = s.is_delayed ? '#f43f5e' : '#0284c7';
+            const curvedLatLngs = buildCurvedRoute(oLat, oLng, dLat, dLng, 64);
+            const routeColor = s.is_delayed ? '#FB7185' : '#38BDF8';
+
+            const casing = L.polyline(curvedLatLngs, {
+                color: '#0F172A',
+                weight: 5.5,
+                opacity: 0.45,
+                lineCap: 'round',
+                lineJoin: 'round',
+                interactive: false,
+            }).addTo(map);
+
+            const line = L.polyline(curvedLatLngs, {
+                color: routeColor,
+                weight: 2.8,
+                opacity: 0.98,
+                lineCap: 'round',
+                lineJoin: 'round',
+                dashArray: s.current_status === 'DELIVERED' ? null : '8, 6',
+            }).addTo(map);
+
+            line.bindTooltip(`${s.shipment_number}: ${s.origin.code} → ${s.destination.code}`, { sticky: true });
+            line.bindPopup(buildShipmentPopupHtml(s));
+            line.on('mouseover', () => {
+                casing.setStyle({ weight: 7.5, opacity: 0.65 });
+                line.setStyle({ weight: 4.5, opacity: 1 });
+            });
+            line.on('mouseout', () => {
+                casing.setStyle({ weight: 5.5, opacity: 0.45 });
+                line.setStyle({ weight: 2.8, opacity: 0.98 });
+            });
+
+            // Ikon arah perjalanan (panah navigasi) di tengah rute
+            const midA = curvedLatLngs[31];
+            const midB = curvedLatLngs[33];
+            const angleDeg = Math.atan2(midB[1] - midA[1], midB[0] - midA[0]) * (180 / Math.PI);
+            const arrowIcon = L.divIcon({
+                className: '',
+                iconSize: [22, 22],
+                iconAnchor: [11, 11],
+                html: `<div style="width:22px;height:22px;border-radius:9999px;background:#0F172A;border:2px solid #FFFFFF;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,0.35);transform:rotate(${angleDeg.toFixed(1)}deg);">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="${routeColor}"><path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z"/></svg>
+                </div>`,
+            });
+            L.marker(midA, { icon: arrowIcon })
+                .bindTooltip(`${s.shipment_number} (${s.origin.code} → ${s.destination.code})`, { direction: 'top' })
+                .bindPopup(buildShipmentPopupHtml(s))
+                .addTo(map);
 
             L.circleMarker([oLat, oLng], {
-                radius: 6.5,
+                radius: 7,
                 color: '#FFFFFF',
-                weight: 2,
+                weight: 2.5,
                 fillColor: '#2563EB',
-                fillOpacity: 0.95,
+                fillOpacity: 1,
             })
                 .bindTooltip(`<b>Asal:</b> ${s.origin.name} (${s.origin.code})`, { direction: 'top' })
                 .bindPopup(buildShipmentPopupHtml(s, `<b>Asal:</b> ${s.origin.name}`))
                 .addTo(map);
 
             L.circleMarker([dLat, dLng], {
-                radius: 6.5,
+                radius: 7,
                 color: '#FFFFFF',
-                weight: 2,
+                weight: 2.5,
                 fillColor: '#10B981',
-                fillOpacity: 0.95,
+                fillOpacity: 1,
             })
                 .bindTooltip(`<b>Tujuan:</b> ${s.destination.name} (${s.destination.code})`, { direction: 'top' })
                 .bindPopup(buildShipmentPopupHtml(s, `<b>Tujuan:</b> ${s.destination.name}`))
                 .addTo(map);
-
-            const line = L.polyline(curvedLatLngs, {
-                color: routeColor,
-                weight: 2.5,
-                opacity: 0.85,
-                dashArray: s.current_status === 'DELIVERED' ? null : '6, 6',
-            }).addTo(map);
-
-            line.bindTooltip(`${s.shipment_number}: ${s.origin.code} → ${s.destination.code}`, { sticky: true });
-            line.bindPopup(buildShipmentPopupHtml(s));
-            line.on('mouseover', () => line.setStyle({ weight: 4.5, opacity: 1 }));
-            line.on('mouseout', () => line.setStyle({ weight: 2.5, opacity: 0.85 }));
         }
 
         setTimeout(() => map.invalidateSize(), 200);
