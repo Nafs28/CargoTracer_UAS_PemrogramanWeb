@@ -32,7 +32,7 @@ class GpsController extends Controller
         $providedKey = $request->header('X-Device-Key') ?? $request->input('device_key');
         $expectedKey = config('cargotrace.gps_device_key');
 
-        if (!$providedKey || !hash_equals((string) $expectedKey, (string) $providedKey)) {
+        if (! $providedKey || ! hash_equals((string) $expectedKey, (string) $providedKey)) {
             return response()->json([
                 'success' => false,
                 'message' => 'Device key tidak valid.',
@@ -136,7 +136,7 @@ class GpsController extends Controller
         ]);
 
         $shipmentId = $validated['shipment_id'] ?? null;
-        if (!$shipmentId && !empty($validated['shipment_number'])) {
+        if (! $shipmentId && ! empty($validated['shipment_number'])) {
             $shipmentId = Shipment::where('shipment_number', $validated['shipment_number'])->value('id');
         }
 

@@ -13,6 +13,7 @@ use InvalidArgumentException;
 class ShipmentService
 {
     protected AuditService $auditService;
+
     protected EtaService $etaService;
 
     const VALID_TRANSITIONS = [
@@ -64,7 +65,7 @@ class ShipmentService
             $shipment = Shipment::create($data);
 
             // Create shipment items if provided
-            if (!empty($items)) {
+            if (! empty($items)) {
                 foreach ($items as $item) {
                     $shipment->items()->create($item);
                 }
@@ -89,7 +90,7 @@ class ShipmentService
             $oldValues = $shipment->toArray();
 
             // Prevent updating terminal shipments
-            if ($shipment->isTerminalState() && !isset($data['allow_override'])) {
+            if ($shipment->isTerminalState() && ! isset($data['allow_override'])) {
                 throw new InvalidArgumentException("Shipment is in terminal state ({$shipment->current_status}) and cannot be modified.");
             }
 
@@ -117,7 +118,7 @@ class ShipmentService
     {
         $newStatus = strtoupper($newStatus);
 
-        if (!in_array($newStatus, Shipment::STATUSES)) {
+        if (! in_array($newStatus, Shipment::STATUSES)) {
             throw new InvalidArgumentException("Unknown shipment status: {$newStatus}");
         }
 
@@ -129,7 +130,7 @@ class ShipmentService
 
         $allowedTransitions = self::VALID_TRANSITIONS[$currentStatus] ?? [];
 
-        if (!in_array($newStatus, $allowedTransitions)) {
+        if (! in_array($newStatus, $allowedTransitions)) {
             $allowedList = implode(', ', $allowedTransitions);
             throw new InvalidArgumentException("Illegal status transition from [{$currentStatus}] to [{$newStatus}]. Allowed next states: [{$allowedList}].");
         }
@@ -164,12 +165,12 @@ class ShipmentService
      */
     public function overrideStatus(Shipment $shipment, string $newStatus, string $reason, User $admin): Shipment
     {
-        if (!$admin->isAdmin()) {
+        if (! $admin->isAdmin()) {
             throw new InvalidArgumentException('Only Administrator can perform a status override.');
         }
 
         $newStatus = strtoupper($newStatus);
-        if (!in_array($newStatus, Shipment::STATUSES)) {
+        if (! in_array($newStatus, Shipment::STATUSES)) {
             throw new InvalidArgumentException("Unknown shipment status: {$newStatus}");
         }
 
@@ -219,30 +220,30 @@ class ShipmentService
         }
 
         // Search multi-parameter
-        if (!empty($filters['search'])) {
+        if (! empty($filters['search'])) {
             $search = $filters['search'];
             $query->where(function ($q) use ($search) {
                 $q->where('shipment_number', 'like', "%{$search}%")
-                  ->orWhere('cargo_type', 'like', "%{$search}%")
-                  ->orWhereHas('carrier', function ($cq) use ($search) {
-                      $cq->where('name', 'like', "%{$search}%");
-                  });
+                    ->orWhere('cargo_type', 'like', "%{$search}%")
+                    ->orWhereHas('carrier', function ($cq) use ($search) {
+                        $cq->where('name', 'like', "%{$search}%");
+                    });
             });
         }
 
         // Filter status
-        if (!empty($filters['status'])) {
+        if (! empty($filters['status'])) {
             $query->where('current_status', strtoupper($filters['status']));
         }
 
         // Filter carrier, origin, destination
-        if (!empty($filters['carrier_id'])) {
+        if (! empty($filters['carrier_id'])) {
             $query->where('carrier_id', $filters['carrier_id']);
         }
-        if (!empty($filters['origin_id'])) {
+        if (! empty($filters['origin_id'])) {
             $query->where('origin_id', $filters['origin_id']);
         }
-        if (!empty($filters['destination_id'])) {
+        if (! empty($filters['destination_id'])) {
             $query->where('destination_id', $filters['destination_id']);
         }
 
@@ -252,10 +253,10 @@ class ShipmentService
         }
 
         // Date range filter
-        if (!empty($filters['date_from'])) {
+        if (! empty($filters['date_from'])) {
             $query->whereDate('expected_departure', '>=', $filters['date_from']);
         }
-        if (!empty($filters['date_to'])) {
+        if (! empty($filters['date_to'])) {
             $query->whereDate('expected_arrival', '<=', $filters['date_to']);
         }
 

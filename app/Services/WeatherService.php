@@ -22,7 +22,7 @@ class WeatherService
      */
     public function getWeather(float $latitude, float $longitude): array
     {
-        $cacheKey = "weather_" . round($latitude, 2) . "_" . round($longitude, 2);
+        $cacheKey = 'weather_'.round($latitude, 2).'_'.round($longitude, 2);
 
         return Cache::remember($cacheKey, 1800, function () use ($latitude, $longitude) {
             try {
@@ -37,6 +37,7 @@ class WeatherService
 
                 if ($response->successful()) {
                     $current = $response->json('current') ?? [];
+
                     return [
                         'success' => true,
                         'temperature' => $current['temperature_2m'] ?? null,
@@ -47,7 +48,7 @@ class WeatherService
                     ];
                 }
             } catch (Exception $e) {
-                Log::warning("Weather API failed for [{$latitude}, {$longitude}]: " . $e->getMessage());
+                Log::warning("Weather API failed for [{$latitude}, {$longitude}]: ".$e->getMessage());
             }
 
             // Resilient fallback when external API is unreachable or rate limited

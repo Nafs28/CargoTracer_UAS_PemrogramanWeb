@@ -21,8 +21,7 @@ class ShipmentController extends Controller
         protected ShipmentService $shipmentService,
         protected TrackingService $trackingService,
         protected EtaService $etaService
-    ) {
-    }
+    ) {}
 
     /**
      * List shipments with filters, sorting, and server-side pagination.
@@ -83,7 +82,7 @@ class ShipmentController extends Controller
      */
     public function show(Request $request, Shipment $shipment): JsonResponse
     {
-        if (!Gate::forUser($request->user())->allows('view', $shipment)) {
+        if (! Gate::forUser($request->user())->allows('view', $shipment)) {
             return response()->json([
                 'success' => false,
                 'message' => 'Akses ditolak: Anda tidak memiliki wewenang atas data kargo ini.',
@@ -116,7 +115,7 @@ class ShipmentController extends Controller
      */
     public function update(UpdateShipmentRequest $request, Shipment $shipment): JsonResponse
     {
-        if (!Gate::forUser($request->user())->allows('update', $shipment)) {
+        if (! Gate::forUser($request->user())->allows('update', $shipment)) {
             return response()->json([
                 'success' => false,
                 'message' => 'Terlarang: Pelanggan tidak memiliki izin mengubah data pengiriman.',
@@ -144,7 +143,7 @@ class ShipmentController extends Controller
      */
     public function destroy(Request $request, Shipment $shipment): JsonResponse
     {
-        if (!Gate::forUser($request->user())->allows('delete', $shipment)) {
+        if (! Gate::forUser($request->user())->allows('delete', $shipment)) {
             return response()->json([
                 'success' => false,
                 'message' => 'Terlarang: Hanya Administrator yang berhak menghapus kargo.',
@@ -164,7 +163,7 @@ class ShipmentController extends Controller
      */
     public function updateStatus(UpdateStatusRequest $request, Shipment $shipment): JsonResponse
     {
-        if (!Gate::forUser($request->user())->allows('update', $shipment)) {
+        if (! Gate::forUser($request->user())->allows('update', $shipment)) {
             return response()->json([
                 'success' => false,
                 'message' => 'Terlarang: Pelanggan tidak berhak mengubah status kargo.',
@@ -192,7 +191,7 @@ class ShipmentController extends Controller
      */
     public function overrideStatus(Request $request, Shipment $shipment): JsonResponse
     {
-        if (!Gate::forUser($request->user())->allows('overrideStatus', $shipment)) {
+        if (! Gate::forUser($request->user())->allows('overrideStatus', $shipment)) {
             return response()->json([
                 'success' => false,
                 'message' => 'Terlarang: Hanya Administrator yang dapat melakukan override status.',
@@ -230,7 +229,7 @@ class ShipmentController extends Controller
      */
     public function map(Request $request, Shipment $shipment): JsonResponse
     {
-        if (!Gate::forUser($request->user())->allows('view', $shipment)) {
+        if (! Gate::forUser($request->user())->allows('view', $shipment)) {
             return response()->json([
                 'success' => false,
                 'message' => 'Akses ditolak: Data peta kargo tidak tersedia.',

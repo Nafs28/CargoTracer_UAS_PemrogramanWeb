@@ -14,11 +14,17 @@ class ShipmentCrudTest extends TestCase
     use RefreshDatabase;
 
     protected User $admin;
+
     protected User $operator;
+
     protected User $customer1;
+
     protected User $customer2;
+
     protected Carrier $carrier;
+
     protected Location $origin;
+
     protected Location $destination;
 
     protected function setUp(): void

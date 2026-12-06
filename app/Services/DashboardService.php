@@ -28,7 +28,7 @@ class DashboardService
         $inTransitShipments = (clone $shipmentQuery)->where('current_status', Shipment::STATUS_IN_TRANSIT)->count();
         $deliveredShipments = (clone $shipmentQuery)->where('current_status', Shipment::STATUS_DELIVERED)->count();
         $delayedShipments = (clone $shipmentQuery)->where('is_delayed', true)->count();
-        
+
         $onTimeShipments = max(0, $totalShipments - $delayedShipments);
         $onTimeRatio = $totalShipments > 0 ? round(($onTimeShipments / $totalShipments) * 100, 1) : 100.0;
         $delayedRatio = $totalShipments > 0 ? round(($delayedShipments / $totalShipments) * 100, 1) : 0.0;

@@ -14,6 +14,7 @@ class StatusTransitionTest extends TestCase
     use RefreshDatabase;
 
     protected User $operator;
+
     protected Shipment $shipment;
 
     protected function setUp(): void

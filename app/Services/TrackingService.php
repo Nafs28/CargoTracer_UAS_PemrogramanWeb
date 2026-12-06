@@ -13,6 +13,7 @@ use InvalidArgumentException;
 class TrackingService
 {
     protected AuditService $auditService;
+
     protected EtaService $etaService;
 
     public function __construct(AuditService $auditService, EtaService $etaService)

@@ -209,17 +209,17 @@ class DatabaseSeeder extends Seeder
                     'is_delayed' => $def['is_delayed'],
                     'delay_hours' => $def['delay_hours'],
                     'delay_severity' => $def['severity'],
-                    'description' => "Standard commercial container delivery under contractual SLA.",
+                    'description' => 'Standard commercial container delivery under contractual SLA.',
                 ]
             );
 
             // Add Shipment Items
             ShipmentItem::firstOrCreate(
-                ['shipment_id' => $shipment->id, 'item_name' => $def['cargo'] . ' Lot A'],
+                ['shipment_id' => $shipment->id, 'item_name' => $def['cargo'].' Lot A'],
                 ['quantity' => 150, 'weight' => $def['weight'] * 0.6, 'description' => 'Primary container cargo']
             );
             ShipmentItem::firstOrCreate(
-                ['shipment_id' => $shipment->id, 'item_name' => $def['cargo'] . ' Lot B'],
+                ['shipment_id' => $shipment->id, 'item_name' => $def['cargo'].' Lot B'],
                 ['quantity' => 80, 'weight' => $def['weight'] * 0.4, 'description' => 'Secondary packaging']
             );
 
@@ -248,7 +248,7 @@ class DatabaseSeeder extends Seeder
                         'event_time' => Carbon::parse($def['dep'])->addDays(2),
                         'latitude' => $midLat,
                         'longitude' => $midLng,
-                        'description' => "Kapal berlayar melalui koridor maritim internasional dengan kecepatan stabil.",
+                        'description' => 'Kapal berlayar melalui koridor maritim internasional dengan kecepatan stabil.',
                         'created_by' => $operator->id,
                     ]
                 );
@@ -261,7 +261,7 @@ class DatabaseSeeder extends Seeder
                             'event_time' => $def['arr'],
                             'latitude' => $def['destination']->latitude,
                             'longitude' => $def['destination']->longitude,
-                            'description' => "Kargo telah lolos bea cukai dan diterima di tujuan akhir.",
+                            'description' => 'Kargo telah lolos bea cukai dan diterima di tujuan akhir.',
                             'created_by' => $operator->id,
                         ]
                     );

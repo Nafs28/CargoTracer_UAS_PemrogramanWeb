@@ -11,24 +11,24 @@ class RoleMiddleware
     /**
      * Handle an incoming request.
      *
-     * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
+     * @param  Closure(Request): (Response)  $next
      * @param  string  ...$roles
      */
     public function handle(Request $request, Closure $next, ...$roles): Response
     {
         $user = $request->user();
 
-        if (!$user) {
+        if (! $user) {
             return response()->json([
                 'success' => false,
                 'message' => 'Akses ditolak: Anda belum terautentikasi.',
             ], 401);
         }
 
-        if (!in_array($user->role, $roles)) {
+        if (! in_array($user->role, $roles)) {
             return response()->json([
                 'success' => false,
-                'message' => 'Akses terlarang (403): Peran pengguna [' . $user->role . '] tidak memiliki wewenang. Diperlukan peran: ' . implode(', ', $roles),
+                'message' => 'Akses terlarang (403): Peran pengguna ['.$user->role.'] tidak memiliki wewenang. Diperlukan peran: '.implode(', ', $roles),
             ], 403);
         }
 

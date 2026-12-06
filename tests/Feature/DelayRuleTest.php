@@ -16,6 +16,7 @@ class DelayRuleTest extends TestCase
     use RefreshDatabase;
 
     protected EtaService $etaService;
+
     protected Shipment $shipment;
 
     protected function setUp(): void

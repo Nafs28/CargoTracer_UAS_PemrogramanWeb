@@ -22,23 +22,24 @@ class GeocodingService
      */
     public function geocode(string $query): ?array
     {
-        $cacheKey = 'geocode_' . md5(strtolower(trim($query)));
+        $cacheKey = 'geocode_'.md5(strtolower(trim($query)));
 
         return Cache::remember($cacheKey, 86400, function () use ($query) {
             try {
                 $response = Http::withHeaders([
                     'User-Agent' => 'CargoTrace/1.0 (Logistics Platform)',
                 ])
-                ->timeout(5)
-                ->retry(2, 200)
-                ->get("{$this->baseUrl}/search", [
-                    'q' => $query,
-                    'format' => 'json',
-                    'limit' => 1,
-                ]);
+                    ->timeout(5)
+                    ->retry(2, 200)
+                    ->get("{$this->baseUrl}/search", [
+                        'q' => $query,
+                        'format' => 'json',
+                        'limit' => 1,
+                    ]);
 
-                if ($response->successful() && !empty($response->json())) {
+                if ($response->successful() && ! empty($response->json())) {
                     $item = $response->json()[0];
+
                     return [
                         'latitude' => (float) $item['lat'],
                         'longitude' => (float) $item['lon'],
@@ -46,7 +47,7 @@ class GeocodingService
                     ];
                 }
             } catch (Exception $e) {
-                Log::warning("Geocoding failed for query [{$query}]: " . $e->getMessage());
+                Log::warning("Geocoding failed for query [{$query}]: ".$e->getMessage());
             }
 
             // Fallback for well-known hub locations if network fails
@@ -66,18 +67,18 @@ class GeocodingService
                 $response = Http::withHeaders([
                     'User-Agent' => 'CargoTrace/1.0 (Logistics Platform)',
                 ])
-                ->timeout(5)
-                ->get("{$this->baseUrl}/reverse", [
-                    'lat' => $latitude,
-                    'lon' => $longitude,
-                    'format' => 'json',
-                ]);
+                    ->timeout(5)
+                    ->get("{$this->baseUrl}/reverse", [
+                        'lat' => $latitude,
+                        'lon' => $longitude,
+                        'format' => 'json',
+                    ]);
 
                 if ($response->successful()) {
                     return $response->json('display_name') ?? "Lat: {$latitude}, Lon: {$longitude}";
                 }
             } catch (Exception $e) {
-                Log::warning("Reverse geocoding failed for [{$latitude}, {$longitude}]: " . $e->getMessage());
+                Log::warning("Reverse geocoding failed for [{$latitude}, {$longitude}]: ".$e->getMessage());
             }
 
             return "Lat: {$latitude}, Lon: {$longitude}";

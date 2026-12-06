@@ -10,10 +10,15 @@ class Location extends Model
     use HasFactory;
 
     const TYPE_PORT = 'port';
+
     const TYPE_WAREHOUSE = 'warehouse';
+
     const TYPE_HUB = 'hub';
+
     const TYPE_CUSTOMS = 'customs';
+
     const TYPE_AIRPORT = 'airport';
+
     const TYPE_DEPOT = 'depot';
 
     const TYPES = [

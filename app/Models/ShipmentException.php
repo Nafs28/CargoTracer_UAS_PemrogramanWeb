@@ -10,10 +10,15 @@ class ShipmentException extends Model
     use HasFactory;
 
     const TYPE_CUSTOMS_HOLD = 'CUSTOMS_HOLD';
+
     const TYPE_WEATHER_DELAY = 'WEATHER_DELAY';
+
     const TYPE_PORT_CONGESTION = 'PORT_CONGESTION';
+
     const TYPE_DAMAGED = 'DAMAGED';
+
     const TYPE_MISROUTED = 'MISROUTED';
+
     const TYPE_DOCUMENTATION_ISSUE = 'DOCUMENTATION_ISSUE';
 
     const TYPES = [
@@ -26,7 +31,9 @@ class ShipmentException extends Model
     ];
 
     const SEVERITY_LOW = 'LOW';
+
     const SEVERITY_MEDIUM = 'MEDIUM';
+
     const SEVERITY_HIGH = 'HIGH';
 
     const SEVERITIES = [
@@ -36,7 +43,9 @@ class ShipmentException extends Model
     ];
 
     const STATUS_OPEN = 'OPEN';
+
     const STATUS_INVESTIGATING = 'INVESTIGATING';
+
     const STATUS_RESOLVED = 'RESOLVED';
 
     const STATUSES = [

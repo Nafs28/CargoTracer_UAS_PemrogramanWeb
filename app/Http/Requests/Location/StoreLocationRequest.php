@@ -19,7 +19,7 @@ class StoreLocationRequest extends FormRequest
 
         return [
             'name' => ['required', 'string', 'max:255'],
-            'code' => ['required', 'string', 'max:20', 'unique:locations,code,' . $locationId],
+            'code' => ['required', 'string', 'max:20', 'unique:locations,code,'.$locationId],
             'type' => ['required', 'string', Rule::in(Location::TYPES)],
             'address' => ['nullable', 'string'],
             'city' => ['nullable', 'string', 'max:100'],

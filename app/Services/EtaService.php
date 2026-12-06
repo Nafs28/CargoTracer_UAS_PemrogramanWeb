@@ -27,7 +27,7 @@ class EtaService
     {
         $thresholds = $this->getThresholds();
 
-        if (!$shipment->expected_arrival) {
+        if (! $shipment->expected_arrival) {
             return [
                 'is_delayed' => false,
                 'delay_hours' => 0.0,
@@ -104,7 +104,7 @@ class EtaService
         $shipment->save();
 
         // Notify customer when shipment newly becomes delayed
-        if (!$wasDelayed && $shipment->is_delayed && $shipment->customer_id) {
+        if (! $wasDelayed && $shipment->is_delayed && $shipment->customer_id) {
             ShipmentNotification::create([
                 'user_id' => $shipment->customer_id,
                 'shipment_id' => $shipment->id,

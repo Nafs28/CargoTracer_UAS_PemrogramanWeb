@@ -11,10 +11,15 @@ class Shipment extends Model
     use HasFactory, SoftDeletes;
 
     const STATUS_CREATED = 'CREATED';
+
     const STATUS_BOOKED = 'BOOKED';
+
     const STATUS_PICKED_UP = 'PICKED_UP';
+
     const STATUS_IN_TRANSIT = 'IN_TRANSIT';
+
     const STATUS_DELIVERED = 'DELIVERED';
+
     const STATUS_CANCELLED = 'CANCELLED';
 
     const STATUSES = [

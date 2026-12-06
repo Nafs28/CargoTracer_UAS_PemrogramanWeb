@@ -12,9 +12,7 @@ use Illuminate\Validation\Rule;
 
 class UserController extends Controller
 {
-    public function __construct(protected AuditService $auditService)
-    {
-    }
+    public function __construct(protected AuditService $auditService) {}
 
     /**
      * List all users (Admin only).
@@ -80,7 +78,7 @@ class UserController extends Controller
 
         $old = ['name' => $user->name, 'email' => $user->email, 'role' => $user->role];
 
-        if (!empty($validated['password'])) {
+        if (! empty($validated['password'])) {
             $validated['password'] = Hash::make($validated['password']);
         } else {
             unset($validated['password']);

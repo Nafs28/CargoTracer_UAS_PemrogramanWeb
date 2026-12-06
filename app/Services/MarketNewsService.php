@@ -39,18 +39,18 @@ class MarketNewsService
                 $response = Http::withHeaders([
                     'User-Agent' => 'CargoTrace/1.0 (Logistics Platform)',
                 ])
-                ->timeout(6)
-                ->retry(2, 200)
-                ->get($this->baseUrl, [
-                    'q' => $query,
-                    'hl' => 'en-US',
-                    'gl' => 'US',
-                    'ceid' => 'US:en',
-                ]);
+                    ->timeout(6)
+                    ->retry(2, 200)
+                    ->get($this->baseUrl, [
+                        'q' => $query,
+                        'hl' => 'en-US',
+                        'gl' => 'US',
+                        'ceid' => 'US:en',
+                    ]);
 
-                if ($response->successful() && !empty($response->body())) {
+                if ($response->successful() && ! empty($response->body())) {
                     $articles = $this->parseRss($response->body(), $limit);
-                    if (!empty($articles)) {
+                    if (! empty($articles)) {
                         return [
                             'source_provider' => 'Google News RSS (Live)',
                             'topic' => $topic,
@@ -60,7 +60,7 @@ class MarketNewsService
                     }
                 }
             } catch (Exception $e) {
-                Log::warning("MarketNewsService failed for topic [{$topic}]: " . $e->getMessage());
+                Log::warning("MarketNewsService failed for topic [{$topic}]: ".$e->getMessage());
             }
 
             return [
@@ -81,7 +81,7 @@ class MarketNewsService
         $xml = simplexml_load_string($xmlBody);
         libxml_clear_errors();
 
-        if (!$xml || !isset($xml->channel->item)) {
+        if (! $xml || ! isset($xml->channel->item)) {
             return [];
         }
 
@@ -93,7 +93,7 @@ class MarketNewsService
 
             $rawTitle = (string) $item->title;
             $source = isset($item->source) ? (string) $item->source : 'Global Wire';
-            $cleanTitle = preg_replace('/\s+-\s+' . preg_quote($source, '/') . '$/', '', $rawTitle);
+            $cleanTitle = preg_replace('/\s+-\s+'.preg_quote($source, '/').'$/', '', $rawTitle);
 
             $articles[] = [
                 'title' => $cleanTitle ?: $rawTitle,

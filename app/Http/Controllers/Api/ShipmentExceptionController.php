@@ -93,7 +93,7 @@ class ShipmentExceptionController extends Controller
         try {
             $status = $request->get('status', $exception->status);
             $notes = $request->get('notes');
-            
+
             $updated = $this->exceptionService->updateStatus($exception, $status, $notes, $user);
 
             return response()->json([

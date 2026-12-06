@@ -2,7 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Models\AuditLog;
 use App\Models\Carrier;
 use App\Models\Location;
 use App\Models\Shipment;
@@ -67,7 +66,7 @@ class BlueprintComplianceTest extends TestCase
             'status' => 'IN_TRANSIT',
             'reason' => 'Customs re-inspection required',
         ])->assertStatus(200)
-          ->assertJsonPath('data.current_status', 'IN_TRANSIT');
+            ->assertJsonPath('data.current_status', 'IN_TRANSIT');
 
         $this->assertDatabaseHas('audit_logs', [
             'action' => 'ADMIN_OVERRIDE',

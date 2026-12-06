@@ -11,6 +11,7 @@ use Illuminate\Http\Request;
 class GeocodingController extends Controller
 {
     protected GeocodingService $geocodingService;
+
     protected WeatherService $weatherService;
 
     public function __construct(GeocodingService $geocodingService, WeatherService $weatherService)
@@ -27,7 +28,7 @@ class GeocodingController extends Controller
         $request->validate(['q' => 'required|string']);
         $result = $this->geocodingService->geocode($request->q);
 
-        if (!$result) {
+        if (! $result) {
             return response()->json([
                 'success' => false,
                 'message' => 'Location not found.',

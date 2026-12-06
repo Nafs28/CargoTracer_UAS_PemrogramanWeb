@@ -9,9 +9,7 @@ use Illuminate\Http\Request;
 
 class MarketNewsController extends Controller
 {
-    public function __construct(protected MarketNewsService $marketNewsService)
-    {
-    }
+    public function __construct(protected MarketNewsService $marketNewsService) {}
 
     /**
      * Fetch global market & maritime trade news.

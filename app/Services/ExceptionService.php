@@ -9,7 +9,6 @@ use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
-use InvalidArgumentException;
 
 class ExceptionService
 {
@@ -62,7 +61,7 @@ class ExceptionService
 
             $exception->status = ShipmentException::STATUS_INVESTIGATING;
             if (isset($data['notes'])) {
-                $exception->notes = ($exception->notes ? $exception->notes . "\n" : '') . "[INVESTIGATION " . Carbon::now()->toDateTimeString() . " by {$user->name}]: " . $data['notes'];
+                $exception->notes = ($exception->notes ? $exception->notes."\n" : '').'[INVESTIGATION '.Carbon::now()->toDateTimeString()." by {$user->name}]: ".$data['notes'];
             }
             if (isset($data['severity'])) {
                 $exception->severity = $data['severity'];
@@ -86,7 +85,7 @@ class ExceptionService
             $exception->status = ShipmentException::STATUS_RESOLVED;
             $exception->resolved_at = Carbon::now();
             if (isset($data['notes'])) {
-                $exception->notes = ($exception->notes ? $exception->notes . "\n" : '') . "[RESOLVED " . Carbon::now()->toDateTimeString() . " by {$user->name}]: " . $data['notes'];
+                $exception->notes = ($exception->notes ? $exception->notes."\n" : '').'[RESOLVED '.Carbon::now()->toDateTimeString()." by {$user->name}]: ".$data['notes'];
             }
             $exception->save();
 
