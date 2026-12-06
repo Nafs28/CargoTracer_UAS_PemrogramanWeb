@@ -154,10 +154,10 @@ window.loadGlobalMap = async function () {
             const angleDeg = Math.atan2(midB[1] - midA[1], midB[0] - midA[0]) * (180 / Math.PI);
             const arrowIcon = L.divIcon({
                 className: '',
-                iconSize: [22, 22],
-                iconAnchor: [11, 11],
-                html: `<div style="width:22px;height:22px;border-radius:9999px;background:#0F172A;border:2px solid #FFFFFF;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,0.35);transform:rotate(${angleDeg.toFixed(1)}deg);">
-                    <svg width="11" height="11" viewBox="0 0 24 24" fill="${routeColor}"><path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z"/></svg>
+                iconSize: [20, 20],
+                iconAnchor: [10, 10],
+                html: `<div style="width:20px;height:20px;display:flex;align-items:center;justify-content:center;transform:rotate(${angleDeg.toFixed(1)}deg);filter:drop-shadow(0 1px 2px rgba(15,23,42,0.75));">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="${routeColor}" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z"/></svg>
                 </div>`,
             });
             L.marker(midA, { icon: arrowIcon })
