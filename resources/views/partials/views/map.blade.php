@@ -98,7 +98,7 @@
                 </div>
             </div>
             <div id="global-leaflet-map" style="height: 540px; width: 100%;"></div>
-            <canvas id="globe-starfield" class="hidden absolute inset-0 w-full h-full pointer-events-none z-0" style="background: radial-gradient(circle at 50% 50%, #0F172A 0%, #060913 70%, #02040A 100%);"></canvas>
+            <div id="globe-space-bg" class="hidden absolute inset-0 w-full h-full pointer-events-none z-0 bg-cover bg-center" style="background-image: url('/images/space-bg.jpg');"></div>
             <div id="global-globe-map" style="height: 540px; width: 100%;" class="hidden relative z-10 bg-transparent"></div>
         </div>
     </div>
