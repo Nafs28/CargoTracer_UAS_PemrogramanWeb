@@ -54,7 +54,7 @@ window.loadShipments = async function (page = 1) {
                     <td class="py-3.5 px-4 whitespace-nowrap">
                         ${s.is_delayed
                             ? window.severityBadge(s.delay_severity)
-                            : '<span class="inline-flex items-center whitespace-nowrap px-2 py-0.5 rounded-md text-[10px] font-bold uppercase border bg-[#DCFCE7] text-[#166534] border-[#BBF7D0]">NORMAL</span>'}
+                            : '<span class="inline-flex items-center justify-center text-center whitespace-nowrap w-[118px] px-2.5 py-1 rounded-md text-[11px] font-bold uppercase border bg-[#DCFCE7] text-[#166534] border-[#BBF7D0]">NORMAL</span>'}
                     </td>
                     <td class="py-3.5 px-4 text-right whitespace-nowrap">
                         <button onclick="window.openShipmentDetail(${s.id})" class="px-3 py-1.5 rounded-lg bg-[#F9F8F6] border border-[#E2DFD7] hover:bg-[#C2410C] hover:text-white hover:border-[#C2410C] text-[#1C1917] text-xs font-semibold transition">

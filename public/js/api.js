@@ -95,7 +95,7 @@ window.severityBadge = function (severity) {
         HIGH: 'bg-[#FEE2E2] text-[#991B1B] border-[#FECACA]',
     };
     const cls = map[severity] || 'bg-[#E7E4DC] text-[#57534E] border-[#D6D3CB]';
-    return `<span class="inline-flex items-center whitespace-nowrap px-2 py-0.5 rounded-md text-[10px] font-bold uppercase border ${cls}">${severity || '-'}</span>`;
+    return `<span class="inline-flex items-center justify-center text-center whitespace-nowrap w-[118px] px-2.5 py-1 rounded-md text-[11px] font-bold uppercase border ${cls}">${severity || '-'}</span>`;
 };
 
 window.translateTrackingDesc = function (desc) {
