@@ -121,7 +121,7 @@
                 Sistem Pelacakan &amp; Pemantauan Kargo
             </p>
             <h1 class="reveal is-visible font-serif-editorial text-5xl sm:text-[56px] font-semibold text-[#1C1917] max-w-2xl leading-[1.12]">
-                Pantau perjalanan kargo Anda dengan jelas, urut, dan akurat.
+                Pantau perjalanan kargo Anda dengan jelas dan akurat.
             </h1>
             <p class="reveal is-visible mt-6 text-base sm:text-lg text-[#44403C] max-w-xl leading-relaxed">
                 CargoTrace membantu tim logistik dan pelanggan melihat posisi barang terkini, riwayat pengiriman lengkap, deteksi keterlambatan otomatis, dan peta rute pelayaran dalam satu tempat.
