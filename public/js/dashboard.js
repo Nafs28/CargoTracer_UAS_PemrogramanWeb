@@ -57,11 +57,7 @@ window.loadDashboardData = async function () {
             .map((code, i) => ({ code, count: statusDataRaw[i] || 0 }))
             .filter((item) => item.count > 0);
 
-        const donutLabels = filteredStatus.map((item) => {
-            const name = statusIndoMap[item.code]?.label || item.code;
-            const pct = totalStatusCount > 0 ? Math.round((item.count / totalStatusCount) * 100) : 0;
-            return `${name} (${item.count} • ${pct}%)`;
-        });
+        const donutLabels = filteredStatus.map((item) => statusIndoMap[item.code]?.label || item.code);
         const donutData = filteredStatus.map((item) => item.count);
         const donutColors = filteredStatus.map((item) => statusIndoMap[item.code]?.color || '#A8A29E');
 
@@ -96,9 +92,26 @@ window.loadDashboardData = async function () {
         }, {
             cutout: '66%',
             plugins: {
-                legend: { position: 'bottom', labels: { color: '#44403C', font: { size: 11 }, boxWidth: 10, padding: 10 } },
+                legend: { display: false },
             },
         }, [centerTextPlugin]);
+
+        const legendContainer = document.getElementById('chart-status-legend');
+        if (legendContainer) {
+            legendContainer.innerHTML = filteredStatus.map((item) => {
+                const meta = statusIndoMap[item.code] || { label: item.code, color: '#A8A29E' };
+                const pct = totalStatusCount > 0 ? Math.round((item.count / totalStatusCount) * 100) : 0;
+                return `
+                    <div class="flex items-center justify-between py-0.5">
+                        <span class="inline-flex items-center gap-2 text-[#44403C] font-medium">
+                            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${meta.color};"></span>
+                            ${meta.label}
+                        </span>
+                        <span class="font-mono text-[11px] font-semibold text-[#1C1917]">${item.count} <span class="text-[#78716C] font-normal">(${pct}%)</span></span>
+                    </div>
+                `;
+            }).join('');
+        }
 
         // 2. Bar Chart Horizontal Volume Armada (tanpa desimal, Terracotta pekat hanya di tertinggi)
         const carrierColors = carrierCounts.map((val) => (val === maxCarrierVal && maxCarrierVal > 0 ? '#C2410C' : '#C8C2B6'));

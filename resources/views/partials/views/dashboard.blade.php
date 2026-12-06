@@ -46,9 +46,10 @@
                 <h3 class="text-sm font-semibold text-[#1C1917]">Distribusi Status Kargo</h3>
                 <span class="text-[11px] text-[#78716C]">Ringkasan status</span>
             </div>
-            <div class="h-64 relative flex items-center justify-center">
+            <div class="h-44 relative flex items-center justify-center">
                 <canvas id="chart-status"></canvas>
             </div>
+            <div id="chart-status-legend" class="mt-4 pt-3 border-t border-[#E2DFD7] space-y-1.5 text-xs"></div>
         </div>
         <div class="p-6 rounded-xl bg-[#F0EEE9] border border-[#E2DFD7]">
             <div class="mb-4 pb-3 border-b border-[#E2DFD7] flex items-center justify-between">
