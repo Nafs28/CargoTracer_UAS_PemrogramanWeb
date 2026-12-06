@@ -154,7 +154,7 @@
             </div>
 
             <!-- Pemilih Rute Interaktif (Menggerakkan Peta Background Secara Halus) -->
-            <div class="reveal is-visible mt-9 hidden md:block text-xs max-w-xl neu-surface p-4 rounded-2xl">
+            <div class="reveal is-visible mt-9 hidden md:block text-xs max-w-xl">
                 <span class="block text-[#57534E] font-medium mb-2">Sorot Rute Peta:</span>
                 <div class="flex flex-wrap items-center gap-2">
                     <button type="button" onclick="window.focusHeroRoute(0)" class="hero-route-btn px-3 py-1.5 rounded-md bg-[#C2410C] text-white font-medium transition">
