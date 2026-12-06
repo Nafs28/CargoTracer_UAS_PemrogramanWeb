@@ -432,11 +432,51 @@ function initGlobeMap() {
     globeMap.on('load', () => {
         globeLoaded = true;
 
+        const registerArrowIcon = (name, fillColor) => {
+            const size = 40;
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            ctx.beginPath();
+            ctx.moveTo(20, 4);
+            ctx.lineTo(34, 34);
+            ctx.lineTo(20, 27);
+            ctx.lineTo(6, 34);
+            ctx.closePath();
+            ctx.fillStyle = fillColor;
+            ctx.fill();
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.lineJoin = 'round';
+            ctx.stroke();
+            globeMap.addImage(name, ctx.getImageData(0, 0, size, size), { pixelRatio: 2 });
+        };
+
+        registerArrowIcon('route-arrow-ontime', '#38BDF8');
+        registerArrowIcon('route-arrow-delayed', '#FB7185');
+
         globeMap.addSource('shipment-routes', { type: 'geojson', data: emptyFc() });
+        globeMap.addSource('shipment-arrows', { type: 'geojson', data: emptyFc() });
         globeMap.addSource('shipment-ports', { type: 'geojson', data: emptyFc() });
         globeMap.addSource('shipment-pulses', { type: 'geojson', data: emptyFc() });
         globeMap.addSource('gps-trails', { type: 'geojson', data: emptyFc() });
         globeMap.addSource('gps-devices', { type: 'geojson', data: emptyFc() });
+
+        globeMap.addLayer({
+            id: 'shipment-routes-casing',
+            type: 'line',
+            source: 'shipment-routes',
+            layout: {
+                'line-cap': 'round',
+                'line-join': 'round',
+            },
+            paint: {
+                'line-color': '#0F172A',
+                'line-width': 5.5,
+                'line-opacity': 0.65,
+            },
+        });
 
         globeMap.addLayer({
             id: 'shipment-routes-layer',
@@ -448,8 +488,23 @@ function initGlobeMap() {
             },
             paint: {
                 'line-color': ['get', 'color'],
-                'line-width': 2.5,
-                'line-opacity': 0.95,
+                'line-width': 2.8,
+                'line-dasharray': [3, 2],
+                'line-opacity': 0.98,
+            },
+        });
+
+        globeMap.addLayer({
+            id: 'shipment-arrows-layer',
+            type: 'symbol',
+            source: 'shipment-arrows',
+            layout: {
+                'icon-image': ['get', 'icon'],
+                'icon-size': 0.9,
+                'icon-rotate': ['get', 'bearing'],
+                'icon-rotation-alignment': 'map',
+                'icon-allow-overlap': true,
+                'icon-ignore-placement': true,
             },
         });
 
@@ -524,7 +579,8 @@ function initGlobeMap() {
 
         globeMap.on('click', 'shipment-ports-layer', showShipmentPopupOnGlobe);
         globeMap.on('click', 'shipment-routes-layer', showShipmentPopupOnGlobe);
-        ['shipment-ports-layer', 'shipment-routes-layer'].forEach((layerId) => {
+        globeMap.on('click', 'shipment-arrows-layer', showShipmentPopupOnGlobe);
+        ['shipment-ports-layer', 'shipment-routes-layer', 'shipment-arrows-layer'].forEach((layerId) => {
             globeMap.on('mouseenter', layerId, () => {
                 globeMap.getCanvas().style.cursor = 'pointer';
             });
@@ -626,6 +682,7 @@ function syncGlobeData() {
     if (!globeMap || !globeLoaded) return;
 
     const routeFeatures = [];
+    const arrowFeatures = [];
     const portFeatures = [];
     globeRoutePaths = [];
     cachedShipments.forEach((s, idx) => {
@@ -635,7 +692,7 @@ function syncGlobeData() {
         const dLat = parseFloat(s.destination.latitude);
         const dLng = parseFloat(s.destination.longitude);
         const curvedLngLats = buildCurvedRoute(oLat, oLng, dLat, dLng, 64).map(([lat, lng]) => [lng, lat]);
-        const routeColor = s.is_delayed ? '#F43F5E' : '#38BDF8';
+        const routeColor = s.is_delayed ? '#FB7185' : '#38BDF8';
 
         routeFeatures.push({
             type: 'Feature',
@@ -645,6 +702,20 @@ function syncGlobeData() {
                 label: `<b>Rute:</b> ${s.origin.name} &rarr; ${s.destination.name}`,
             },
             geometry: { type: 'LineString', coordinates: curvedLngLats },
+        });
+
+        const midA = curvedLngLats[31];
+        const midB = curvedLngLats[33];
+        const bearing = Math.atan2(midB[0] - midA[0], midB[1] - midA[1]) * (180 / Math.PI);
+        arrowFeatures.push({
+            type: 'Feature',
+            properties: {
+                shipment_id: s.id,
+                icon: s.is_delayed ? 'route-arrow-delayed' : 'route-arrow-ontime',
+                bearing,
+                label: `<b>Rute:</b> ${s.origin.name} &rarr; ${s.destination.name}`,
+            },
+            geometry: { type: 'Point', coordinates: midA },
         });
         if (s.current_status !== 'DELIVERED' && s.current_status !== 'CANCELLED') {
             globeRoutePaths.push({ coords: curvedLngLats, color: routeColor, phase: (idx * 0.23) % 1 });
@@ -687,6 +758,7 @@ function syncGlobeData() {
     });
 
     globeMap.getSource('shipment-routes')?.setData({ type: 'FeatureCollection', features: routeFeatures });
+    globeMap.getSource('shipment-arrows')?.setData({ type: 'FeatureCollection', features: arrowFeatures });
     globeMap.getSource('shipment-ports')?.setData({ type: 'FeatureCollection', features: portFeatures });
     globeMap.getSource('gps-trails')?.setData({ type: 'FeatureCollection', features: trailFeatures });
     globeMap.getSource('gps-devices')?.setData({ type: 'FeatureCollection', features: deviceFeatures });
