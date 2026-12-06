@@ -58,10 +58,10 @@
             <div class="absolute bottom-4 left-4 z-[1000] flex flex-wrap items-center gap-2">
                 <div class="inline-flex p-0.5 rounded-lg bg-[#F9F8F6]/95 backdrop-blur-sm border border-[#D6D3CB] shadow-sm">
                     <button type="button" id="btn-map-mode-2d" onclick="window.switchMapMode('2d')" class="px-3 py-1 rounded-md bg-[#C2410C] text-white text-xs font-semibold transition">
-                        Peta 2D
+                        2D
                     </button>
                     <button type="button" id="btn-map-mode-3d" onclick="window.switchMapMode('3d')" class="px-3 py-1 rounded-md text-[#57534E] hover:text-[#1C1917] text-xs font-semibold transition">
-                        Globe 3D
+                        3D
                     </button>
                 </div>
                 <button type="button" onclick="window.resetMapView()" class="px-2.5 py-1.5 rounded-lg bg-[#F9F8F6]/95 backdrop-blur-sm border border-[#D6D3CB] hover:bg-[#E7E4DC] text-xs font-semibold text-[#1C1917] shadow-sm transition">
