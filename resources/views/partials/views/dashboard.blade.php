@@ -18,24 +18,24 @@
     <!-- 4 Kartu Metrik KPI -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         <div class="p-5 rounded-xl bg-[#F0EEE9] border border-[#E2DFD7]">
-            <span class="text-xs font-semibold text-[#57534E]">Total Volume Kargo</span>
+            <span class="text-xs font-semibold text-[#57534E]">Total Kargo Aktif</span>
             <p id="kpi-total" class="font-serif-editorial text-4xl font-semibold text-[#1C1917] mt-2">0</p>
-            <span class="text-xs text-[#78716C] mt-1 block">Seluruh order tercatat</span>
+            <span id="kpi-total-sub" class="text-xs text-[#78716C] mt-1 block">Dari 0 total kargo</span>
         </div>
         <div class="p-5 rounded-xl bg-[#F0EEE9] border border-[#E2DFD7]">
-            <span class="text-xs font-semibold text-[#57534E]">Dalam Perjalanan</span>
-            <p id="kpi-intransit" class="font-serif-editorial text-4xl font-semibold text-[#1C1917] mt-2">0</p>
-            <span class="text-xs text-[#78716C] mt-1 block">Armada sedang berlayar</span>
+            <span class="text-xs font-semibold text-[#57534E]">Sedang Transit</span>
+            <p id="kpi-intransit" class="font-serif-editorial text-4xl font-semibold text-[#C2410C] mt-2">0</p>
+            <span class="text-xs text-[#78716C] mt-1 block">Armada dalam perjalanan</span>
         </div>
         <div class="p-5 rounded-xl bg-[#F0EEE9] border border-[#E2DFD7]">
-            <span class="text-xs font-semibold text-[#57534E]">Rasio Tepat Waktu (SLA)</span>
-            <p id="kpi-ontime" class="font-serif-editorial text-4xl font-semibold text-[#1C1917] mt-2">100%</p>
+            <span class="text-xs font-semibold text-[#57534E]">Persentase Tepat Waktu</span>
+            <p id="kpi-ontime" class="font-serif-editorial text-4xl font-semibold text-[#166534] mt-2">100%</p>
             <span id="kpi-delayed-sub" class="text-xs text-[#78716C] mt-1 block">0 kargo terlambat</span>
         </div>
         <div class="p-5 rounded-xl bg-[#F0EEE9] border border-[#E2DFD7]">
-            <span class="text-xs font-semibold text-[#57534E]">Kendala Terbuka</span>
-            <p id="kpi-exceptions" class="font-serif-editorial text-4xl font-semibold text-[#C2410C] mt-2">0</p>
-            <span class="text-xs text-[#78716C] mt-1 block">Butuh eskalasi operasional</span>
+            <span class="text-xs font-semibold text-[#57534E]">Armada Teraktif</span>
+            <p id="kpi-top-carrier" class="font-serif-editorial text-2xl sm:text-3xl font-semibold text-[#1C1917] mt-2 truncate" title="-">-</p>
+            <span id="kpi-top-carrier-sub" class="text-xs text-[#78716C] mt-1 block">0 kargo ditangani</span>
         </div>
     </div>
 
@@ -44,7 +44,7 @@
         <div class="p-6 rounded-xl bg-[#F0EEE9] border border-[#E2DFD7]">
             <div class="mb-4 pb-3 border-b border-[#E2DFD7] flex items-center justify-between">
                 <h3 class="text-sm font-semibold text-[#1C1917]">Distribusi Status Kargo</h3>
-                <span class="text-[11px] text-[#78716C]">Siklus hidup</span>
+                <span class="text-[11px] text-[#78716C]">Ringkasan status</span>
             </div>
             <div class="h-64 relative flex items-center justify-center">
                 <canvas id="chart-status"></canvas>
@@ -62,7 +62,7 @@
         <div class="p-6 rounded-xl bg-[#F0EEE9] border border-[#E2DFD7]">
             <div class="mb-4 pb-3 border-b border-[#E2DFD7] flex items-center justify-between">
                 <h3 class="text-sm font-semibold text-[#1C1917]">Tren Pengiriman 14 Hari</h3>
-                <span class="text-[11px] text-[#78716C]">Tepat waktu vs Terlambat</span>
+                <span id="trend-ontime-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#DCFCE7] text-[#166534] border border-[#BBF7D0]">100% On-Time</span>
             </div>
             <div class="h-64 relative flex items-center justify-center">
                 <canvas id="chart-trend"></canvas>
