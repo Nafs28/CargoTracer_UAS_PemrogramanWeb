@@ -15,7 +15,7 @@
     <style>
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #F9F8F6;
+            background-color: #EFECE6;
             color: #1C1917;
             font-size: 16px;
             line-height: 1.65;
@@ -37,7 +37,7 @@
             transform: translateY(0);
         }
 
-        /* Blending Peta Latar Belakang ke Warna Warm Alabaster (#F9F8F6) */
+        /* Blending Peta Latar Belakang ke Warna Warm Alabaster (#EFECE6) */
         #hero-bg-map {
             filter: saturate(0.75) sepia(0.12) contrast(1.02);
             opacity: 1;
@@ -45,12 +45,44 @@
         .map-blend-overlay {
             pointer-events: none;
             background:
-                linear-gradient(to right, #F9F8F6 0%, rgba(249,248,246,0.88) 16%, rgba(249,248,246,0) 38%),
-                linear-gradient(to bottom, #F9F8F6 0%, rgba(249,248,246,0) 10%, rgba(249,248,246,0) 88%, #F9F8F6 100%);
+                linear-gradient(to right, #EFECE6 0%, rgba(239,236,230,0.88) 16%, rgba(239,236,230,0) 38%),
+                linear-gradient(to bottom, #EFECE6 0%, rgba(239,236,230,0) 10%, rgba(239,236,230,0) 88%, #EFECE6 100%);
+        }
+
+        /* Neumorphism (Soft UI) untuk Landing Page */
+        nav {
+            background-color: rgba(239, 236, 230, 0.92) !important;
+            border-bottom: none !important;
+            box-shadow: 0 4px 14px #D6D1C7;
+        }
+        header {
+            background-color: #EFECE6 !important;
+        }
+        #features .rounded-xl,
+        #demo-accounts .rounded-xl {
+            background-color: rgba(239, 236, 230, 0.92) !important;
+            border: 1px solid rgba(255, 255, 255, 0.6) !important;
+            box-shadow: 8px 8px 16px #D4CFC5, -8px -8px 16px #FFFFFF !important;
+        }
+        #features .rounded-xl:hover,
+        #demo-accounts .rounded-xl:hover {
+            box-shadow: 11px 11px 22px #CFC9BE, -11px -11px 22px #FFFFFF !important;
+        }
+        .hero-route-btn {
+            background-color: #EFECE6 !important;
+            border: 1px solid rgba(255, 255, 255, 0.65) !important;
+            box-shadow: 4px 4px 8px #D4CFC5, -4px -4px 8px #FFFFFF !important;
+        }
+        .hero-route-btn:active {
+            box-shadow: inset 2px 2px 5px #D4CFC5, inset -2px -2px 5px #FFFFFF !important;
+        }
+        a.bg-\[\#C2410C\],
+        button.bg-\[\#C2410C\] {
+            box-shadow: 4px 4px 10px rgba(194, 65, 12, 0.28), -3px -3px 8px rgba(255, 255, 255, 0.85) !important;
         }
     </style>
 </head>
-<body class="min-h-full flex flex-col bg-[#F9F8F6] text-[#1C1917] selection:bg-[#C2410C] selection:text-white">
+<body class="min-h-full flex flex-col bg-[#EFECE6] text-[#1C1917] selection:bg-[#C2410C] selection:text-white">
 
     <!-- Navbar -->
     <nav class="border-b border-[#E2DFD7] bg-[#F9F8F6]/95 sticky top-0 z-50">
@@ -126,9 +158,9 @@
 
     <!-- Background Maritim (Peta Dunia, Kapal Kargo, Laut) untuk Bagian Fitur & Akses Peran -->
     <div class="relative overflow-hidden bg-cover bg-center bg-fixed" style="background-image: url('/images/maritime-bg.jpg');">
-        <div class="absolute inset-0 bg-[#F9F8F6]/65 pointer-events-none"></div>
-        <div class="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-[#F9F8F6] via-[#F9F8F6]/80 to-transparent pointer-events-none z-[1]"></div>
-        <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#F0EEE9]/85 to-transparent pointer-events-none z-[1]"></div>
+        <div class="absolute inset-0 bg-[#EFECE6]/65 pointer-events-none"></div>
+        <div class="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-[#EFECE6] via-[#EFECE6]/80 to-transparent pointer-events-none z-[1]"></div>
+        <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#EFECE6]/90 to-transparent pointer-events-none z-[1]"></div>
 
         <!-- Features Section -->
         <section id="features" class="relative z-10 py-20 border-b border-[#E2DFD7]">

@@ -23,7 +23,7 @@
     <style>
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #F9F8F6;
+            background-color: #EFECE6;
             color: #1C1917;
             font-size: 16px;
             line-height: 1.65;
@@ -34,7 +34,7 @@
         }
         code, pre, .font-mono { font-family: 'JetBrains Mono', monospace; }
         .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
-        .custom-scrollbar::-webkit-scrollbar-track { background: #F0EEE9; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #EFECE6; }
         .custom-scrollbar::-webkit-scrollbar-thumb { background: #D6D3CB; border-radius: 3px; }
         .leaflet-container { z-index: 10 !important; border-radius: 0.5rem; }
         @keyframes fadeSlideIn {
@@ -42,9 +42,68 @@
             to { opacity: 1; transform: translateY(0); }
         }
         .view-animate { animation: fadeSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+
+        /* Neumorphism (Soft UI) — Warm Alabaster & Terracotta */
+        #auth-section, main {
+            background-color: #EFECE6 !important;
+        }
+        aside {
+            background-color: #EFECE6 !important;
+            border-right: none !important;
+            box-shadow: 6px 0 16px #D6D1C7;
+        }
+        main .rounded-xl,
+        #auth-section .rounded-xl,
+        [id$="-modal"] > .rounded-xl,
+        aside .rounded-xl {
+            background-color: #EFECE6 !important;
+            border: 1px solid rgba(255, 255, 255, 0.55) !important;
+            box-shadow: 7px 7px 14px #D6D1C7, -7px -7px 14px #FFFFFF !important;
+        }
+        main input:not([type="radio"]):not([type="checkbox"]),
+        main select,
+        main textarea,
+        #auth-section input:not([type="radio"]):not([type="checkbox"]),
+        [id$="-modal"] input:not([type="radio"]):not([type="checkbox"]),
+        [id$="-modal"] select,
+        [id$="-modal"] textarea {
+            background-color: #EAE6DF !important;
+            border: 1px solid rgba(255, 255, 255, 0.4) !important;
+            box-shadow: inset 3px 3px 6px #D4CFC5, inset -3px -3px 6px #FFFFFF !important;
+        }
+        main input:focus,
+        main select:focus,
+        main textarea:focus,
+        #auth-section input:focus,
+        [id$="-modal"] input:focus,
+        [id$="-modal"] select:focus,
+        [id$="-modal"] textarea:focus {
+            box-shadow: inset 3px 3px 6px #CFC9BE, inset -3px -3px 6px #FFFFFF, 0 0 0 2px rgba(194, 65, 12, 0.25) !important;
+        }
+        main button.bg-\[\#F9F8F6\],
+        main button.bg-\[\#F0EEE9\],
+        #auth-section button.bg-\[\#F9F8F6\],
+        aside button.bg-\[\#F9F8F6\] {
+            background-color: #EFECE6 !important;
+            border: 1px solid rgba(255, 255, 255, 0.6) !important;
+            box-shadow: 4px 4px 8px #D6D1C7, -4px -4px 8px #FFFFFF !important;
+        }
+        main button.bg-\[\#F9F8F6\]:active,
+        main button.bg-\[\#F0EEE9\]:active,
+        #auth-section button.bg-\[\#F9F8F6\]:active {
+            box-shadow: inset 2px 2px 5px #D4CFC5, inset -2px -2px 5px #FFFFFF !important;
+        }
+        button.bg-\[\#C2410C\],
+        a.bg-\[\#C2410C\] {
+            box-shadow: 4px 4px 10px rgba(194, 65, 12, 0.28), -3px -3px 8px rgba(255, 255, 255, 0.85) !important;
+        }
+        button.bg-\[\#C2410C\]:active,
+        a.bg-\[\#C2410C\]:active {
+            box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.25) !important;
+        }
     </style>
 </head>
-<body class="h-full bg-[#F9F8F6] text-[#1C1917] antialiased flex flex-col selection:bg-[#C2410C] selection:text-white">
+<body class="h-full bg-[#EFECE6] text-[#1C1917] antialiased flex flex-col selection:bg-[#C2410C] selection:text-white">
 
     <!-- Notifikasi Toast -->
     <div id="toast-container" class="fixed top-5 right-5 z-[9999] flex flex-col gap-2 pointer-events-none"></div>
