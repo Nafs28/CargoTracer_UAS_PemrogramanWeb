@@ -72,12 +72,13 @@
     </div>
 
     <!-- Aktivitas Pelacakan Terkini -->
-    <div class="p-6 rounded-xl bg-[#F0EEE9] border border-[#E2DFD7]">
-        <div class="mb-4 pb-3 border-b border-[#E2DFD7] flex items-center justify-between">
+    <div class="space-y-3">
+        <div class="flex items-center justify-between px-1">
             <h3 class="text-sm font-semibold text-[#1C1917]">Milestone Pelacakan Terkini</h3>
             <span class="text-xs font-medium text-[#C2410C]">Riwayat Append-Only</span>
         </div>
-        <div class="overflow-x-auto">
+        <div class="p-6 rounded-xl bg-[#F0EEE9] border border-[#E2DFD7]">
+            <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
                 <thead class="text-[#57534E] border-b border-[#E2DFD7] uppercase tracking-wider text-[10px]">
                     <tr>
@@ -93,6 +94,7 @@
                     <tr><td colspan="6" class="py-6 text-center text-[#78716C]">Memuat data operasional...</td></tr>
                 </tbody>
             </table>
+            </div>
         </div>
     </div>
 </section>
