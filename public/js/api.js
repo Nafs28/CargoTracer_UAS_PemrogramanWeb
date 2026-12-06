@@ -98,6 +98,21 @@ window.severityBadge = function (severity) {
     return `<span class="inline-flex items-center whitespace-nowrap px-2 py-0.5 rounded-md text-[10px] font-bold uppercase border ${cls}">${severity || '-'}</span>`;
 };
 
+window.translateTrackingDesc = function (desc) {
+    if (!desc) return '-';
+    if (desc === 'Vessel navigating international maritime corridor under steady propulsion.') {
+        return 'Kapal berlayar melalui koridor maritim internasional dengan kecepatan stabil.';
+    }
+    if (desc === 'Cargo cleared customs and successfully signed off at final destination.') {
+        return 'Kargo telah lolos bea cukai dan diterima di tujuan akhir.';
+    }
+    const loadedMatch = desc.match(/^Container loaded onto vessel at (.+)\.$/);
+    if (loadedMatch) {
+        return `Kontainer dimuat ke kapal di ${loadedMatch[1]}.`;
+    }
+    return desc;
+};
+
 window.loadMasterReferences = async function () {
     try {
         const [carriersRes, locationsRes] = await Promise.all([

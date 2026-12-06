@@ -233,7 +233,7 @@ class DatabaseSeeder extends Seeder
                         'event_time' => Carbon::parse($def['dep'])->addHours(2),
                         'latitude' => $def['origin']->latitude,
                         'longitude' => $def['origin']->longitude,
-                        'description' => "Container loaded onto vessel at {$def['origin']->name}.",
+                        'description' => "Kontainer dimuat ke kapal di {$def['origin']->name}.",
                         'created_by' => $operator->id,
                     ]
                 );
@@ -248,7 +248,7 @@ class DatabaseSeeder extends Seeder
                         'event_time' => Carbon::parse($def['dep'])->addDays(2),
                         'latitude' => $midLat,
                         'longitude' => $midLng,
-                        'description' => "Vessel navigating international maritime corridor under steady propulsion.",
+                        'description' => "Kapal berlayar melalui koridor maritim internasional dengan kecepatan stabil.",
                         'created_by' => $operator->id,
                     ]
                 );
@@ -261,7 +261,7 @@ class DatabaseSeeder extends Seeder
                             'event_time' => $def['arr'],
                             'latitude' => $def['destination']->latitude,
                             'longitude' => $def['destination']->longitude,
-                            'description' => "Cargo cleared customs and successfully signed off at final destination.",
+                            'description' => "Kargo telah lolos bea cukai dan diterima di tujuan akhir.",
                             'created_by' => $operator->id,
                         ]
                     );

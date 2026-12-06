@@ -145,7 +145,7 @@ window.openShipmentDetail = async function (id) {
                             ${window.statusBadge(e.status_type)}
                             <span class="text-[10px] font-mono text-[#78716C]">${new Date(e.event_time).toLocaleString('id-ID')}</span>
                         </div>
-                        <p class="text-xs text-[#1C1917] font-medium">${e.description}</p>
+                        <p class="text-xs text-[#1C1917] font-medium">${window.translateTrackingDesc(e.description)}</p>
                         <span class="text-[10px] text-[#57534E]">${e.location?.name || 'Titik Transit Maritim'} (${e.latitude ? `${parseFloat(e.latitude).toFixed(4)}, ${parseFloat(e.longitude).toFixed(4)}` : '-'}) • Oleh: ${e.creator?.name || '-'}</span>
                     </div>
                 </div>

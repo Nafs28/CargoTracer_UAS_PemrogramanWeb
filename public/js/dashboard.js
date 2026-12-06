@@ -216,7 +216,7 @@ window.loadDashboardData = async function () {
                     <div class="font-medium text-[#1C1917]">${locName}</div>
                     <div class="text-[11px] font-mono text-[#78716C]">${coordsText}</div>
                 </td>
-                <td class="py-3.5 px-4 text-[#57534E] align-middle min-w-[220px]">${evt.description}</td>
+                <td class="py-3.5 px-4 text-[#57534E] align-middle min-w-[220px]">${window.translateTrackingDesc(evt.description)}</td>
                 <td class="py-3.5 px-4 text-[#57534E] whitespace-nowrap align-middle">${evt.creator ? evt.creator.name : '-'}</td>
             </tr>`;
         }).join('');
