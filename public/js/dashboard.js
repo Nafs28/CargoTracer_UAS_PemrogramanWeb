@@ -138,7 +138,7 @@ window.loadDashboardData = async function () {
                     grid: { color: '#E2DFD7' },
                 },
                 y: {
-                    ticks: { color: '#1C1917', font: { size: 11, weight: '500' } },
+                    ticks: { crossAlign: 'far', color: '#1C1917', font: { size: 11, weight: '500' } },
                     grid: { display: false },
                 },
             },
