@@ -55,10 +55,22 @@
         main .rounded-xl,
         #auth-section .rounded-xl,
         [id$="-modal"] > .rounded-xl,
-        aside .rounded-xl {
+        [id$="-modal"] .rounded-lg.bg-\[\#F0EEE9\],
+        [id$="-modal"] .rounded-lg.bg-\[\#F9F8F6\],
+        aside .rounded-xl,
+        #notifications-dropdown {
             background-color: #EFECE6 !important;
             border: 1px solid rgba(255, 255, 255, 0.55) !important;
             box-shadow: 7px 7px 14px #D6D1C7, -7px -7px 14px #FFFFFF !important;
+        }
+        #auth-section .grid.grid-cols-2.rounded-lg {
+            background-color: #EAE6DF !important;
+            border: 1px solid rgba(255, 255, 255, 0.4) !important;
+            box-shadow: inset 3px 3px 6px #D4CFC5, inset -3px -3px 6px #FFFFFF !important;
+        }
+        aside .nav-item:not(.bg-\[\#C2410C\]):hover {
+            background-color: #EFECE6 !important;
+            box-shadow: 3px 3px 6px #D6D1C7, -3px -3px 6px #FFFFFF !important;
         }
         main input:not([type="radio"]):not([type="checkbox"]),
         main select,

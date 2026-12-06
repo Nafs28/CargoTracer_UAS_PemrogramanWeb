@@ -96,6 +96,11 @@
         button.bg-\[\#C2410C\] {
             box-shadow: 4px 4px 10px rgba(194, 65, 12, 0.28), -3px -3px 8px rgba(255, 255, 255, 0.85) !important;
         }
+        footer {
+            background-color: #EFECE6 !important;
+            border-top: none !important;
+            box-shadow: 0 -4px 14px #D6D1C7;
+        }
     </style>
 </head>
 <body class="min-h-full flex flex-col bg-[#EFECE6] text-[#1C1917] selection:bg-[#C2410C] selection:text-white">
