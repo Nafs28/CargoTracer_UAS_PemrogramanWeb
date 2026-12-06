@@ -109,6 +109,9 @@
         a.bg-\[\#C2410C\] {
             box-shadow: 4px 4px 10px rgba(194, 65, 12, 0.28), -3px -3px 8px rgba(255, 255, 255, 0.85) !important;
         }
+        #map-view .relative button.bg-\[\#C2410C\] {
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45) !important;
+        }
         button.bg-\[\#C2410C\]:active,
         a.bg-\[\#C2410C\]:active {
             box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.25) !important;
