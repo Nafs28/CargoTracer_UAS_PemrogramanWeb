@@ -85,7 +85,7 @@ window.loadGlobalMap = async function () {
         endpointEl.textContent = `${window.location.origin}/api/gps/ingest`;
     }
 
-    const map = L.map('global-leaflet-map').setView([5.0, 100.0], 3);
+    const map = L.map('global-leaflet-map', { attributionControl: false }).setView([5.0, 100.0], 3);
     window.appState.globalMap = map;
     window.appState.gpsLayer = L.layerGroup().addTo(map);
 
