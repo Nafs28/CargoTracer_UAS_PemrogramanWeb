@@ -59,27 +59,38 @@
             background-color: #EFECE6 !important;
         }
         #features .rounded-xl,
-        #demo-accounts .rounded-xl {
-            background-color: rgba(239, 236, 230, 0.92) !important;
-            border: 1px solid rgba(255, 255, 255, 0.6) !important;
-            box-shadow: 8px 8px 16px #D4CFC5, -8px -8px 16px #FFFFFF !important;
+        #demo-accounts .rounded-xl,
+        #hero-route-info,
+        .neu-surface {
+            background-color: rgba(239, 236, 230, 0.94) !important;
+            border: 1px solid rgba(255, 255, 255, 0.65) !important;
+            box-shadow: 8px 8px 16px #D1CBC0, -8px -8px 16px #FFFFFF !important;
         }
         #features .rounded-xl:hover,
         #demo-accounts .rounded-xl:hover {
-            box-shadow: 11px 11px 22px #CFC9BE, -11px -11px 22px #FFFFFF !important;
+            box-shadow: 11px 11px 22px #C9C3B7, -11px -11px 22px #FFFFFF !important;
+        }
+        .neu-btn-soft {
+            background-color: #EFECE6 !important;
+            border: 1px solid rgba(255, 255, 255, 0.7) !important;
+            box-shadow: 5px 5px 10px #D1CBC0, -5px -5px 10px #FFFFFF !important;
+        }
+        .neu-btn-soft:active {
+            box-shadow: inset 3px 3px 6px #CFC9BE, inset -3px -3px 6px #FFFFFF !important;
         }
         .hero-route-btn {
             background-color: #EFECE6;
-            border: 1px solid rgba(255, 255, 255, 0.65) !important;
-            box-shadow: 4px 4px 8px #D4CFC5, -4px -4px 8px #FFFFFF !important;
+            border: 1px solid rgba(255, 255, 255, 0.7) !important;
+            box-shadow: 4px 4px 8px #D1CBC0, -4px -4px 8px #FFFFFF !important;
+        }
+        .hero-route-btn:active {
+            box-shadow: inset 2px 2px 5px #CFC9BE, inset -2px -2px 5px #FFFFFF !important;
         }
         .hero-route-btn.bg-\[\#C2410C\] {
             background-color: #C2410C !important;
             color: #FFFFFF !important;
             border-color: #C2410C !important;
-        }
-        .hero-route-btn:active {
-            box-shadow: inset 2px 2px 5px #D4CFC5, inset -2px -2px 5px #FFFFFF !important;
+            box-shadow: 4px 4px 10px rgba(194, 65, 12, 0.32), -3px -3px 8px rgba(255, 255, 255, 0.85) !important;
         }
         a.bg-\[\#C2410C\],
         button.bg-\[\#C2410C\] {
@@ -132,13 +143,13 @@
                 <a href="/app" class="px-6 py-3 rounded-lg bg-[#C2410C] hover:bg-[#9A3412] text-white text-sm font-semibold transition transform hover:-translate-y-0.5">
                     Masuk ke Workspace →
                 </a>
-                <a href="#features" class="px-6 py-3 rounded-lg bg-[#F0EEE9] border border-[#E2DFD7] hover:bg-[#E7E4DC] text-[#1C1917] text-sm font-semibold transition">
+                <a href="#features" class="neu-btn-soft px-6 py-3 rounded-xl text-[#1C1917] text-sm font-semibold transition">
                     Pelajari Fitur
                 </a>
             </div>
 
             <!-- Pemilih Rute Interaktif (Menggerakkan Peta Background Secara Halus) -->
-            <div class="reveal is-visible mt-9 hidden md:block text-xs max-w-xl">
+            <div class="reveal is-visible mt-9 hidden md:block text-xs max-w-xl neu-surface p-4 rounded-2xl">
                 <span class="block text-[#57534E] font-medium mb-2">Sorot Rute Peta:</span>
                 <div class="flex flex-wrap items-center gap-2">
                     <button type="button" onclick="window.focusHeroRoute(0)" class="hero-route-btn px-3 py-1.5 rounded-md bg-[#C2410C] text-white font-medium transition">
