@@ -54,7 +54,7 @@
         <div class="p-6 rounded-xl bg-[#F0EEE9] border border-[#E2DFD7]">
             <div class="mb-4 pb-3 border-b border-[#E2DFD7] flex items-center justify-between">
                 <h3 class="text-sm font-semibold text-[#1C1917]">Volume Per Armada</h3>
-                <span class="text-[11px] text-[#78716C]">Pangsa muatan</span>
+                <span class="text-[11px] text-[#78716C]">Muatan</span>
             </div>
             <div class="h-64 relative flex items-center justify-center">
                 <canvas id="chart-carrier"></canvas>
