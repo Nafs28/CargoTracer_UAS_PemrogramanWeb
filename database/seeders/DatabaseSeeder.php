@@ -189,6 +189,142 @@ class DatabaseSeeder extends Seeder
                 'delay_hours' => 0.0,
                 'severity' => null,
             ],
+            [
+                'number' => 'CT-20261120-6B1C8E',
+                'customer' => $customer,
+                'carrier' => $carrierModels[0], // Maersk
+                'origin' => $locModels[8], // Belawan
+                'destination' => $locModels[9], // Makassar
+                'status' => 'IN_TRANSIT',
+                'cargo' => 'Produk Kelapa Sawit & Oleokimia',
+                'weight' => 28400.00,
+                'volume' => 72.00,
+                'dep' => Carbon::now()->subDays(3),
+                'arr' => Carbon::now()->addDays(4),
+                'est' => Carbon::now()->addDays(4),
+                'is_delayed' => false,
+                'delay_hours' => 0.0,
+                'severity' => null,
+            ],
+            [
+                'number' => 'CT-20261122-9A4E11',
+                'customer' => $customer2,
+                'carrier' => $carrierModels[1], // MSC
+                'origin' => $locModels[10], // Semarang
+                'destination' => $locModels[11], // Bitung
+                'status' => 'DELIVERED',
+                'cargo' => 'Furnitur Kayu Jati & Kerajinan',
+                'weight' => 15600.00,
+                'volume' => 48.00,
+                'dep' => Carbon::now()->subDays(11),
+                'arr' => Carbon::now()->subDays(3),
+                'est' => Carbon::now()->subDays(3),
+                'is_delayed' => false,
+                'delay_hours' => 0.0,
+                'severity' => null,
+            ],
+            [
+                'number' => 'CT-20261124-2F7D3B',
+                'customer' => $customer,
+                'carrier' => $carrierModels[2], // CMA CGM
+                'origin' => $locModels[7], // Busan
+                'destination' => $locModels[5], // Los Angeles
+                'status' => 'IN_TRANSIT',
+                'cargo' => 'Komponen Otomotif & Baterai EV',
+                'weight' => 36800.00,
+                'volume' => 95.00,
+                'dep' => Carbon::now()->subDays(5),
+                'arr' => Carbon::now()->addDays(9),
+                'est' => Carbon::now()->addDays(9)->addHours(14),
+                'is_delayed' => true,
+                'delay_hours' => 14.0,
+                'severity' => 'MEDIUM',
+            ],
+            [
+                'number' => 'CT-20261126-5C8A20',
+                'customer' => $customer2,
+                'carrier' => $carrierModels[0], // Maersk
+                'origin' => $locModels[2], // Singapore
+                'destination' => $locModels[6], // Dubai Jebel Ali
+                'status' => 'DELIVERED',
+                'cargo' => 'Mesin Industri & Suku Cadang',
+                'weight' => 21500.00,
+                'volume' => 58.00,
+                'dep' => Carbon::now()->subDays(12),
+                'arr' => Carbon::now()->subDays(1),
+                'est' => Carbon::now()->subDays(1),
+                'is_delayed' => false,
+                'delay_hours' => 0.0,
+                'severity' => null,
+            ],
+            [
+                'number' => 'CT-20261128-1E9F44',
+                'customer' => $customer,
+                'carrier' => $carrierModels[1], // MSC
+                'origin' => $locModels[3], // Shanghai
+                'destination' => $locModels[4], // Rotterdam
+                'status' => 'PICKED_UP',
+                'cargo' => 'Peralatan Medis & Diagnostik',
+                'weight' => 11200.00,
+                'volume' => 32.00,
+                'dep' => Carbon::now()->subDays(2),
+                'arr' => Carbon::now()->addDays(18),
+                'est' => Carbon::now()->addDays(18),
+                'is_delayed' => false,
+                'delay_hours' => 0.0,
+                'severity' => null,
+            ],
+            [
+                'number' => 'CT-20261201-7D3B19',
+                'customer' => $customer2,
+                'carrier' => $carrierModels[3], // Hapag-Lloyd
+                'origin' => $locModels[9], // Makassar
+                'destination' => $locModels[1], // Surabaya
+                'status' => 'DELIVERED',
+                'cargo' => 'Hasil Laut Beku & Rumput Laut',
+                'weight' => 19300.00,
+                'volume' => 44.00,
+                'dep' => Carbon::now()->subDays(8),
+                'arr' => Carbon::now()->subDays(4),
+                'est' => Carbon::now()->subDays(4),
+                'is_delayed' => false,
+                'delay_hours' => 0.0,
+                'severity' => null,
+            ],
+            [
+                'number' => 'CT-20261203-8F2C61',
+                'customer' => $customer,
+                'carrier' => $carrierModels[2], // CMA CGM
+                'origin' => $locModels[1], // Surabaya
+                'destination' => $locModels[2], // Singapore
+                'status' => 'BOOKED',
+                'cargo' => 'Kertas Kemasan & Karton Ekspor',
+                'weight' => 27000.00,
+                'volume' => 76.00,
+                'dep' => Carbon::now()->addDays(1),
+                'arr' => Carbon::now()->addDays(4),
+                'est' => Carbon::now()->addDays(4),
+                'is_delayed' => false,
+                'delay_hours' => 0.0,
+                'severity' => null,
+            ],
+            [
+                'number' => 'CT-20261205-3A6D08',
+                'customer' => $customer2,
+                'carrier' => $carrierModels[4], // Evergreen
+                'origin' => $locModels[0], // Tanjung Priok
+                'destination' => $locModels[11], // Bitung
+                'status' => 'CANCELLED',
+                'cargo' => 'Bahan Konstruksi & Baja Ringan',
+                'weight' => 34000.00,
+                'volume' => 64.00,
+                'dep' => Carbon::now()->subDays(6),
+                'arr' => Carbon::now()->addDays(2),
+                'est' => Carbon::now()->addDays(2),
+                'is_delayed' => false,
+                'delay_hours' => 0.0,
+                'severity' => null,
+            ],
         ];
 
         foreach ($shipmentDefs as $def) {
