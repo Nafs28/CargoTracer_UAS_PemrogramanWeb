@@ -2,6 +2,21 @@
  * CargoTrace — Executive Dashboard & Chart.js Analytics (Warm Alabaster & Terracotta)
  */
 
+function animateNumber(elId, target, suffix = '') {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    const end = Number(target) || 0;
+    const duration = 450;
+    const startTime = performance.now();
+    const step = (now) => {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = `${Math.round(end * eased)}${suffix}`;
+        if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+}
+
 window.loadDashboardData = async function () {
     try {
         const [summaryRes, statusRes, carrierRes, trendRes] = await Promise.all([
@@ -20,12 +35,12 @@ window.loadDashboardData = async function () {
         }, 0);
         const activeShipments = Math.max(0, (stats.total_shipments || 0) - inactiveCount);
 
-        document.getElementById('kpi-total').textContent = activeShipments;
+        animateNumber('kpi-total', activeShipments);
         const totalSub = document.getElementById('kpi-total-sub');
         if (totalSub) totalSub.textContent = `Dari ${stats.total_shipments} total kargo`;
 
-        document.getElementById('kpi-intransit').textContent = stats.in_transit;
-        document.getElementById('kpi-ontime').textContent = `${stats.on_time_ratio}%`;
+        animateNumber('kpi-intransit', stats.in_transit);
+        animateNumber('kpi-ontime', stats.on_time_ratio, '%');
         document.getElementById('kpi-delayed-sub').textContent = `${stats.delayed} kargo terlambat (${stats.delayed_ratio}%)`;
 
         const carrierLabels = carrierRes.data.labels || [];

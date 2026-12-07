@@ -116,6 +116,52 @@
         a.bg-\[\#C2410C\]:active {
             box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.25) !important;
         }
+
+        /* Micro-interactions & Smooth Action Animations */
+        @keyframes modalPopIn {
+            from { opacity: 0; transform: scale(0.95) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        @keyframes toastSlideIn {
+            from { opacity: 0; transform: translateX(24px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        button, a[href], select {
+            transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, background-color 0.18s ease, color 0.18s ease !important;
+        }
+        button:not(:disabled):hover, a[href]:hover {
+            transform: translateY(-1px);
+        }
+        button:not(:disabled):active, a[href]:active {
+            transform: scale(0.97) !important;
+        }
+        aside .nav-item:hover {
+            transform: translateX(3px) !important;
+        }
+        main .rounded-xl {
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+        }
+        #dashboard-view > .grid:first-of-type > .rounded-xl:hover {
+            transform: translateY(-2px);
+        }
+        [id$="-modal"]:not(.hidden) {
+            animation: fadeSlideIn 0.18s ease-out;
+        }
+        [id$="-modal"]:not(.hidden) > .rounded-xl {
+            animation: modalPopIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #notifications-dropdown:not(.hidden) {
+            animation: fadeSlideIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #toast-container > div {
+            animation: toastSlideIn 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        tbody tr {
+            transition: background-color 0.15s ease;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+        }
     </style>
 </head>
 <body class="h-full bg-[#EFECE6] text-[#1C1917] antialiased flex flex-col selection:bg-[#C2410C] selection:text-white">
