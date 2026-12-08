@@ -14,8 +14,14 @@
 					"request": {
 						"method": "POST",
 						"header": [
-							{"key": "Accept", "value": "application/json"},
-							{"key": "Content-Type", "value": "application/json"}
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
 						],
 						"body": {
 							"mode": "raw",
@@ -29,8 +35,14 @@
 					"request": {
 						"method": "POST",
 						"header": [
-							{"key": "Accept", "value": "application/json"},
-							{"key": "Content-Type", "value": "application/json"}
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
 						],
 						"body": {
 							"mode": "raw",
@@ -44,8 +56,14 @@
 					"request": {
 						"method": "POST",
 						"header": [
-							{"key": "Accept", "value": "application/json"},
-							{"key": "Content-Type", "value": "application/json"}
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
 						],
 						"body": {
 							"mode": "raw",
@@ -59,8 +77,14 @@
 					"request": {
 						"method": "POST",
 						"header": [
-							{"key": "Accept", "value": "application/json"},
-							{"key": "Content-Type", "value": "application/json"}
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
 						],
 						"body": {
 							"mode": "raw",
@@ -74,8 +98,14 @@
 					"request": {
 						"method": "GET",
 						"header": [
-							{"key": "Accept", "value": "application/json"},
-							{"key": "Authorization", "value": "Bearer {{auth_token}}"}
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
 						],
 						"url": "{{base_url}}/api/user"
 					}
@@ -85,8 +115,14 @@
 					"request": {
 						"method": "POST",
 						"header": [
-							{"key": "Accept", "value": "application/json"},
-							{"key": "Authorization", "value": "Bearer {{auth_token}}"}
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
 						],
 						"url": "{{base_url}}/api/logout"
 					}
@@ -101,16 +137,33 @@
 					"request": {
 						"method": "GET",
 						"header": [
-							{"key": "Accept", "value": "application/json"},
-							{"key": "Authorization", "value": "Bearer {{auth_token}}"}
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
 						],
 						"url": {
 							"raw": "{{base_url}}/api/shipments?page=1&status=IN_TRANSIT",
-							"host": ["{{base_url}}"],
-							"path": ["api", "shipments"],
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"shipments"
+							],
 							"query": [
-								{"key": "page", "value": "1"},
-								{"key": "status", "value": "IN_TRANSIT"}
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "status",
+									"value": "IN_TRANSIT"
+								}
 							]
 						}
 					}
@@ -120,9 +173,18 @@
 					"request": {
 						"method": "POST",
 						"header": [
-							{"key": "Accept", "value": "application/json"},
-							{"key": "Content-Type", "value": "application/json"},
-							{"key": "Authorization", "value": "Bearer {{auth_token}}"}
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
 						],
 						"body": {
 							"mode": "raw",
@@ -136,8 +198,14 @@
 					"request": {
 						"method": "GET",
 						"header": [
-							{"key": "Accept", "value": "application/json"},
-							{"key": "Authorization", "value": "Bearer {{auth_token}}"}
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
 						],
 						"url": "{{base_url}}/api/shipments/1"
 					}
@@ -147,9 +215,18 @@
 					"request": {
 						"method": "PATCH",
 						"header": [
-							{"key": "Accept", "value": "application/json"},
-							{"key": "Content-Type", "value": "application/json"},
-							{"key": "Authorization", "value": "Bearer {{auth_token}}"}
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
 						],
 						"body": {
 							"mode": "raw",
@@ -163,8 +240,14 @@
 					"request": {
 						"method": "GET",
 						"header": [
-							{"key": "Accept", "value": "application/json"},
-							{"key": "Authorization", "value": "Bearer {{auth_token}}"}
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
 						],
 						"url": "{{base_url}}/api/shipments/1/map"
 					}
@@ -179,8 +262,14 @@
 					"request": {
 						"method": "GET",
 						"header": [
-							{"key": "Accept", "value": "application/json"},
-							{"key": "Authorization", "value": "Bearer {{auth_token}}"}
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
 						],
 						"url": "{{base_url}}/api/shipments/1/tracking"
 					}
@@ -190,9 +279,18 @@
 					"request": {
 						"method": "POST",
 						"header": [
-							{"key": "Accept", "value": "application/json"},
-							{"key": "Content-Type", "value": "application/json"},
-							{"key": "Authorization", "value": "Bearer {{auth_token}}"}
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
 						],
 						"body": {
 							"mode": "raw",
@@ -211,8 +309,14 @@
 					"request": {
 						"method": "GET",
 						"header": [
-							{"key": "Accept", "value": "application/json"},
-							{"key": "Authorization", "value": "Bearer {{auth_token}}"}
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
 						],
 						"url": "{{base_url}}/api/exceptions"
 					}
@@ -222,9 +326,18 @@
 					"request": {
 						"method": "POST",
 						"header": [
-							{"key": "Accept", "value": "application/json"},
-							{"key": "Content-Type", "value": "application/json"},
-							{"key": "Authorization", "value": "Bearer {{auth_token}}"}
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
 						],
 						"body": {
 							"mode": "raw",
@@ -238,9 +351,18 @@
 					"request": {
 						"method": "PATCH",
 						"header": [
-							{"key": "Accept", "value": "application/json"},
-							{"key": "Content-Type", "value": "application/json"},
-							{"key": "Authorization", "value": "Bearer {{auth_token}}"}
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
 						],
 						"body": {
 							"mode": "raw",
@@ -259,8 +381,14 @@
 					"request": {
 						"method": "GET",
 						"header": [
-							{"key": "Accept", "value": "application/json"},
-							{"key": "Authorization", "value": "Bearer {{auth_token}}"}
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
 						],
 						"url": "{{base_url}}/api/dashboard"
 					}
@@ -270,8 +398,14 @@
 					"request": {
 						"method": "GET",
 						"header": [
-							{"key": "Accept", "value": "application/json"},
-							{"key": "Authorization", "value": "Bearer {{auth_token}}"}
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
 						],
 						"url": "{{base_url}}/api/dashboard/shipments-by-status"
 					}
@@ -281,8 +415,14 @@
 					"request": {
 						"method": "GET",
 						"header": [
-							{"key": "Accept", "value": "application/json"},
-							{"key": "Authorization", "value": "Bearer {{auth_token}}"}
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
 						],
 						"url": "{{base_url}}/api/dashboard/shipments-by-carrier"
 					}
@@ -292,8 +432,14 @@
 					"request": {
 						"method": "GET",
 						"header": [
-							{"key": "Accept", "value": "application/json"},
-							{"key": "Authorization", "value": "Bearer {{auth_token}}"}
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
 						],
 						"url": "{{base_url}}/api/dashboard/delay-trend"
 					}
@@ -308,8 +454,14 @@
 					"request": {
 						"method": "GET",
 						"header": [
-							{"key": "Accept", "value": "application/json"},
-							{"key": "Authorization", "value": "Bearer {{auth_token}}"}
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
 						],
 						"url": "{{base_url}}/api/geocode?q=Rotterdam+Port"
 					}
@@ -319,8 +471,14 @@
 					"request": {
 						"method": "GET",
 						"header": [
-							{"key": "Accept", "value": "application/json"},
-							{"key": "Authorization", "value": "Bearer {{auth_token}}"}
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
 						],
 						"url": "{{base_url}}/api/weather?lat=-6.1018&lon=106.8833"
 					}

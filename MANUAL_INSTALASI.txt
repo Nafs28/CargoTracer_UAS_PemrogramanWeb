@@ -1,0 +1,108 @@
+================================================================================
+MANUAL INSTALASI PROYEK CARGOTRACE
+Global Shipment Visibility & Real-Time Tracking Platform
+================================================================================
+
+Live Hosting : https://cargotrace-uas-production.up.railway.app
+Repository   : https://github.com/Nafs28/CargoTracer_UAS_PemrogramanWeb
+
+--------------------------------------------------------------------------------
+1. PRASYARAT SISTEM (INSTALASI LOKAL)
+--------------------------------------------------------------------------------
+Pastikan perangkat sudah terpasang:
+- PHP >= 8.2 (dengan ekstensi pdo_sqlite, sqlite3, mbstring, openssl, curl, json)
+- Composer (https://getcomposer.org/)
+- Git (https://git-scm.com/)
+- Web Browser modern (Chrome / Edge / Firefox)
+- Opsional: Postman (untuk pengujian REST API), Docker Desktop (jika run via container)
+
+Catatan: Frontend CargoTrace menggunakan Tailwind CSS, Chart.js, Leaflet.js, dan
+MapLibre GL JS via CDN serta file statis di folder public/js/, sehingga tidak
+wajib menjalankan npm build untuk menjalankan aplikasi.
+
+--------------------------------------------------------------------------------
+2. LANGKAH INSTALASI LOKAL (WINDOWS / LINUX / MACOS)
+--------------------------------------------------------------------------------
+Step 1 - Clone Repository
+  git clone https://github.com/Nafs28/CargoTracer_UAS_PemrogramanWeb.git
+  cd CargoTracer_UAS_PemrogramanWeb
+
+Step 2 - Install Dependensi Backend (Laravel 12 & Sanctum)
+  composer install
+
+Step 3 - Siapkan File Konfigurasi Environment (.env)
+  - Windows (CMD/PowerShell):
+      copy .env.example .env
+  - Linux / macOS:
+      cp .env.example .env
+
+Step 4 - Generate Application Key
+  php artisan key:generate
+
+Step 5 - Siapkan Database SQLite (Default Proyek)
+  Pastikan pada file .env terdapat baris:
+      DB_CONNECTION=sqlite
+  Buat file database SQLite kosong jika belum ada:
+  - Windows PowerShell:
+      New-Item -ItemType File -Path database\database.sqlite -Force
+  - Linux / macOS:
+      mkdir -p database && touch database/database.sqlite
+
+  (Opsional jika ingin memakai MySQL/PostgreSQL: ubah DB_CONNECTION, DB_HOST,
+   DB_PORT, DB_DATABASE, DB_USERNAME, dan DB_PASSWORD pada file .env)
+
+Step 6 - Jalankan Migrasi Database (15 Tabel) dan Data Awal (Seeder)
+  php artisan migrate --seed
+
+Step 7 - Jalankan Server Lokal
+  php artisan serve
+
+  Buka browser dan akses:
+  http://127.0.0.1:8000
+
+--------------------------------------------------------------------------------
+3. INSTALASI MENGGUNAKAN DOCKER (OPSIONAL)
+--------------------------------------------------------------------------------
+Proyek ini sudah dilengkapi Dockerfile dan docker/start.sh (Apache + PHP 8.2 +
+migrasi & seed otomatis).
+
+  docker build -t cargotrace-app .
+  docker run -p 8000:8000 -e PORT=8000 cargotrace-app
+
+Akses melalui browser: http://127.0.0.1:8000
+
+--------------------------------------------------------------------------------
+4. AKUN DEMO DEFAULT (HASIL SEEDER)
+--------------------------------------------------------------------------------
+Setelah menjalankan "php artisan migrate --seed", gunakan akun berikut untuk
+login di halaman web (/api/login):
+
+- Admin      : email = admin@cargotrace.com      | password = password
+- Operator   : email = operator@cargotrace.com   | password = password
+- Customer 1 : email = customer@cargotrace.com   | password = password
+- Customer 2 : email = client@pacifictrade.com   | password = password
+
+--------------------------------------------------------------------------------
+5. VERIFIKASI & PENGUJIAN
+--------------------------------------------------------------------------------
+A. Pengujian Otomatis Backend (PHPUnit)
+   Jalankan perintah berikut di folder root proyek:
+     php artisan test
+   Hasil yang diharapkan: 29 passed (108 assertions).
+
+B. Pengujian REST API (Postman)
+   1. Buka Postman -> klik Import -> pilih file cargotrace_postman_collection.json.
+   2. Buka tab Variables pada koleksi "CargoTrace REST API Suite (v2.1)".
+   3. Pastikan "base_url" mengarah ke http://127.0.0.1:8000 (atau URL Railway).
+   4. Jalankan request Authentication -> "1. Login (Admin)", salin nilai
+      data.token dari response JSON ke variabel "auth_token", lalu Save.
+   5. Uji endpoint lain seperti GET /api/shipments atau GET /api/dashboard.
+
+--------------------------------------------------------------------------------
+6. CATATAN PEMECAHAN MASALAH SINGKAT
+--------------------------------------------------------------------------------
+- Jika muncul error "could not find driver" pada SQLite:
+  Aktifkan extension=pdo_sqlite dan extension=sqlite3 di file php.ini.
+- Jika perubahan konfigurasi tidak terbaca:
+  Jalankan: php artisan config:clear && php artisan cache:clear
+================================================================================
