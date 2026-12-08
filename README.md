@@ -130,4 +130,4 @@ A ready-to-import Postman Collection is included at `cargotrace_postman_collecti
 - **Tailwind CSS** — Utility-first UI styling ([tailwindcss.com](https://tailwindcss.com))
 - **Leaflet.js & OpenStreetMap** — Interactive GIS map & tiles (`© OpenStreetMap contributors`)
 - **Chart.js** — Analytics dashboard charts ([chartjs.org](https://www.chartjs.org))
-- **Open-Meteo & Nominatim** — Public weather telemetry and geocoding APIs
+- **Open-Meteo & Nominatim** — Public weather telemetry and geocoding API's
