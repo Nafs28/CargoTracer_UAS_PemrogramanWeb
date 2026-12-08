@@ -54,8 +54,8 @@ class ShipmentService
             $data['shipment_number'] = $data['shipment_number'] ?? $this->generateShipmentNumber();
             $data['current_status'] = Shipment::STATUS_CREATED;
 
-            // If customer creating (or customer specified)
-            if ($user->isCustomer()) {
+            // Enforce own customer_id for customers; fallback to creator when omitted by admin/operator UI
+            if ($user->isCustomer() || empty($data['customer_id'])) {
                 $data['customer_id'] = $user->id;
             }
 

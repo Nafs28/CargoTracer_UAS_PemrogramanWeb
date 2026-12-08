@@ -55,17 +55,37 @@ Browser / API Client
 
 ---
 
-## 4. Database Schema (9 Core Tables)
+## 4. Database Schema (10 Core Tables)
 
 1. `users` — User accounts and roles (`admin`, `operator`, `customer`)
 2. `carriers` — Shipping lines / logistics carriers (`code` unique)
 3. `locations` — Ports, hubs, warehouses with `latitude` & `longitude`
 4. `shipments` — Core operational shipments, status, ETA, `is_delayed`, `delay_hours`, `delay_severity`, `delay_reason`
 5. `shipment_items` — Cargo manifest items (`1-to-Many` from `shipments`)
-6. `tracking_events` — Append-only chronological milestones (`occurred/event_time`, coordinates, creator)
+6. `tracking_events` — Append-only chronological milestones (`event_time`, coordinates, creator)
 7. `shipment_exceptions` — Operational incidents (`OPEN → INVESTIGATING → RESOLVED`)
 8. `notifications` — In-app alerts for status updates, delays, and exceptions
 9. `audit_logs` — Forensic trail of critical mutations (`old_values`, `new_values`, `ip_address`)
+10. `gps_pings` — Real-time GPS telemetry pings (`device_id`, coordinates, `speed_kmh`, `accuracy_m`, `recorded_at`)
+
+### Entity Relationship Diagram (ERD)
+
+```mermaid
+erDiagram
+    users ||--o{ shipments : "places (customer_id)"
+    carriers ||--o{ shipments : "transports (carrier_id)"
+    locations ||--o{ shipments : "origin / destination"
+    shipments ||--o{ shipment_items : "contains"
+    shipments ||--o{ tracking_events : "logs"
+    locations ||--o{ tracking_events : "located at"
+    users ||--o{ tracking_events : "created by"
+    shipments ||--o{ shipment_exceptions : "reports"
+    users ||--o{ shipment_exceptions : "reported by"
+    shipments ||--o{ gps_pings : "tracks"
+    users ||--o{ notifications : "receives"
+    shipments ||--o{ notifications : "triggers"
+    users ||--o{ audit_logs : "performs"
+```
 
 ---
 

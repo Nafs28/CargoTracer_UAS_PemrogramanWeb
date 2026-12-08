@@ -62,7 +62,6 @@ class AuthController extends Controller
             ], 401);
         }
 
-        $user->tokens()->delete();
         $token = $user->createToken('auth_token')->plainTextToken;
 
         $this->auditService->log($user, 'USER_LOGIN', $user);
