@@ -5,17 +5,17 @@
             <h2 class="font-serif-editorial text-3xl sm:text-4xl font-semibold text-[#1C1917] mt-1">Dasbor Utama</h2>
             <p id="dashboard-subtitle" class="text-sm text-[#44403C] mt-1">Ringkasan jumlah pengiriman, ketepatan jadwal, dan kendala yang perlu ditangani.</p>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
+        <div class="flex flex-wrap xl:flex-nowrap items-center gap-2 shrink-0">
             <form onsubmit="window.quickTrackFromDashboard(event)" class="flex items-center gap-1.5">
-                <input type="text" id="dashboard-quick-track" placeholder="Lacak No. Kargo (CT-...)" class="w-44 sm:w-52 bg-[#F9F8F6] border border-[#E2DFD7] rounded-lg px-3 py-2 text-xs text-[#1C1917] placeholder-[#78716C] focus:outline-none focus:border-[#C2410C]">
-                <button type="submit" class="px-3 py-2 rounded-lg bg-[#F0EEE9] border border-[#E2DFD7] hover:bg-[#E7E4DC] text-xs font-semibold text-[#1C1917] transition">
+                <input type="text" id="dashboard-quick-track" placeholder="Lacak No. Kargo (CT-...)" class="w-40 sm:w-44 bg-[#F9F8F6] border border-[#E2DFD7] rounded-lg px-3 py-2 text-xs text-[#1C1917] placeholder-[#78716C] focus:outline-none focus:border-[#C2410C]">
+                <button type="submit" class="px-3 py-2 rounded-lg bg-[#F0EEE9] border border-[#E2DFD7] hover:bg-[#E7E4DC] text-xs font-semibold text-[#1C1917] whitespace-nowrap transition">
                     Lacak
                 </button>
             </form>
-            <button onclick="window.loadDashboardData()" class="px-3.5 py-2 rounded-lg bg-[#F0EEE9] border border-[#E2DFD7] hover:bg-[#E7E4DC] text-xs font-semibold text-[#1C1917] transition">
+            <button onclick="window.loadDashboardData()" class="px-3.5 py-2 rounded-lg bg-[#F0EEE9] border border-[#E2DFD7] hover:bg-[#E7E4DC] text-xs font-semibold text-[#1C1917] whitespace-nowrap transition">
                 Segarkan Data
             </button>
-            <button onclick="window.openNewShipmentModal()" class="px-4 py-2 rounded-lg bg-[#C2410C] hover:bg-[#9A3412] text-xs font-semibold text-white transition">
+            <button onclick="window.openNewShipmentModal()" class="px-4 py-2 rounded-lg bg-[#C2410C] hover:bg-[#9A3412] text-xs font-semibold text-white whitespace-nowrap transition">
                 + Buat Order Kargo
             </button>
         </div>
