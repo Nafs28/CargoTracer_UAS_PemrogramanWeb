@@ -43,7 +43,7 @@
 
         <!-- Menu Navigasi -->
         <nav class="px-3 pb-2 space-y-1 flex-1 overflow-y-auto custom-scrollbar">
-            <span class="px-3 text-[10px] uppercase tracking-wider text-[#78716C] font-bold block mb-1">Menu Utama</span>
+            <span class="px-3 text-[10px] uppercase tracking-wider text-[#C2410C] font-bold block mb-1">Menu Utama</span>
             <button onclick="window.navigateTo('dashboard-view')" id="nav-dashboard" class="nav-item w-full flex items-center gap-2.5 px-3 py-[7px] text-xs font-semibold rounded-lg text-[#57534E] hover:text-[#1C1917] hover:bg-[#E7E4DC] transition text-left">
                 <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
                 <span>Dasbor Analitik</span>
@@ -68,7 +68,7 @@
 
             <!-- Referensi Logistik (Semua Role - Read Only untuk Customer/Operator) -->
             <div class="pt-2.5 mt-2.5 border-t border-[#E2DFD7] space-y-1">
-                <span class="px-3 text-[10px] uppercase tracking-wider text-[#78716C] font-bold block mb-1">Referensi Logistik</span>
+                <span class="px-3 text-[10px] uppercase tracking-wider text-[#C2410C] font-bold block mb-1">Referensi Logistik</span>
                 <button onclick="window.navigateTo('carriers-view')" id="nav-carriers" class="nav-item w-full flex items-center gap-2.5 px-3 py-[7px] text-xs font-semibold rounded-lg text-[#57534E] hover:text-[#1C1917] hover:bg-[#E7E4DC] transition text-left">
                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17h18M5 17l-1.5-5h17L19 17M7 12V7a1 1 0 011-1h8a1 1 0 011 1v5"/></svg>
                     <span>Armada Carrier</span>
