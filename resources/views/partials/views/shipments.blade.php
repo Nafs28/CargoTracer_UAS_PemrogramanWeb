@@ -1,5 +1,5 @@
-<section id="shipments-view" class="space-y-6 hidden">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#E2DFD7]">
+<section id="shipments-view" class="space-y-5 hidden">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-[#E2DFD7]">
         <div>
             <p class="text-xs font-semibold uppercase tracking-widest text-[#C2410C]">Manajemen Pengiriman</p>
             <h2 class="font-serif-editorial text-3xl sm:text-4xl font-semibold text-[#1C1917] mt-1">Direktori Kargo</h2>
