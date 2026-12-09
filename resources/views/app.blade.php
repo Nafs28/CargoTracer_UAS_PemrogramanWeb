@@ -238,6 +238,16 @@
         @include('partials.sidebar')
 
         <main class="flex-1 overflow-y-auto custom-scrollbar p-6 md:p-10 bg-[#F9F8F6]">
+            <!-- Global Top Utility Bar (Bahasa & Mode Malam) -->
+            <div class="flex items-center justify-end gap-2 mb-4">
+                <select onchange="window.setAppLanguage(this.value)" aria-label="Pilih Bahasa" translate="no" class="ct-lang-select notranslate py-1.5 px-3 text-xs font-semibold rounded-lg transition cursor-pointer focus:outline-none max-w-[190px] truncate">
+                    <option value="id">🌐 Bahasa Indonesia</option>
+                </select>
+                <button type="button" onclick="window.toggleTheme()" class="py-1.5 px-3 text-xs font-semibold bg-[#F9F8F6] border border-[#E2DFD7] hover:bg-[#E7E4DC] text-[#1C1917] rounded-lg transition flex items-center gap-1.5 whitespace-nowrap shrink-0">
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                    <span class="theme-toggle-label">Mode Malam</span>
+                </button>
+            </div>
             @include('partials.views.dashboard')
             @include('partials.views.shipments')
             @include('partials.views.map')
