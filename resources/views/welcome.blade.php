@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CargoTrace — Platform Visibilitas &amp; Pelacakan Kargo Global</title>
+    <script>if(localStorage.getItem('cargotrace_theme')==='dark')document.documentElement.classList.add('dark');</script>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -101,6 +102,42 @@
             border-top: none !important;
             box-shadow: 0 -4px 14px #D6D1C7;
         }
+
+        /* Mode Malam (Dark Mode — Warm Charcoal & Terracotta) */
+        html.dark, html.dark body { background-color: #1A1816 !important; color: #F5F2EB !important; }
+        html.dark nav { background-color: rgba(26, 24, 22, 0.92) !important; box-shadow: 0 4px 14px #0E0D0C !important; }
+        html.dark header, html.dark footer { background-color: #1A1816 !important; box-shadow: 0 -4px 14px #0E0D0C !important; }
+        html.dark #hero-bg-map { filter: invert(0.9) hue-rotate(180deg) brightness(0.85) contrast(0.95); }
+        html.dark .map-blend-overlay {
+            background:
+                linear-gradient(to right, #1A1816 0%, rgba(26,24,22,0.88) 16%, rgba(26,24,22,0) 38%),
+                linear-gradient(to bottom, #1A1816 0%, rgba(26,24,22,0) 10%, rgba(26,24,22,0) 88%, #1A1816 100%) !important;
+        }
+        html.dark #features .rounded-xl,
+        html.dark #demo-accounts .rounded-xl,
+        html.dark #hero-route-info,
+        html.dark .neu-surface {
+            background-color: rgba(34, 31, 28, 0.95) !important;
+            border-color: rgba(255, 255, 255, 0.07) !important;
+            box-shadow: 8px 8px 16px #0E0D0C, -8px -8px 16px #282420 !important;
+        }
+        html.dark .neu-btn-soft,
+        html.dark .hero-route-btn:not(.bg-\[\#C2410C\]) {
+            background-color: #221F1C !important;
+            color: #F5F2EB !important;
+            border-color: rgba(255, 255, 255, 0.08) !important;
+            box-shadow: 4px 4px 8px #0E0D0C, -4px -4px 8px #282420 !important;
+        }
+        html.dark a.bg-\[\#C2410C\], html.dark button.bg-\[\#C2410C\] {
+            box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.45) !important;
+        }
+        html.dark .text-\[\#1C1917\] { color: #F5F2EB !important; }
+        html.dark .text-\[\#44403C\], html.dark .text-\[\#57534E\] { color: #B8B2A7 !important; }
+        html.dark .text-\[\#78716C\] { color: #8C857B !important; }
+        html.dark .border-\[\#E2DFD7\] { border-color: #322E29 !important; }
+        html.dark .bg-\[\#EFECE6\]\/65 { background-color: rgba(26, 24, 22, 0.82) !important; }
+        html.dark .from-\[\#EFECE6\] { --tw-gradient-from: #1A1816 var(--tw-gradient-from-position) !important; }
+        html.dark .via-\[\#EFECE6\]\/80 { --tw-gradient-via: rgba(26, 24, 22, 0.85) var(--tw-gradient-via-position) !important; }
     </style>
 </head>
 <body class="min-h-full flex flex-col bg-[#EFECE6] text-[#1C1917] selection:bg-[#C2410C] selection:text-white">
@@ -113,6 +150,9 @@
                 <span class="hidden sm:inline-block text-xs text-[#78716C] border-l border-[#E2DFD7] pl-3">Proyek UAS Pemrograman Website</span>
             </div>
             <div class="flex items-center gap-3">
+                <button type="button" onclick="window.toggleWelcomeTheme()" id="welcome-theme-btn" class="neu-btn-soft px-3 py-1.5 rounded-lg text-xs font-semibold text-[#1C1917] transition" title="Ganti Mode Siang/Malam">
+                    Mode Malam
+                </button>
                 <a href="#features" class="px-3.5 py-1.5 rounded-lg bg-[#C2410C] hover:bg-[#9A3412] text-sm font-semibold text-white transition">Fitur</a>
                 <a href="#demo-accounts" class="px-3.5 py-1.5 rounded-lg bg-[#C2410C] hover:bg-[#9A3412] text-sm font-semibold text-white transition">Akses Peran</a>
             </div>
@@ -259,7 +299,17 @@
 
     <script>
         // 1. Scroll Reveal Animation
+        function syncWelcomeThemeBtn() {
+            const btn = document.getElementById('welcome-theme-btn');
+            if (btn) btn.textContent = document.documentElement.classList.contains('dark') ? 'Mode Siang' : 'Mode Malam';
+        }
+        window.toggleWelcomeTheme = function () {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('cargotrace_theme', isDark ? 'dark' : 'light');
+            syncWelcomeThemeBtn();
+        };
         document.addEventListener('DOMContentLoaded', () => {
+            syncWelcomeThemeBtn();
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach((entry) => {
                     if (entry.isIntersecting) {

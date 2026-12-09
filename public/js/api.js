@@ -2,6 +2,21 @@
  * CargoTrace — Core API Helper & Shared State (Warm Alabaster & Terracotta Edition)
  */
 
+window.syncThemeLabels = function () {
+    const isDark = document.documentElement.classList.contains('dark');
+    document.querySelectorAll('.theme-toggle-label').forEach((el) => {
+        el.textContent = isDark ? 'Mode Siang' : 'Mode Malam';
+    });
+};
+
+window.toggleTheme = function () {
+    const isDark = document.documentElement.classList.toggle('dark');
+    localStorage.setItem('cargotrace_theme', isDark ? 'dark' : 'light');
+    window.syncThemeLabels();
+};
+
+document.addEventListener('DOMContentLoaded', () => window.syncThemeLabels());
+
 window.appState = {
     token: localStorage.getItem('cargotrace_token') || null,
     user: JSON.parse(localStorage.getItem('cargotrace_user') || 'null'),

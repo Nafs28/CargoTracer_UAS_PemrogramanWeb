@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CargoTrace — Platform Visibilitas &amp; Pelacakan Kargo</title>
-
+    <script>if(localStorage.getItem('cargotrace_theme')==='dark')document.documentElement.classList.add('dark');</script>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Editorial Typography: Newsreader (Serif) + Plus Jakarta Sans (Sans) + JetBrains Mono -->
@@ -162,6 +162,61 @@
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
         }
+
+        /* Mode Malam (Dark Mode — Warm Charcoal & Terracotta) */
+        html.dark, html.dark body { background-color: #1A1816 !important; color: #F5F2EB !important; }
+        html.dark #auth-section, html.dark main { background-color: #1A1816 !important; }
+        html.dark aside { background-color: #1A1816 !important; box-shadow: 6px 0 16px #0E0D0C !important; }
+        html.dark main .rounded-xl,
+        html.dark #auth-section .rounded-xl,
+        html.dark [id$="-modal"] > .rounded-xl,
+        html.dark [id$="-modal"] .rounded-lg.bg-\[\#F0EEE9\],
+        html.dark [id$="-modal"] .rounded-lg.bg-\[\#F9F8F6\],
+        html.dark aside .rounded-xl,
+        html.dark #notifications-dropdown,
+        html.dark #notifications-panel {
+            background-color: #221F1C !important;
+            border-color: rgba(255, 255, 255, 0.07) !important;
+            box-shadow: 7px 7px 14px #0E0D0C, -7px -7px 14px #282420 !important;
+        }
+        html.dark #auth-section .grid.grid-cols-2.rounded-lg,
+        html.dark main input:not([type="radio"]):not([type="checkbox"]),
+        html.dark main select,
+        html.dark main textarea,
+        html.dark #auth-section input:not([type="radio"]):not([type="checkbox"]),
+        html.dark [id$="-modal"] input:not([type="radio"]):not([type="checkbox"]),
+        html.dark [id$="-modal"] select,
+        html.dark [id$="-modal"] textarea {
+            background-color: #151311 !important;
+            color: #F5F2EB !important;
+            border-color: rgba(255, 255, 255, 0.08) !important;
+            box-shadow: inset 3px 3px 6px #0D0C0B, inset -3px -3px 6px #25221E !important;
+        }
+        html.dark aside .nav-item:not(.bg-\[\#C2410C\]):hover {
+            background-color: #221F1C !important;
+            color: #F5F2EB !important;
+            box-shadow: 3px 3px 6px #0E0D0C, -3px -3px 6px #282420 !important;
+        }
+        html.dark main button.bg-\[\#F9F8F6\],
+        html.dark main button.bg-\[\#F0EEE9\],
+        html.dark #auth-section button.bg-\[\#F9F8F6\],
+        html.dark aside button.bg-\[\#F9F8F6\],
+        html.dark aside button.bg-\[\#F0EEE9\] {
+            background-color: #221F1C !important;
+            color: #F5F2EB !important;
+            border-color: rgba(255, 255, 255, 0.08) !important;
+            box-shadow: 4px 4px 8px #0E0D0C, -4px -4px 8px #282420 !important;
+        }
+        html.dark button.bg-\[\#C2410C\], html.dark a.bg-\[\#C2410C\] {
+            box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.45) !important;
+        }
+        html.dark .text-\[\#1C1917\] { color: #F5F2EB !important; }
+        html.dark .text-\[\#44403C\], html.dark .text-\[\#57534E\] { color: #B8B2A7 !important; }
+        html.dark .text-\[\#78716C\] { color: #8C857B !important; }
+        html.dark .border-\[\#E2DFD7\], html.dark .divide-\[\#E2DFD7\] > :not([hidden]) ~ :not([hidden]) { border-color: #322E29 !important; }
+        html.dark .bg-\[\#E7E4DC\], html.dark .bg-\[\#E7E4DC\]\/60 { background-color: #2C2824 !important; }
+        html.dark tr:hover { background-color: rgba(255, 255, 255, 0.03) !important; }
+        html.dark .leaflet-tile-pane { filter: invert(0.9) hue-rotate(180deg) brightness(0.86) contrast(0.95); }
     </style>
 </head>
 <body class="h-full bg-[#EFECE6] text-[#1C1917] antialiased flex flex-col selection:bg-[#C2410C] selection:text-white">
