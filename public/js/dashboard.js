@@ -66,28 +66,28 @@ function renderActiveShipmentsCards(shipments) {
         const originCode = s.origin?.code || '?';
         const destCode = s.destination?.code || '?';
         const delayPill = s.is_delayed
-            ? `<span class="text-[11px] font-semibold text-[#C2410C]">Terlambat ${Math.round(parseFloat(s.delay_hours) || 0)}j</span>`
-            : '<span class="text-[11px] font-semibold text-[#166534]">Tepat Waktu</span>';
+            ? `<span class="text-[11px] font-semibold text-[#C2410C] whitespace-nowrap shrink-0">Terlambat ${Math.round(parseFloat(s.delay_hours) || 0)}j</span>`
+            : '<span class="text-[11px] font-semibold text-[#166534] whitespace-nowrap shrink-0">Tepat Waktu</span>';
 
         return `
-            <div onclick="window.openShipmentDetail(${s.id})" class="cursor-pointer p-4 rounded-xl bg-[#F0EEE9] border border-[#E2DFD7] hover:-translate-y-0.5 transition space-y-3">
-                <div class="flex items-center justify-between gap-2">
-                    <span class="font-mono text-xs font-bold text-[#C2410C] truncate">${s.shipment_number}</span>
+            <div onclick="window.openShipmentDetail(${s.id})" class="cursor-pointer p-4 rounded-xl bg-[#F0EEE9] border border-[#E2DFD7] hover:-translate-y-0.5 transition space-y-3 flex flex-col justify-between">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span translate="no" class="notranslate font-mono text-xs font-bold text-[#C2410C] truncate">${s.shipment_number}</span>
                     ${window.statusBadge(s.current_status)}
                 </div>
                 <div>
-                    <div class="text-xs font-semibold text-[#1C1917] flex items-center gap-1.5">
+                    <div translate="no" class="notranslate text-xs font-semibold text-[#1C1917] flex items-center gap-1.5">
                         <span>${originCode}</span>
                         <span class="text-[#C2410C]">&rarr;</span>
                         <span>${destCode}</span>
                     </div>
-                    <p class="text-[11px] text-[#78716C] truncate">${s.carrier ? s.carrier.name : '-'}</p>
+                    <p translate="no" class="notranslate text-[11px] text-[#78716C] truncate">${s.carrier ? s.carrier.name : '-'}</p>
                 </div>
                 <div class="w-full h-1.5 rounded-full bg-[#E2DFD7] overflow-hidden">
                     <div class="h-full rounded-full transition-all duration-500" style="width: ${prog.pct}%; background-color: ${prog.bar};"></div>
                 </div>
-                <div class="flex items-center justify-between pt-1 border-t border-[#E2DFD7]/70 text-[11px]">
-                    <span class="text-[#57534E]">ETA: <strong class="text-[#1C1917]">${etaText}</strong></span>
+                <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 pt-1.5 border-t border-[#E2DFD7]/70 text-[11px]">
+                    <span class="text-[#57534E] whitespace-nowrap"><span translate="no" class="notranslate">ETA</span>: <strong class="text-[#1C1917]">${etaText}</strong></span>
                     ${delayPill}
                 </div>
             </div>
