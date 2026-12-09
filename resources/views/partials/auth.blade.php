@@ -1,18 +1,8 @@
 <div id="auth-section" class="min-h-full flex items-center justify-center p-6 bg-[#F9F8F6]">
     <div class="w-full max-w-md bg-[#F0EEE9] border border-[#E2DFD7] rounded-xl p-8">
-        <div class="mb-6 pb-5 border-b border-[#E2DFD7]">
-            <div class="flex items-center justify-between gap-2 mb-3">
-                <p translate="no" class="notranslate text-xs font-semibold uppercase tracking-widest text-[#C2410C]">CargoTrace</p>
-                <div class="flex items-center gap-1.5 shrink-0">
-                    <select onchange="window.setAppLanguage(this.value)" aria-label="Pilih Bahasa" translate="no" class="ct-lang-select notranslate px-2.5 py-1 rounded-lg text-[11px] font-semibold max-w-[165px] truncate cursor-pointer focus:outline-none">
-                        <option value="id">🌐 Bahasa Indonesia</option>
-                    </select>
-                    <button type="button" onclick="window.toggleTheme()" class="px-2.5 py-1 rounded-lg bg-[#F9F8F6] border border-[#E2DFD7] text-[11px] font-semibold text-[#1C1917] whitespace-nowrap shrink-0">
-                        <span class="theme-toggle-label">Mode Malam</span>
-                    </button>
-                </div>
-            </div>
-            <h1 class="font-serif-editorial text-3xl font-semibold text-[#1C1917]">Masuk ke Workspace</h1>
+        <div class="mb-7 pb-5 border-b border-[#E2DFD7]">
+            <p translate="no" class="notranslate text-xs font-semibold uppercase tracking-widest text-[#C2410C]">CargoTrace</p>
+            <h1 class="font-serif-editorial text-3xl font-semibold text-[#1C1917] mt-1">Masuk ke Workspace</h1>
             <p class="text-sm text-[#57534E] mt-1">Platform visibilitas dan pelacakan kargo global.</p>
         </div>
 
