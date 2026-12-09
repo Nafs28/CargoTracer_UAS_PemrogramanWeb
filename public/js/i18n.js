@@ -4,7 +4,7 @@
 (function () {
     const STORAGE_KEY = 'cargotrace_lang';
     const NATIONAL_LANGS = {
-        id: '🌐 Bahasa Indonesia',
+        id: 'Bahasa Indonesia',
         en: 'Inggris (English)',
         ar: 'Arab (العربية)',
         'zh-CN': 'Mandarin — Sederhana (简体中文)',
@@ -98,6 +98,28 @@
             border: 1px solid rgba(255, 255, 255, 0.08) !important;
             box-shadow: 4px 4px 8px #0E0D0C, -4px -4px 8px #282420 !important;
         }
+        .ct-theme-toggle {
+            position: relative; display: inline-flex; align-items: center; justify-content: center;
+            width: 34px; height: 34px; border-radius: 0.5rem; cursor: pointer; overflow: hidden;
+            background-color: #EFECE6 !important; color: #1C1917 !important;
+            border: 1px solid rgba(255, 255, 255, 0.6) !important;
+            box-shadow: 4px 4px 8px #D6D1C7, -4px -4px 8px #FFFFFF !important;
+        }
+        html.dark .ct-theme-toggle {
+            background-color: #221F1C !important; color: #F5F2EB !important;
+            border: 1px solid rgba(255, 255, 255, 0.08) !important;
+            box-shadow: 4px 4px 8px #0E0D0C, -4px -4px 8px #282420 !important;
+        }
+        .ct-theme-toggle svg {
+            position: absolute; width: 16px; height: 16px;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
+        }
+        .ct-theme-toggle .ct-icon-moon { opacity: 1; transform: rotate(0deg) scale(1); }
+        .ct-theme-toggle .ct-icon-sun { opacity: 0; transform: rotate(-90deg) scale(0.45); color: #FBBF24; }
+        .ct-theme-toggle:hover .ct-icon-moon { transform: rotate(-16deg) scale(1.12); }
+        html.dark .ct-theme-toggle .ct-icon-moon { opacity: 0; transform: rotate(90deg) scale(0.45); }
+        html.dark .ct-theme-toggle .ct-icon-sun { opacity: 1; transform: rotate(0deg) scale(1); }
+        html.dark .ct-theme-toggle:hover .ct-icon-sun { transform: rotate(28deg) scale(1.12); }
     `;
     document.head.appendChild(style);
 

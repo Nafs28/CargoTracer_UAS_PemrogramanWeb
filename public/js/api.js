@@ -4,8 +4,13 @@
 
 window.syncThemeLabels = function () {
     const isDark = document.documentElement.classList.contains('dark');
+    const title = isDark ? 'Aktifkan Mode Siang' : 'Aktifkan Mode Malam';
     document.querySelectorAll('.theme-toggle-label').forEach((el) => {
         el.textContent = isDark ? 'Mode Siang' : 'Mode Malam';
+    });
+    document.querySelectorAll('.ct-theme-toggle').forEach((btn) => {
+        btn.title = title;
+        btn.setAttribute('aria-label', title);
     });
 };
 
