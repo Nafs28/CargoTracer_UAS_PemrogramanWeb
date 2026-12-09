@@ -132,12 +132,13 @@
             box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.45) !important;
         }
         html.dark .text-\[\#1C1917\] { color: #F5F2EB !important; }
-        html.dark .text-\[\#44403C\], html.dark .text-\[\#57534E\] { color: #B8B2A7 !important; }
-        html.dark .text-\[\#78716C\] { color: #8C857B !important; }
+        html.dark .text-\[\#44403C\], html.dark .text-\[\#57534E\] { color: #D6D1C7 !important; }
+        html.dark .text-\[\#78716C\] { color: #A8A29E !important; }
+        html.dark .text-\[\#C2410C\]:not([class*="bg-[#"]) { color: #FB923C !important; }
         html.dark .border-\[\#E2DFD7\] { border-color: #322E29 !important; }
-        html.dark .bg-\[\#EFECE6\]\/65 { background-color: rgba(26, 24, 22, 0.82) !important; }
-        html.dark .from-\[\#EFECE6\] { --tw-gradient-from: #1A1816 var(--tw-gradient-from-position) !important; }
-        html.dark .via-\[\#EFECE6\]\/80 { --tw-gradient-via: rgba(26, 24, 22, 0.85) var(--tw-gradient-via-position) !important; }
+        html.dark .bg-\[\#EFECE6\]\/65 { background-color: rgba(26, 24, 22, 0.84) !important; }
+        html.dark .maritime-fade-top { background: linear-gradient(to bottom, #1A1816 0%, rgba(26, 24, 22, 0.85) 55%, transparent 100%) !important; }
+        html.dark .maritime-fade-bottom { background: linear-gradient(to top, #1A1816 0%, rgba(26, 24, 22, 0.85) 45%, transparent 100%) !important; }
     </style>
 </head>
 <body class="min-h-full flex flex-col bg-[#EFECE6] text-[#1C1917] selection:bg-[#C2410C] selection:text-white">
@@ -223,8 +224,8 @@
     <!-- Background Maritim (Peta Dunia, Kapal Kargo, Laut) untuk Bagian Fitur & Akses Peran -->
     <div class="relative overflow-hidden bg-cover bg-center bg-fixed" style="background-image: url('/images/maritime-bg.jpg');">
         <div class="absolute inset-0 bg-[#EFECE6]/65 pointer-events-none"></div>
-        <div class="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-[#EFECE6] via-[#EFECE6]/80 to-transparent pointer-events-none z-[1]"></div>
-        <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#EFECE6]/90 to-transparent pointer-events-none z-[1]"></div>
+        <div class="maritime-fade-top absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-[#EFECE6] via-[#EFECE6]/80 to-transparent pointer-events-none z-[1]"></div>
+        <div class="maritime-fade-bottom absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#EFECE6]/90 to-transparent pointer-events-none z-[1]"></div>
 
         <!-- Features Section -->
         <section id="features" class="relative z-10 py-20 border-b border-[#E2DFD7]">
