@@ -91,6 +91,16 @@
                     <span>Jejak Audit Sistem</span>
                 </button>
             </div>
+
+            <!-- Ringkasan Akses (untuk Customer & Operator agar sidebar seimbang) -->
+            <div id="role-summary-card" class="hidden pt-2.5 mt-2.5 border-t border-[#E2DFD7]">
+                <div class="p-3 rounded-xl bg-[#F9F8F6] border border-[#E2DFD7] space-y-1">
+                    <span class="text-[10px] uppercase tracking-wider text-[#C2410C] font-bold block">Cakupan Akses</span>
+                    <p id="role-summary-text" class="text-[11px] text-[#57534E] leading-relaxed">
+                        Pemantauan kargo, peta rute GIS, cuaca pelabuhan, dan berita pasar global.
+                    </p>
+                </div>
+            </div>
         </nav>
     </div>
 

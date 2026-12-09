@@ -149,8 +149,27 @@ window.renderAuthenticatedState = function () {
 
     const isAdmin = user.role === 'admin';
     const isOps = user.role === 'admin' || user.role === 'operator';
-    document.getElementById('admin-nav-group').classList.toggle('hidden', !isAdmin);
-    document.getElementById('nav-exceptions').classList.toggle('hidden', !isOps);
+    const adminGroup = document.getElementById('admin-nav-group');
+    const navExceptions = document.getElementById('nav-exceptions');
+    if (adminGroup) {
+        adminGroup.classList.toggle('hidden', !isAdmin);
+        adminGroup.style.display = isAdmin ? '' : 'none';
+    }
+    if (navExceptions) {
+        navExceptions.classList.toggle('hidden', !isOps);
+        navExceptions.style.display = isOps ? '' : 'none';
+    }
+    const roleSummary = document.getElementById('role-summary-card');
+    const roleSummaryText = document.getElementById('role-summary-text');
+    if (roleSummary) {
+        roleSummary.classList.toggle('hidden', isAdmin);
+        roleSummary.style.display = isAdmin ? 'none' : '';
+        if (roleSummaryText) {
+            roleSummaryText.textContent = isOps
+                ? 'Operasional pengiriman: transisi status kargo, catat tracking, dan resolusi kendala.'
+                : 'Visibilitas kargo pribadi: pelacakan ETA, peta rute GIS, info armada, dan cuaca pelabuhan.';
+        }
+    }
     document.getElementById('btn-new-carrier')?.classList.toggle('hidden', !isAdmin);
     document.getElementById('btn-new-location')?.classList.toggle('hidden', !isAdmin);
 
