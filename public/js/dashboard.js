@@ -119,6 +119,11 @@ window.loadDashboardData = async function () {
         animateNumber('kpi-total', activeShipments);
         const totalSub = document.getElementById('kpi-total-sub');
         if (totalSub) totalSub.textContent = `Dari ${stats.total_shipments} total kargo`;
+        const sidebarBadge = document.getElementById('sidebar-active-shipments');
+        if (sidebarBadge) {
+            sidebarBadge.textContent = String(activeShipments);
+            sidebarBadge.classList.toggle('hidden', activeShipments <= 0);
+        }
 
         animateNumber('kpi-intransit', stats.in_transit);
         animateNumber('kpi-ontime', stats.on_time_ratio, '%');

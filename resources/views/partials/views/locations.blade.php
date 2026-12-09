@@ -5,7 +5,7 @@
             <h2 class="font-serif-editorial text-3xl sm:text-4xl font-semibold text-[#1C1917] mt-1">Pelabuhan &amp; Hub Logistik</h2>
             <p class="text-sm text-[#57534E] mt-1">Daftar simpul geografis, koordinat pelabuhan, dan telemetri cuaca.</p>
         </div>
-        <button onclick="window.openNewLocationModal()" class="px-4 py-2 rounded-lg bg-[#C2410C] hover:bg-[#9A3412] text-xs font-semibold text-white transition">
+        <button id="btn-new-location" onclick="window.openNewLocationModal()" class="px-4 py-2 rounded-lg bg-[#C2410C] hover:bg-[#9A3412] text-xs font-semibold text-white transition">
             + Tambah Lokasi
         </button>
     </div>

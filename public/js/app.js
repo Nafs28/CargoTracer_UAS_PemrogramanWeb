@@ -110,8 +110,8 @@ window.navigateTo = function (viewId) {
         const btn = document.getElementById(navId);
         if (btn) {
             btn.className = vId === viewId
-                ? 'nav-item w-full flex items-center px-3 py-2 text-xs font-semibold rounded-lg bg-[#C2410C] text-white transition text-left'
-                : 'nav-item w-full flex items-center px-3 py-2 text-xs font-semibold rounded-lg text-[#57534E] hover:text-[#1C1917] hover:bg-[#E7E4DC] transition text-left';
+                ? 'nav-item w-full flex items-center gap-2.5 px-3 py-2 text-xs font-semibold rounded-lg bg-[#C2410C] text-white transition text-left'
+                : 'nav-item w-full flex items-center gap-2.5 px-3 py-2 text-xs font-semibold rounded-lg text-[#57534E] hover:text-[#1C1917] hover:bg-[#E7E4DC] transition text-left';
         }
     });
 
@@ -151,6 +151,8 @@ window.renderAuthenticatedState = function () {
     const isOps = user.role === 'admin' || user.role === 'operator';
     document.getElementById('admin-nav-group').classList.toggle('hidden', !isAdmin);
     document.getElementById('nav-exceptions').classList.toggle('hidden', !isOps);
+    document.getElementById('btn-new-carrier')?.classList.toggle('hidden', !isAdmin);
+    document.getElementById('btn-new-location')?.classList.toggle('hidden', !isAdmin);
 
     const dashSub = document.getElementById('dashboard-subtitle');
     if (dashSub) {
