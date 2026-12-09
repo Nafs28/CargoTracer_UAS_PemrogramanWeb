@@ -150,6 +150,18 @@
         clearGoogTransCookies();
     }
 
+    const measureCanvas = document.createElement('canvas');
+    function autoSizeSelect(sel) {
+        const text = sel.options[sel.selectedIndex]?.textContent || NATIONAL_LANGS.id;
+        const ctx = measureCanvas.getContext('2d');
+        if (!ctx) return;
+        const cs = window.getComputedStyle(sel);
+        ctx.font = `${cs.fontWeight || '600'} ${cs.fontSize || '12px'} ${cs.fontFamily || 'sans-serif'}`;
+        // pl-7 (28px) + text width + native chevron & right padding (36px)
+        const width = Math.ceil(ctx.measureText(text).width) + 64;
+        sel.style.width = `${Math.min(280, Math.max(115, width))}px`;
+    }
+
     function populateSelects(supportedSet) {
         const entries = Object.entries(NATIONAL_LANGS)
             .filter(([code]) => code !== 'id' && (!supportedSet || supportedSet.has(code)))
@@ -172,12 +184,14 @@
             sel.innerHTML = '';
             sel.appendChild(frag);
             sel.value = NATIONAL_LANGS[active] ? active : 'id';
+            autoSizeSelect(sel);
         });
     }
 
     function syncAllSelects(lang) {
         document.querySelectorAll('select.ct-lang-select').forEach((sel) => {
             sel.value = lang;
+            autoSizeSelect(sel);
         });
     }
 
@@ -255,6 +269,9 @@
 
     document.addEventListener('DOMContentLoaded', () => {
         populateSelects(null);
+        document.fonts?.ready?.then(() => {
+            document.querySelectorAll('select.ct-lang-select').forEach(autoSizeSelect);
+        });
         const container = document.createElement('div');
         container.id = 'google_translate_element';
         container.className = 'notranslate';

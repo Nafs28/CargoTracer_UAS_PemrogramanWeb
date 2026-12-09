@@ -153,7 +153,7 @@
             <div class="flex items-center gap-3">
                 <div class="relative inline-flex items-center">
                     <svg class="w-3.5 h-3.5 text-[#1C1917] absolute left-2.5 pointer-events-none z-10" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
-                    <select onchange="window.setAppLanguage(this.value)" aria-label="Pilih Bahasa" translate="no" class="ct-lang-select notranslate pl-7 pr-2 py-1.5 rounded-lg text-xs font-semibold w-[156px] truncate cursor-pointer focus:outline-none">
+                    <select onchange="window.setAppLanguage(this.value)" aria-label="Pilih Bahasa" translate="no" class="ct-lang-select notranslate pl-7 pr-2 py-1.5 rounded-lg text-xs font-semibold truncate cursor-pointer focus:outline-none">
                         <option value="id">Bahasa Indonesia</option>
                     </select>
                 </div>
