@@ -219,7 +219,8 @@
         html.dark .text-\[\#92400E\]:not([class*="bg-[#"]) { color: #FBBF24 !important; }
         html.dark input::placeholder, html.dark textarea::placeholder { color: #8C857B !important; }
         html.dark .border-\[\#E2DFD7\], html.dark .divide-\[\#E2DFD7\] > :not([hidden]) ~ :not([hidden]) { border-color: #322E29 !important; }
-        html.dark .bg-\[\#E7E4DC\], html.dark .bg-\[\#E7E4DC\]\/60 { background-color: #2C2824 !important; }
+        html.dark .bg-\[\#F9F8F6\], html.dark .bg-\[\#F9F8F6\]\/95, html.dark .bg-\[\#F0EEE9\], html.dark .bg-\[\#EFECE6\] { background-color: #221F1C !important; }
+        html.dark .bg-\[\#E7E4DC\], html.dark .bg-\[\#E7E4DC\]\/60, html.dark .bg-\[\#EAE6DF\] { background-color: #2C2824 !important; }
         html.dark tr:hover { background-color: rgba(255, 255, 255, 0.03) !important; }
         html.dark .leaflet-tile-pane { filter: invert(0.9) hue-rotate(180deg) brightness(0.86) contrast(0.95); }
     </style>
