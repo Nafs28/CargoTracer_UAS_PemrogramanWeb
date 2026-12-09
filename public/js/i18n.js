@@ -178,10 +178,20 @@
             return;
         }
 
+        const applyCombo = (c) => {
+            if (!Array.from(c.options).some((o) => o.value === lang)) {
+                if (typeof window.toast === 'function') {
+                    window.toast(`Bahasa "${NATIONAL_LANGS[lang]}" tidak tersedia di layanan terjemahan.`, 'warning');
+                }
+                return;
+            }
+            c.value = lang;
+            c.dispatchEvent(new Event('change', { bubbles: true }));
+        };
+
         const combo = document.querySelector('select.goog-te-combo');
         if (combo) {
-            combo.value = lang;
-            combo.dispatchEvent(new Event('change', { bubbles: true }));
+            applyCombo(combo);
             return;
         }
 
@@ -191,8 +201,7 @@
             const c = document.querySelector('select.goog-te-combo');
             if (c) {
                 clearInterval(timer);
-                c.value = lang;
-                c.dispatchEvent(new Event('change', { bubbles: true }));
+                applyCombo(c);
             } else if (elapsed >= 3000) {
                 clearInterval(timer);
                 if (typeof window.toast === 'function') {
