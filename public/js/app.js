@@ -110,8 +110,8 @@ window.navigateTo = function (viewId) {
         const btn = document.getElementById(navId);
         if (btn) {
             btn.className = vId === viewId
-                ? 'nav-item w-full flex items-center gap-2.5 px-3 py-2 text-xs font-semibold rounded-lg bg-[#C2410C] text-white transition text-left'
-                : 'nav-item w-full flex items-center gap-2.5 px-3 py-2 text-xs font-semibold rounded-lg text-[#57534E] hover:text-[#1C1917] hover:bg-[#E7E4DC] transition text-left';
+                ? 'nav-item w-full flex items-center gap-2.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#C2410C] text-white transition text-left'
+                : 'nav-item w-full flex items-center gap-2.5 px-3 py-1.5 text-xs font-semibold rounded-lg text-[#57534E] hover:text-[#1C1917] hover:bg-[#E7E4DC] transition text-left';
         }
     });
 
