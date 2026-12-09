@@ -2,13 +2,18 @@
     <div class="w-full max-w-md bg-[#F0EEE9] border border-[#E2DFD7] rounded-xl p-8">
         <div class="mb-7 pb-5 border-b border-[#E2DFD7] flex items-start justify-between gap-2">
             <div>
-                <p class="text-xs font-semibold uppercase tracking-widest text-[#C2410C]">CargoTrace</p>
+                <p translate="no" class="notranslate text-xs font-semibold uppercase tracking-widest text-[#C2410C]">CargoTrace</p>
                 <h1 class="font-serif-editorial text-3xl font-semibold text-[#1C1917] mt-1">Masuk ke Workspace</h1>
                 <p class="text-sm text-[#57534E] mt-1">Platform visibilitas dan pelacakan kargo global.</p>
             </div>
-            <button type="button" onclick="window.toggleTheme()" class="px-2.5 py-1.5 rounded-lg bg-[#F9F8F6] border border-[#E2DFD7] text-[11px] font-semibold text-[#1C1917] shrink-0">
-                <span class="theme-toggle-label">Mode Malam</span>
-            </button>
+            <div class="flex items-center gap-1.5 shrink-0">
+                <select onchange="window.setAppLanguage(this.value)" aria-label="Pilih Bahasa" translate="no" class="ct-lang-select notranslate px-2 py-1.5 rounded-lg text-[11px] font-semibold max-w-[125px] truncate cursor-pointer focus:outline-none">
+                    <option value="id">🌐 Indonesia</option>
+                </select>
+                <button type="button" onclick="window.toggleTheme()" class="px-2.5 py-1.5 rounded-lg bg-[#F9F8F6] border border-[#E2DFD7] text-[11px] font-semibold text-[#1C1917] shrink-0">
+                    <span class="theme-toggle-label">Mode Malam</span>
+                </button>
+            </div>
         </div>
 
         <!-- Tab Masuk / Daftar -->

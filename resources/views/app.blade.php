@@ -255,5 +255,6 @@
     <script src="{{ asset('js/admin.js') }}"></script>
     <script src="{{ asset('js/news.js') }}"></script>
     <script src="{{ asset('js/app.js') }}"></script>
+    <script src="{{ asset('js/i18n.js') }}"></script>
 </body>
 </html>

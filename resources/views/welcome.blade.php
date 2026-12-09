@@ -146,10 +146,13 @@
     <nav class="border-b border-[#E2DFD7] bg-[#F9F8F6]/95 sticky top-0 z-50">
         <div class="max-w-screen-2xl mx-auto px-6 lg:px-12 h-16 flex items-center justify-between">
             <div class="flex items-center gap-3">
-                <span class="font-serif-editorial text-2xl font-semibold text-[#1C1917]">Cargo<span class="text-[#C2410C]">Trace</span></span>
+                <span translate="no" class="notranslate font-serif-editorial text-2xl font-semibold text-[#1C1917]">Cargo<span class="text-[#C2410C]">Trace</span></span>
                 <span class="hidden sm:inline-block text-xs text-[#78716C] border-l border-[#E2DFD7] pl-3">Proyek UAS Pemrograman Website</span>
             </div>
             <div class="flex items-center gap-3">
+                <select onchange="window.setAppLanguage(this.value)" aria-label="Pilih Bahasa" translate="no" class="ct-lang-select notranslate px-2.5 py-1.5 rounded-lg text-xs font-semibold max-w-[155px] truncate cursor-pointer focus:outline-none">
+                    <option value="id">🌐 Bahasa Indonesia</option>
+                </select>
                 <button type="button" onclick="window.toggleWelcomeTheme()" id="welcome-theme-btn" class="neu-btn-soft px-3 py-1.5 rounded-lg text-xs font-semibold text-[#1C1917] transition" title="Ganti Mode Siang/Malam">
                     Mode Malam
                 </button>
@@ -432,5 +435,6 @@
             };
         });
     </script>
+    <script src="{{ asset('js/i18n.js') }}"></script>
 </body>
 </html>

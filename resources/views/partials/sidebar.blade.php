@@ -3,7 +3,7 @@
         <!-- Header Brand & Lonceng Notifikasi -->
         <div class="p-5 border-b border-[#E2DFD7] flex items-center justify-between">
             <div>
-                <span class="font-serif-editorial text-xl font-semibold text-[#1C1917] tracking-tight">Cargo<span class="text-[#C2410C]">Trace</span></span>
+                <span translate="no" class="notranslate font-serif-editorial text-xl font-semibold text-[#1C1917] tracking-tight">Cargo<span class="text-[#C2410C]">Trace</span></span>
                 <span class="block text-[11px] text-[#78716C] uppercase tracking-widest font-medium">Hub Logistik</span>
             </div>
             <button onclick="window.toggleNotificationsPanel()" class="relative px-2.5 py-1.5 rounded-lg bg-[#F9F8F6] border border-[#E2DFD7] hover:bg-[#E7E4DC] text-xs font-semibold text-[#1C1917] transition" title="Notifikasi">
@@ -94,8 +94,11 @@
         </nav>
     </div>
 
-    <!-- Tombol Mode Malam & Keluar (Logout) -->
+    <!-- Tombol Bahasa, Mode Malam & Keluar (Logout) -->
     <div class="p-4 border-t border-[#E2DFD7] space-y-2">
+        <select onchange="window.setAppLanguage(this.value)" aria-label="Pilih Bahasa" translate="no" class="ct-lang-select notranslate w-full py-2 px-3 text-xs font-semibold rounded-lg transition cursor-pointer focus:outline-none">
+            <option value="id">🌐 Bahasa Indonesia</option>
+        </select>
         <button type="button" onclick="window.toggleTheme()" class="w-full py-2 px-3 text-xs font-semibold bg-[#F9F8F6] border border-[#E2DFD7] hover:bg-[#E7E4DC] text-[#1C1917] rounded-lg transition flex items-center justify-center gap-2">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
             <span class="theme-toggle-label">Mode Malam</span>
