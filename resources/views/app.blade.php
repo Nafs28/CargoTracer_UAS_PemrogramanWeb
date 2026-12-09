@@ -211,8 +211,13 @@
             box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.45) !important;
         }
         html.dark .text-\[\#1C1917\] { color: #F5F2EB !important; }
-        html.dark .text-\[\#44403C\], html.dark .text-\[\#57534E\] { color: #B8B2A7 !important; }
-        html.dark .text-\[\#78716C\] { color: #8C857B !important; }
+        html.dark .text-\[\#44403C\], html.dark .text-\[\#57534E\] { color: #D6D1C7 !important; }
+        html.dark .text-\[\#78716C\] { color: #A8A29E !important; }
+        html.dark .text-\[\#C2410C\]:not([class*="bg-[#"]) { color: #FB923C !important; }
+        html.dark .text-\[\#166534\]:not([class*="bg-[#"]) { color: #4ADE80 !important; }
+        html.dark .text-\[\#991B1B\]:not([class*="bg-[#"]) { color: #F87171 !important; }
+        html.dark .text-\[\#92400E\]:not([class*="bg-[#"]) { color: #FBBF24 !important; }
+        html.dark input::placeholder, html.dark textarea::placeholder { color: #8C857B !important; }
         html.dark .border-\[\#E2DFD7\], html.dark .divide-\[\#E2DFD7\] > :not([hidden]) ~ :not([hidden]) { border-color: #322E29 !important; }
         html.dark .bg-\[\#E7E4DC\], html.dark .bg-\[\#E7E4DC\]\/60 { background-color: #2C2824 !important; }
         html.dark tr:hover { background-color: rgba(255, 255, 255, 0.03) !important; }

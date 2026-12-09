@@ -13,6 +13,9 @@ window.toggleTheme = function () {
     const isDark = document.documentElement.classList.toggle('dark');
     localStorage.setItem('cargotrace_theme', isDark ? 'dark' : 'light');
     window.syncThemeLabels();
+    if (typeof window.loadDashboardData === 'function' && !document.getElementById('dashboard-view')?.classList.contains('hidden')) {
+        window.loadDashboardData();
+    }
 };
 
 document.addEventListener('DOMContentLoaded', () => window.syncThemeLabels());

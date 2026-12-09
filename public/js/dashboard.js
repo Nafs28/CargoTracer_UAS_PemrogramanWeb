@@ -162,6 +162,11 @@ window.loadDashboardData = async function () {
         const donutData = filteredStatus.map((item) => item.count);
         const donutColors = filteredStatus.map((item) => statusIndoMap[item.code]?.color || '#A8A29E');
 
+        const isDark = document.documentElement.classList.contains('dark');
+        const chartText = isDark ? '#F5F2EB' : '#1C1917';
+        const chartMuted = isDark ? '#A8A29E' : '#78716C';
+        const chartGrid = isDark ? '#322E29' : '#E2DFD7';
+
         const centerTextPlugin = {
             id: 'donutCenterText',
             afterDraw(chart) {
@@ -172,10 +177,10 @@ window.loadDashboardData = async function () {
                 ctx.save();
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
-                ctx.fillStyle = '#1C1917';
+                ctx.fillStyle = chartText;
                 ctx.font = '600 26px "Newsreader", Georgia, serif';
                 ctx.fillText(String(totalStatusCount), x, y - 7);
-                ctx.fillStyle = '#78716C';
+                ctx.fillStyle = chartMuted;
                 ctx.font = '500 10px "Plus Jakarta Sans", sans-serif';
                 ctx.fillText('Total Kargo', x, y + 13);
                 ctx.restore();
@@ -187,7 +192,7 @@ window.loadDashboardData = async function () {
             datasets: [{
                 data: donutData,
                 backgroundColor: donutColors,
-                borderColor: '#EFECE6',
+                borderColor: isDark ? '#221F1C' : '#EFECE6',
                 borderWidth: 2,
             }],
         }, {
@@ -235,11 +240,11 @@ window.loadDashboardData = async function () {
             scales: {
                 x: {
                     beginAtZero: true,
-                    ticks: { stepSize: 1, precision: 0, color: '#78716C', font: { size: 10 } },
-                    grid: { color: '#E2DFD7' },
+                    ticks: { stepSize: 1, precision: 0, color: chartMuted, font: { size: 10 } },
+                    grid: { color: chartGrid },
                 },
                 y: {
-                    ticks: { crossAlign: 'far', color: '#1C1917', font: { size: 11, weight: '500' } },
+                    ticks: { crossAlign: 'far', color: chartText, font: { size: 11, weight: '500' } },
                     grid: { display: false },
                 },
             },
@@ -268,13 +273,13 @@ window.loadDashboardData = async function () {
             ],
         }, {
             plugins: {
-                legend: { position: 'top', labels: { color: '#57534E', font: { size: 11 }, boxWidth: 10 } },
+                legend: { position: 'top', labels: { color: chartMuted, font: { size: 11 }, boxWidth: 10 } },
             },
             scales: {
                 x: {
                     stacked: true,
                     ticks: {
-                        color: '#78716C',
+                        color: chartMuted,
                         font: { size: 10 },
                         maxRotation: 0,
                         minRotation: 0,
@@ -286,8 +291,8 @@ window.loadDashboardData = async function () {
                 y: {
                     stacked: true,
                     beginAtZero: true,
-                    ticks: { stepSize: 1, precision: 0, color: '#78716C', font: { size: 10 } },
-                    grid: { color: '#E2DFD7' },
+                    ticks: { stepSize: 1, precision: 0, color: chartMuted, font: { size: 10 } },
+                    grid: { color: chartGrid },
                 },
             },
         });
