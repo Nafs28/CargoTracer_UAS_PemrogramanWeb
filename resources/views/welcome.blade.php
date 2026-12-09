@@ -120,7 +120,7 @@
     </nav>
 
     <!-- Hero Section dengan Background Map di Sebelah Kanan -->
-    <header class="relative overflow-hidden pt-6 pb-10 sm:pt-8 sm:pb-14 bg-[#F9F8F6]">
+    <header class="relative overflow-hidden py-10 sm:py-16 bg-[#F9F8F6]">
         <!-- Background Map (Sebelah Kanan, Jelas & Interaktif) -->
         <div class="hidden md:block absolute top-0 right-0 bottom-0 w-[55%] z-0 overflow-hidden">
             <div id="hero-bg-map" class="w-full h-full"></div>
@@ -133,28 +133,28 @@
         </div>
 
         <div class="relative z-20 max-w-screen-2xl mx-auto px-6 lg:px-12">
-            <p class="reveal is-visible text-[11px] font-semibold uppercase tracking-widest text-[#C2410C] mb-2.5">
+            <p class="reveal is-visible text-xs font-semibold uppercase tracking-widest text-[#C2410C] mb-4">
                 Sistem Pelacakan &amp; Pemantauan Kargo
             </p>
-            <h1 class="reveal is-visible font-serif-editorial text-4xl sm:text-[44px] font-semibold text-[#1C1917] max-w-xl leading-[1.14]">
+            <h1 class="reveal is-visible font-serif-editorial text-5xl sm:text-[56px] font-semibold text-[#1C1917] max-w-2xl leading-[1.12]">
                 Pantau perjalanan kargo Anda dengan jelas dan akurat.
             </h1>
-            <p class="reveal is-visible mt-4 text-sm sm:text-base text-[#44403C] max-w-xl leading-relaxed">
+            <p class="reveal is-visible mt-6 text-base sm:text-lg text-[#44403C] max-w-xl leading-relaxed">
                 CargoTrace membantu tim logistik dan pelanggan melihat posisi barang terkini, riwayat pengiriman lengkap, deteksi keterlambatan otomatis, dan peta rute pelayaran dalam satu tempat.
             </p>
 
             <!-- Tombol CTA Utama -->
-            <div class="reveal is-visible mt-6 flex flex-wrap gap-3">
-                <a href="/app" class="px-5 py-2.5 rounded-lg bg-[#C2410C] hover:bg-[#9A3412] text-white text-sm font-semibold transition transform hover:-translate-y-0.5">
+            <div class="reveal is-visible mt-9 flex flex-wrap gap-4">
+                <a href="/app" class="px-6 py-3 rounded-lg bg-[#C2410C] hover:bg-[#9A3412] text-white text-sm font-semibold transition transform hover:-translate-y-0.5">
                     Masuk ke Workspace →
                 </a>
-                <a href="#features" class="neu-btn-soft px-5 py-2.5 rounded-xl text-[#1C1917] text-sm font-semibold transition">
+                <a href="#features" class="neu-btn-soft px-6 py-3 rounded-xl text-[#1C1917] text-sm font-semibold transition">
                     Pelajari Fitur
                 </a>
             </div>
 
             <!-- Pemilih Rute Interaktif (Menggerakkan Peta Background Secara Halus) -->
-            <div class="reveal is-visible mt-7 hidden md:block text-[11px] max-w-xl">
+            <div class="reveal is-visible mt-9 hidden md:block text-xs max-w-xl">
                 <span class="block text-[#57534E] font-medium mb-2">Sorot Rute Peta:</span>
                 <div class="flex flex-wrap items-center gap-2">
                     <button type="button" onclick="window.focusHeroRoute(0)" class="hero-route-btn px-3 py-1.5 rounded-md bg-[#C2410C] text-white font-medium transition">
