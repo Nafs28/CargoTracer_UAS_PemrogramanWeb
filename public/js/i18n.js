@@ -62,7 +62,10 @@
     }
 
     const idNames = (() => {
-        try { return new Intl.DisplayNames(['id'], { type: 'language' }); } catch { return null; }
+        try { return new Intl.DisplayNames(['id'], { type: 'language', fallback: 'none' }); } catch { return null; }
+    })();
+    const enNames = (() => {
+        try { return new Intl.DisplayNames(['en'], { type: 'language', fallback: 'none' }); } catch { return null; }
     })();
 
     function formatLabel(code, fallbackName) {
@@ -71,22 +74,30 @@
         let display = '';
         let nativeName = '';
         try { display = idNames ? (idNames.of(bcp) || '') : ''; } catch {}
+        if (!display && fallbackName) display = fallbackName;
+        if (!display) {
+            try { display = enNames ? (enNames.of(bcp) || '') : ''; } catch {}
+        }
         try {
-            const nat = new Intl.DisplayNames([bcp], { type: 'language' });
+            const nat = new Intl.DisplayNames([bcp], { type: 'language', fallback: 'none' });
             nativeName = nat.of(bcp) || '';
         } catch {}
-        const base = display || fallbackName || code.toUpperCase();
-        if (nativeName && nativeName.toLowerCase() !== base.toLowerCase()) {
+        const base = (display && display.toLowerCase() !== code.toLowerCase())
+            ? display
+            : (fallbackName || code.toUpperCase());
+        if (
+            nativeName &&
+            nativeName.toLowerCase() !== base.toLowerCase() &&
+            nativeName.toLowerCase() !== code.toLowerCase()
+        ) {
             return `${base} (${nativeName})`;
         }
         return base;
     }
 
     function populateSelects(extraMap) {
-        const codes = new Set(BASE_LANGS);
-        if (extraMap) {
-            Object.keys(extraMap).forEach((c) => { if (c) codes.add(c); });
-        }
+        // Use Google Translate's live option list once loaded so every option is guaranteed supported
+        const codes = new Set(extraMap && Object.keys(extraMap).length ? ['id', ...Object.keys(extraMap)] : BASE_LANGS);
         const others = Array.from(codes)
             .filter((c) => c !== 'id')
             .map((c) => ({ code: c, label: formatLabel(c, extraMap?.[c]) }))
