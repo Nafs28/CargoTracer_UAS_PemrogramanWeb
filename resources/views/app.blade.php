@@ -237,9 +237,9 @@
     <div id="main-section" class="min-h-full flex flex-col md:flex-row flex-1 hidden">
         @include('partials.sidebar')
 
-        <main class="flex-1 overflow-y-auto custom-scrollbar px-6 pt-3 pb-8 md:px-10 md:pt-3 md:pb-10 bg-[#F9F8F6]">
+        <main class="flex-1 overflow-y-auto custom-scrollbar px-6 pt-4 pb-8 md:px-10 md:pt-5 md:pb-10 bg-[#F9F8F6]">
             <!-- Global Top Utility Bar (Bahasa & Mode Malam) -->
-            <div class="flex items-center justify-end gap-2 mb-1 lg:-mb-5 relative z-10">
+            <div class="flex items-center justify-end gap-2 mb-1">
                 <select onchange="window.setAppLanguage(this.value)" aria-label="Pilih Bahasa" translate="no" class="ct-lang-select notranslate py-1.5 px-3 text-xs font-semibold rounded-lg transition cursor-pointer focus:outline-none max-w-[190px] truncate">
                     <option value="id">🌐 Bahasa Indonesia</option>
                 </select>
