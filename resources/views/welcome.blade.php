@@ -133,43 +133,43 @@
         </div>
 
         <div class="relative z-20 max-w-screen-2xl mx-auto px-6 lg:px-12">
-            <p class="reveal is-visible text-[11px] font-semibold uppercase tracking-widest text-[#C2410C] mb-2.5">
+            <p class="reveal is-visible text-[10px] font-semibold uppercase tracking-widest text-[#C2410C] mb-2">
                 Sistem Pelacakan &amp; Pemantauan Kargo
             </p>
-            <h1 class="reveal is-visible font-serif-editorial text-4xl sm:text-[44px] font-semibold text-[#1C1917] max-w-xl leading-[1.14]">
+            <h1 class="reveal is-visible font-serif-editorial text-3xl sm:text-[36px] font-semibold text-[#1C1917] max-w-lg leading-[1.15]">
                 Pantau perjalanan kargo Anda dengan jelas dan akurat.
             </h1>
-            <p class="reveal is-visible mt-4 text-sm sm:text-base text-[#44403C] max-w-xl leading-relaxed">
+            <p class="reveal is-visible mt-3 text-[13px] sm:text-sm text-[#44403C] max-w-lg leading-relaxed">
                 CargoTrace membantu tim logistik dan pelanggan melihat posisi barang terkini, riwayat pengiriman lengkap, deteksi keterlambatan otomatis, dan peta rute pelayaran dalam satu tempat.
             </p>
 
             <!-- Tombol CTA Utama -->
-            <div class="reveal is-visible mt-6 flex flex-wrap gap-3">
-                <a href="/app" class="px-5 py-2.5 rounded-lg bg-[#C2410C] hover:bg-[#9A3412] text-white text-sm font-semibold transition transform hover:-translate-y-0.5">
+            <div class="reveal is-visible mt-5 flex flex-wrap gap-2.5">
+                <a href="/app" class="px-4 py-2 rounded-lg bg-[#C2410C] hover:bg-[#9A3412] text-white text-xs font-semibold transition transform hover:-translate-y-0.5">
                     Masuk ke Workspace →
                 </a>
-                <a href="#features" class="neu-btn-soft px-5 py-2.5 rounded-xl text-[#1C1917] text-sm font-semibold transition">
+                <a href="#features" class="neu-btn-soft px-4 py-2 rounded-xl text-[#1C1917] text-xs font-semibold transition">
                     Pelajari Fitur
                 </a>
             </div>
 
             <!-- Pemilih Rute Interaktif (Menggerakkan Peta Background Secara Halus) -->
-            <div class="reveal is-visible mt-7 hidden md:block text-[11px] max-w-xl">
+            <div class="reveal is-visible mt-5 hidden md:block text-[10.5px] max-w-lg">
                 <span class="block text-[#57534E] font-medium mb-2">Sorot Rute Peta:</span>
                 <div class="flex flex-wrap items-center gap-2">
-                    <button type="button" onclick="window.focusHeroRoute(0)" class="hero-route-btn px-3 py-1.5 rounded-md bg-[#C2410C] text-white font-medium transition">
+                    <button type="button" onclick="window.focusHeroRoute(0)" class="hero-route-btn px-2.5 py-1 rounded-md bg-[#C2410C] text-white font-medium transition">
                         Jakarta → Rotterdam
                     </button>
-                    <button type="button" onclick="window.focusHeroRoute(1)" class="hero-route-btn px-3 py-1.5 rounded-md bg-[#F0EEE9] border border-[#E2DFD7] text-[#1C1917] hover:bg-[#E7E4DC] font-medium transition">
+                    <button type="button" onclick="window.focusHeroRoute(1)" class="hero-route-btn px-2.5 py-1 rounded-md bg-[#F0EEE9] border border-[#E2DFD7] text-[#1C1917] hover:bg-[#E7E4DC] font-medium transition">
                         Belawan → Bitung
                     </button>
-                    <button type="button" onclick="window.focusHeroRoute(2)" class="hero-route-btn px-3 py-1.5 rounded-md bg-[#F0EEE9] border border-[#E2DFD7] text-[#1C1917] hover:bg-[#E7E4DC] font-medium transition">
+                    <button type="button" onclick="window.focusHeroRoute(2)" class="hero-route-btn px-2.5 py-1 rounded-md bg-[#F0EEE9] border border-[#E2DFD7] text-[#1C1917] hover:bg-[#E7E4DC] font-medium transition">
                         Surabaya → Busan
                     </button>
-                    <button type="button" onclick="window.focusHeroRoute(3)" class="hero-route-btn px-3 py-1.5 rounded-md bg-[#F0EEE9] border border-[#E2DFD7] text-[#1C1917] hover:bg-[#E7E4DC] font-medium transition">
+                    <button type="button" onclick="window.focusHeroRoute(3)" class="hero-route-btn px-2.5 py-1 rounded-md bg-[#F0EEE9] border border-[#E2DFD7] text-[#1C1917] hover:bg-[#E7E4DC] font-medium transition">
                         Singapura → Los Angeles
                     </button>
-                    <button type="button" onclick="window.focusHeroRoute(4)" class="hero-route-btn px-3 py-1.5 rounded-md bg-[#F0EEE9] border border-[#E2DFD7] text-[#1C1917] hover:bg-[#E7E4DC] font-medium transition">
+                    <button type="button" onclick="window.focusHeroRoute(4)" class="hero-route-btn px-2.5 py-1 rounded-md bg-[#F0EEE9] border border-[#E2DFD7] text-[#1C1917] hover:bg-[#E7E4DC] font-medium transition">
                         Koridor Nusantara
                     </button>
                 </div>
