@@ -17,14 +17,95 @@ function animateNumber(elId, target, suffix = '') {
     requestAnimationFrame(step);
 }
 
+window.quickTrackFromDashboard = async function (e) {
+    e.preventDefault();
+    const input = document.getElementById('dashboard-quick-track');
+    const query = (input?.value || '').trim();
+    if (!query) {
+        window.toast('Masukkan nomor kargo terlebih dahulu.', 'warning');
+        return;
+    }
+    try {
+        const res = await window.api(`/api/shipments?search=${encodeURIComponent(query)}&per_page=1`);
+        const match = (res.data || [])[0];
+        if (match) {
+            window.openShipmentDetail(match.id);
+        } else {
+            window.toast(`Kargo "${query}" tidak ditemukan.`, 'error');
+        }
+    } catch (err) {
+        window.toast(err.message, 'error');
+    }
+};
+
+function renderActiveShipmentsCards(shipments) {
+    const container = document.getElementById('active-shipments-cards');
+    if (!container) return;
+
+    if (!shipments.length) {
+        container.innerHTML = `
+            <div class="p-6 rounded-xl bg-[#F0EEE9] border border-[#E2DFD7] text-xs text-[#78716C] md:col-span-2 xl:col-span-4 text-center">
+                Belum ada pengiriman kargo. Klik <strong>+ Buat Order Kargo</strong> untuk membuat pengiriman baru.
+            </div>`;
+        return;
+    }
+
+    const progressMap = {
+        CREATED: { pct: 15, bar: '#78716C' },
+        BOOKED: { pct: 35, bar: '#78716C' },
+        PICKED_UP: { pct: 55, bar: '#D97706' },
+        IN_TRANSIT: { pct: 80, bar: '#C2410C' },
+        DELIVERED: { pct: 100, bar: '#15803D' },
+        CANCELLED: { pct: 100, bar: '#991B1B' },
+    };
+
+    container.innerHTML = shipments.map((s) => {
+        const prog = progressMap[s.current_status] || { pct: 20, bar: '#78716C' };
+        const etaRaw = s.estimated_arrival || s.expected_arrival;
+        const etaText = etaRaw ? new Date(etaRaw).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) : '-';
+        const originCode = s.origin?.code || '?';
+        const destCode = s.destination?.code || '?';
+        const delayPill = s.is_delayed
+            ? `<span class="text-[11px] font-semibold text-[#C2410C]">Terlambat ${Math.round(parseFloat(s.delay_hours) || 0)}j</span>`
+            : '<span class="text-[11px] font-semibold text-[#166534]">Tepat Waktu</span>';
+
+        return `
+            <div onclick="window.openShipmentDetail(${s.id})" class="cursor-pointer p-4 rounded-xl bg-[#F0EEE9] border border-[#E2DFD7] hover:-translate-y-0.5 transition space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono text-xs font-bold text-[#C2410C] truncate">${s.shipment_number}</span>
+                    ${window.statusBadge(s.current_status)}
+                </div>
+                <div>
+                    <div class="text-xs font-semibold text-[#1C1917] flex items-center gap-1.5">
+                        <span>${originCode}</span>
+                        <span class="text-[#C2410C]">&rarr;</span>
+                        <span>${destCode}</span>
+                    </div>
+                    <p class="text-[11px] text-[#78716C] truncate">${s.carrier ? s.carrier.name : '-'}</p>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-[#E2DFD7] overflow-hidden">
+                    <div class="h-full rounded-full transition-all duration-500" style="width: ${prog.pct}%; background-color: ${prog.bar};"></div>
+                </div>
+                <div class="flex items-center justify-between pt-1 border-t border-[#E2DFD7]/70 text-[11px]">
+                    <span class="text-[#57534E]">ETA: <strong class="text-[#1C1917]">${etaText}</strong></span>
+                    ${delayPill}
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
 window.loadDashboardData = async function () {
     try {
-        const [summaryRes, statusRes, carrierRes, trendRes] = await Promise.all([
+        const [summaryRes, statusRes, carrierRes, trendRes, shipmentsRes] = await Promise.all([
             window.api('/api/dashboard'),
             window.api('/api/dashboard/shipments-by-status'),
             window.api('/api/dashboard/shipments-by-carrier'),
             window.api('/api/dashboard/delay-trend'),
+            window.api('/api/shipments?per_page=4&sort_by=created_at&sort_dir=desc'),
         ]);
+
+        renderActiveShipmentsCards(shipmentsRes.data || []);
 
         const stats = summaryRes.data.stats;
         const statusLabelsRaw = statusRes.data.labels || [];
@@ -223,7 +304,7 @@ window.loadDashboardData = async function () {
             const locName = evt.location ? evt.location.name : 'Koridor Maritim';
 
             return `
-            <tr class="hover:bg-[#E7E4DC]/50 transition">
+            <tr ${evt.shipment_id ? `onclick="window.openShipmentDetail(${evt.shipment_id})"` : ''} class="${evt.shipment_id ? 'cursor-pointer ' : ''}hover:bg-[#E7E4DC]/50 transition">
                 <td class="py-3.5 px-4 text-[#57534E] font-mono whitespace-nowrap align-middle">${new Date(evt.event_time).toLocaleString('id-ID')}</td>
                 <td class="py-3.5 px-4 font-mono font-semibold text-[#C2410C] whitespace-nowrap align-middle">${evt.shipment ? evt.shipment.shipment_number : '-'}</td>
                 <td class="py-3.5 px-4 whitespace-nowrap align-middle">${window.statusBadge(evt.status_type)}</td>

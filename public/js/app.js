@@ -152,6 +152,13 @@ window.renderAuthenticatedState = function () {
     document.getElementById('admin-nav-group').classList.toggle('hidden', !isAdmin);
     document.getElementById('nav-exceptions').classList.toggle('hidden', !isOps);
 
+    const dashSub = document.getElementById('dashboard-subtitle');
+    if (dashSub) {
+        dashSub.textContent = isOps
+            ? 'Ringkasan jumlah pengiriman, ketepatan jadwal, dan kendala yang perlu ditangani.'
+            : 'Pantau posisi kargo, estimasi tiba (ETA), dan riwayat pengiriman milik Anda.';
+    }
+
     window.loadMasterReferences();
     window.loadNotifications();
     window.navigateTo('dashboard-view');
