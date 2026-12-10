@@ -2,6 +2,10 @@
 
 Dokumen ini menggambarkan skema relasi database **CargoTrace** (10 tabel inti) sesuai migrasi Laravel dan database MySQL `cargotrace`.
 
+![ERD CargoTrace](erd-cargotrace.png)
+
+> File gambar tersedia dalam format resolusi tinggi: [erd-cargotrace.png](erd-cargotrace.png) dan vektor [erd-cargotrace.svg](erd-cargotrace.svg).
+
 ---
 
 ## Diagram ERD (Mermaid)
