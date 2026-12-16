@@ -10,9 +10,7 @@ use Illuminate\Http\Request;
 
 class GpsController extends Controller
 {
-    /**
-     * Ingest GPS coordinates from an authenticated web/mobile tracker (Sanctum).
-     */
+
     public function ping(Request $request): JsonResponse
     {
         $ping = $this->recordPing($request);
@@ -24,9 +22,7 @@ class GpsController extends Controller
         ], 201);
     }
 
-    /**
-     * Ingest GPS coordinates from a physical IoT/GPS hardware device using X-Device-Key.
-     */
+
     public function ingest(Request $request): JsonResponse
     {
         $providedKey = $request->header('X-Device-Key') ?? $request->input('device_key');
@@ -48,9 +44,7 @@ class GpsController extends Controller
         ], 201);
     }
 
-    /**
-     * Return the latest live position and recent trail for each active GPS device.
-     */
+
     public function live(Request $request): JsonResponse
     {
         $user = $request->user();
@@ -95,9 +89,7 @@ class GpsController extends Controller
         ]);
     }
 
-    /**
-     * Return recent coordinate history for a specific physical GPS device.
-     */
+
     public function history(Request $request, string $deviceId): JsonResponse
     {
         $user = $request->user();
@@ -117,9 +109,7 @@ class GpsController extends Controller
         ]);
     }
 
-    /**
-     * Validate and persist a GPS ping from either web or hardware ingestion.
-     */
+
     protected function recordPing(Request $request): GpsPing
     {
         $validated = $request->validate([

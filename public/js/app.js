@@ -32,8 +32,8 @@ window.handleLogin = async function (e) {
         });
         window.appState.token = res.data.token;
         window.appState.user = res.data.user;
-        localStorage.setItem('cargotrace_token', res.data.token);
-        localStorage.setItem('cargotrace_user', JSON.stringify(res.data.user));
+        sessionStorage.setItem('cargotrace_token', res.data.token);
+        sessionStorage.setItem('cargotrace_user', JSON.stringify(res.data.user));
         window.toast(`Selamat datang, ${res.data.user.name}!`, 'success');
         window.renderAuthenticatedState();
     } catch (err) {
@@ -61,8 +61,8 @@ window.handleRegister = async function (e) {
         });
         window.appState.token = res.data.token;
         window.appState.user = res.data.user;
-        localStorage.setItem('cargotrace_token', res.data.token);
-        localStorage.setItem('cargotrace_user', JSON.stringify(res.data.user));
+        sessionStorage.setItem('cargotrace_token', res.data.token);
+        sessionStorage.setItem('cargotrace_user', JSON.stringify(res.data.user));
         window.toast('Akun berhasil dibuat!', 'success');
         window.renderAuthenticatedState();
     } catch (err) {
@@ -76,8 +76,8 @@ window.handleLogout = async function () {
     } catch {
         // Ignore if token expired
     }
-    localStorage.removeItem('cargotrace_token');
-    localStorage.removeItem('cargotrace_user');
+    sessionStorage.removeItem('cargotrace_token');
+    sessionStorage.removeItem('cargotrace_user');
     window.appState.token = null;
     window.appState.user = null;
     window.renderAuthenticatedState();
@@ -185,7 +185,100 @@ window.renderAuthenticatedState = function () {
     window.navigateTo('dashboard-view');
 };
 
-document.addEventListener('DOMContentLoaded', () => {
+window.initSingleTabGuard = function () {
+    return new Promise((resolve) => {
+        const tabId = (window.crypto && typeof window.crypto.randomUUID === 'function')
+            ? window.crypto.randomUUID()
+            : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+
+        let resolved = false;
+        let isBlocked = false;
+        const channel = typeof BroadcastChannel !== 'undefined'
+            ? new BroadcastChannel('cargotrace_tab_guard')
+            : null;
+
+        const blockDuplicateTab = () => {
+            if (isBlocked) return;
+            isBlocked = true;
+            // Hapus salinan sessionStorage jika tab diduplikasi browser
+            sessionStorage.removeItem('cargotrace_token');
+            sessionStorage.removeItem('cargotrace_user');
+            window.appState.token = null;
+            window.appState.user = null;
+
+            document.getElementById('auth-section')?.classList.add('hidden');
+            document.getElementById('main-section')?.classList.add('hidden');
+            document.getElementById('duplicate-tab-overlay')?.classList.remove('hidden');
+
+            if (!resolved) {
+                resolved = true;
+                resolve(false);
+            }
+        };
+
+        if (!channel) {
+            resolve(true);
+            return;
+        }
+
+        channel.onmessage = (event) => {
+            const msg = event.data || {};
+            if (msg.tabId === tabId) return;
+
+            if (msg.type === 'TAB_PING' && !isBlocked) {
+                channel.postMessage({ type: 'TAB_PONG', tabId });
+            } else if (msg.type === 'TAB_PONG') {
+                blockDuplicateTab();
+            }
+        };
+
+        channel.postMessage({ type: 'TAB_PING', tabId });
+
+        setTimeout(() => {
+            if (!resolved) {
+                resolved = true;
+                resolve(!isBlocked);
+            }
+        }, 120);
+
+        window.addEventListener('pagehide', () => {
+            channel.close();
+        });
+    });
+};
+
+document.addEventListener('DOMContentLoaded', async () => {
+    const isEditableTarget = (target) => {
+        if (!target || !(target instanceof Element)) return false;
+        return Boolean(target.closest('input, textarea, select, [contenteditable="true"]'));
+    };
+
+    ['selectstart', 'copy', 'cut'].forEach((evtName) => {
+        document.addEventListener(evtName, (e) => {
+            if (!isEditableTarget(e.target)) {
+                e.preventDefault();
+            }
+        });
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && ['a', 'c', 'x'].includes(e.key.toLowerCase()) && !isEditableTarget(e.target)) {
+            e.preventDefault();
+        }
+    });
+
+    document.addEventListener('selectionchange', () => {
+        const sel = window.getSelection();
+        if (!sel || sel.isCollapsed) return;
+        const anchorEl = sel.anchorNode?.nodeType === Node.TEXT_NODE ? sel.anchorNode.parentElement : sel.anchorNode;
+        if (!isEditableTarget(anchorEl)) {
+            sel.removeAllRanges();
+        }
+    });
+
+    const allowed = await window.initSingleTabGuard();
+    if (!allowed) return;
+
     const urlParams = new URLSearchParams(window.location.search);
     if (urlParams.has('email')) {
         window.fillDemo(urlParams.get('email'));

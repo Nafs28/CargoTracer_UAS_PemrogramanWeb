@@ -21,6 +21,19 @@
     <script src="https://unpkg.com/maplibre-gl@5.1.0/dist/maplibre-gl.js" crossorigin=""></script>
 
     <style>
+        body,
+        body *:not(input):not(textarea):not(select):not([contenteditable="true"]) {
+            -webkit-user-select: none !important;
+            -moz-user-select: none !important;
+            -ms-user-select: none !important;
+            user-select: none !important;
+        }
+        input, textarea, select, [contenteditable="true"] {
+            -webkit-user-select: text !important;
+            -moz-user-select: text !important;
+            -ms-user-select: text !important;
+            user-select: text !important;
+        }
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
             background-color: #EFECE6;
@@ -225,7 +238,7 @@
         html.dark .leaflet-tile-pane { filter: invert(0.9) hue-rotate(180deg) brightness(0.86) contrast(0.95); }
     </style>
 </head>
-<body class="h-full bg-[#EFECE6] text-[#1C1917] antialiased flex flex-col selection:bg-[#C2410C] selection:text-white">
+<body class="h-full bg-[#EFECE6] text-[#1C1917] antialiased flex flex-col select-none">
 
     <!-- Notifikasi Toast -->
     <div id="toast-container" class="fixed top-5 right-5 z-[9999] flex flex-col gap-2 pointer-events-none"></div>
@@ -263,17 +276,35 @@
         </main>
     </div>
 
+    <!-- 2b. Pemblokiran Tab Ganda / Tab Baru -->
+    <div id="duplicate-tab-overlay" class="hidden min-h-full flex-1 flex items-center justify-center p-6 bg-[#EFECE6]">
+        <div class="max-w-md w-full rounded-xl p-8 text-center bg-[#EFECE6] border border-white/60 shadow-[7px_7px_14px_#D6D1C7,-7px_-7px_14px_#FFFFFF]">
+            <div class="w-12 h-12 mx-auto mb-4 rounded-full bg-[#FEE2E2] text-[#C2410C] flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/>
+                </svg>
+            </div>
+            <h2 class="font-serif-editorial text-2xl font-semibold text-[#1C1917] mb-2">Sesi Sudah Aktif di Tab Lain</h2>
+            <p class="text-sm text-[#57534E] mb-6 leading-relaxed">
+                Halaman dan sesi CargoTrace tidak dapat dibuka atau diduplikasi di tab baru browser. Silakan gunakan tab yang sudah aktif atau tutup tab tersebut terlebih dahulu.
+            </p>
+            <button type="button" onclick="window.location.reload()" class="px-5 py-2.5 rounded-lg bg-[#C2410C] text-white text-xs font-semibold hover:bg-[#9A3412] transition cursor-pointer">
+                Coba Muat Ulang
+            </button>
+        </div>
+    </div>
+
     <!-- 3. Modals -->
     @include('partials.modals')
 
     <!-- 4. Modular Vanilla JS -->
-    <script src="{{ asset('js/api.js') }}"></script>
+    <script src="{{ asset('js/api.js') }}?v={{ filemtime(public_path('js/api.js')) }}"></script>
     <script src="{{ asset('js/dashboard.js') }}"></script>
     <script src="{{ asset('js/shipments.js') }}"></script>
     <script src="{{ asset('js/map.js') }}"></script>
     <script src="{{ asset('js/admin.js') }}"></script>
     <script src="{{ asset('js/news.js') }}"></script>
-    <script src="{{ asset('js/app.js') }}"></script>
+    <script src="{{ asset('js/app.js') }}?v={{ filemtime(public_path('js/app.js')) }}"></script>
     <script src="{{ asset('js/i18n.js') }}"></script>
 </body>
 </html>

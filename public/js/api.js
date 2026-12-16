@@ -25,9 +25,13 @@ window.toggleTheme = function () {
 
 document.addEventListener('DOMContentLoaded', () => window.syncThemeLabels());
 
+// Bersihkan sisa sesi lama di localStorage agar sesi hanya terikat per tab (sessionStorage)
+localStorage.removeItem('cargotrace_token');
+localStorage.removeItem('cargotrace_user');
+
 window.appState = {
-    token: localStorage.getItem('cargotrace_token') || null,
-    user: JSON.parse(localStorage.getItem('cargotrace_user') || 'null'),
+    token: sessionStorage.getItem('cargotrace_token') || null,
+    user: JSON.parse(sessionStorage.getItem('cargotrace_user') || 'null'),
     activeShipmentId: null,
     carriers: [],
     locations: [],
@@ -51,8 +55,8 @@ window.api = async function (endpoint, options = {}) {
     const data = await response.json().catch(() => ({}));
 
     if (response.status === 401 && window.appState.token) {
-        localStorage.removeItem('cargotrace_token');
-        localStorage.removeItem('cargotrace_user');
+        sessionStorage.removeItem('cargotrace_token');
+        sessionStorage.removeItem('cargotrace_user');
         window.appState.token = null;
         window.appState.user = null;
         window.renderAuthenticatedState();
